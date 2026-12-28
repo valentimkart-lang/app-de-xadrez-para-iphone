@@ -1,5 +1,7 @@
 # Roque
 
+Abra no iPhone: https://valentimkart-lang.github.io/app-de-xadrez-para-iphone/
+
 Xadrez para iPhone em português, instalado pela Tela de Início e jogável sem internet. Tem bot de 250 a 2600, revisão de partida, jogo local com modo mesa e puzzles.
 
 ## Rodar
@@ -8,6 +10,7 @@ Xadrez para iPhone em português, instalado pela Tela de Início e jogável sem 
 npm ci
 npm run dev      # desenvolvimento
 npm run build    # gera dist/
+bash scripts/publicar.sh   # build e envio para o GitHub Pages
 npm test         # regras (perft), relógio, revisão, puzzles e importador
 npm run e2e      # partidas completas em WebKit; precisa do pacote playwright disponível
 ```
