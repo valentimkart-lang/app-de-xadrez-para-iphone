@@ -16,5 +16,6 @@ Puzzles: base aberta do Lichess, CC0. https://database.lichess.org
 Nomes de aberturas: lichess-org/chess-openings, CC0. https://github.com/lichess-org/chess-openings
 
 Efeitos sonoros gerados com ElevenLabs.
-Peças, ícone e interface: feitos para o Roque.
+Peças do conjunto Roque, ícone e interface: feitos para o app.
+Demais conjuntos de peças: recortados de imagens enviadas pelo dono do projeto e ampliados com Real-ESRGAN (BSD-3-Clause). https://github.com/xinntao/Real-ESRGAN
 Roque não tem ligação com o chess.com, o Lichess ou os projetos acima.

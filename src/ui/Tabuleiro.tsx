@@ -42,7 +42,7 @@ function lerFen(fen: string): Omit<Item, "id">[] {
 
 let proximo = 1;
 /** Casa as peças antigas com as novas para que cada uma deslize da casa certa. */
-function conciliar(antes: Item[], fen: string, ultimo?: [string, string] | null): Item[] {
+function conciliar(antes: Item[], fen: string, ultimo?: [string, string] | null): { itens: Item[]; sairam: Item[] } {
   const livres = new Set(antes), novas = lerFen(fen), r: Item[] = [], falta: Omit<Item, "id">[] = [];
   for (const n of novas) {
     const mesma = antes.find((a) => a.casa === n.casa && a.tipo === n.tipo && a.cor === n.cor);
@@ -56,7 +56,7 @@ function conciliar(antes: Item[], fen: string, ultimo?: [string, string] | null)
     if (v) livres.delete(v);
     r.push({ ...n, id: v?.id ?? proximo++ });
   }
-  return r.sort((a, b) => a.id - b.id);
+  return { itens: r.sort((a, b) => a.id - b.id), sairam: [...livres] };
 }
 
 export function Tabuleiro(p: Props) {
@@ -70,7 +70,12 @@ export function Tabuleiro(p: Props) {
   const tocouEscolha = useRef(false);
   const [promo, setPromo] = useState<{ de: string; para: string; cor: Cor } | null>(null);
 
-  const itens = useMemo(() => (anteriores.current = conciliar(anteriores.current, p.fen, p.ultimo)), [p.fen]);
+  const { itens, capturadas } = useMemo(() => {
+    const { itens, sairam } = conciliar(anteriores.current, p.fen, p.ultimo);
+    anteriores.current = itens;
+    // A capturada espera a outra chegar. Arrastando, a peça já está lá; trocando de posição inteira, não há o que esperar.
+    return { itens, capturadas: sairam.length === 1 && !semAnimar.current ? sairam : [] };
+  }, [p.fen]);
   const fenDoSel = useRef(p.fen);
   if (fenDoSel.current !== p.fen) {
     fenDoSel.current = p.fen;
@@ -141,7 +146,7 @@ export function Tabuleiro(p: Props) {
   };
 
   const estilo = (casa: string) => { const [x, y] = pos(casa); return `transform:translate(${x * 100}%,${y * 100}%)`; };
-  const marca = (casa: string, classe: string) => <i key={classe + casa} class={`marca ${classe}`} style={estilo(casa)} />;
+  const marca = (casa: string, classe: string) => <i key={classe + casa} class={`marca ${classe}`} data-clara={(casa.charCodeAt(0) + Number(casa[1])) % 2 === 1} style={estilo(casa)} />;
   const naoAnimar = semAnimar.current;
   if (naoAnimar) queueMicrotask(() => { semAnimar.current = null; });
 
@@ -159,8 +164,9 @@ export function Tabuleiro(p: Props) {
       {sel && marca(sel, "sel")}
       {p.xeque && marca(p.xeque, "xeque")}
       {sobre && alvos.includes(sobre) && marca(sobre, "sobre")}
+      {capturadas.map((i) => <img key={`${i.id}-${p.fen}`} class="capturada" src={urlPeca(i.tipo, i.cor)} alt="" draggable={false} style={estilo(i.casa) + (p.mesa && i.cor !== p.orientacao ? " rotate(180deg)" : "")} />)}
       {itens.map((i) => (
-        <img key={i.id} data-peca={i.casa} data-cor={i.cor} class={`peca${i.casa === naoAnimar ? " parada" : ""}${p.mesa && i.cor !== p.orientacao ? " virada" : ""}`}
+        <img key={i.id} data-peca={i.casa} data-cor={i.cor} class={`peca${i.casa === naoAnimar ? " parada" : ""}${i.casa === p.ultimo?.[1] ? " andou" : ""}${p.mesa && i.cor !== p.orientacao ? " virada" : ""}`}
           src={urlPeca(i.tipo, i.cor)} alt="" draggable={false} style={estilo(i.casa) + (p.mesa && i.cor !== p.orientacao ? " rotate(180deg)" : "")} />
       ))}
       {p.marcarLegais !== false && alvos.map((c) => marca(c, em(c) ? "captura" : "legal"))}

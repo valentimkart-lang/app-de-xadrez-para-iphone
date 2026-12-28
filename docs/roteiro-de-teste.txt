@@ -8,3 +8,4 @@ Roteiro de teste no iPhone (uns 10 minutos)
 6. Abra Dois no mesmo iPhone, ligue o modo mesa e jogue alguns lances com o aparelho deitado entre vocês.
 7. Resolva cinco puzzles e erre um de propósito.
 8. Suba o bot para 2600 e jogue dez lances. Se o app recarregar sozinho, faltou memória: anote o modelo do iPhone.
+9. Em Ajustes, Tabuleiro e peças, troque o conjunto e as cores, jogue alguns lances tocando nas casas e veja se as peças deslizam sem engasgar.

@@ -5,28 +5,46 @@ import { novoPerfil, type PerfilJogador } from "../puzzles/puzzles.ts";
 import { silenciar } from "../som/som.ts";
 import type { PerfilBot } from "../bots/tipos.ts";
 import { Partida } from "../nucleo/partida.ts";
+import { corValida, legivelSobre, luminancia } from "./cores.ts";
 
 export type Tela =
   | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
-  | { nome: "partidas" } | { nome: "ajustes" } | { nome: "revisao"; partida: EstadoPartida; volta: "inicio" | "partidas" };
+  | { nome: "partidas" } | { nome: "ajustes" } | { nome: "aparencia"; volta: "ajustes" | "jogo" } | { nome: "revisao"; partida: EstadoPartida; volta: "inicio" | "partidas" };
 export const tela = signal<Tela>({ nome: "inicio" });
 export const ir = (t: Tela) => { tela.value = t; };
+
+export type Animacao = "sem" | "rapida" | "normal" | "lenta";
+export const DURACAO: Record<Animacao, number> = { sem: 0, rapida: 130, normal: 240, lenta: 420 };
+export const CASAS = { casaEscura: "#5f8c94", casaClara: "#e9dcc0" };
 
 export interface Config {
   som: boolean; marcarLegais: boolean; perfil: string | null; nivelBot: number; bot: string;
   ritmo: Ritmo; ritmoLocal: Ritmo; cor: Cor | "sorteio"; nomesLocal: [string, string]; mesa: boolean; pulouInstalar: boolean;
+  pecas: string; casaEscura: string; casaClara: string; animacao: Animacao;
 }
 const PADRAO: Config = {
   som: true, marcarLegais: true, perfil: null, nivelBot: 700, bot: "generico", ritmo: { base: 600_000, incremento: 0 },
   ritmoLocal: { base: 600_000, incremento: 0 }, cor: "sorteio", nomesLocal: ["", ""], mesa: false, pulouInstalar: false,
+  pecas: "roque", ...CASAS, animacao: "normal",
 };
 const lerJson = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; } };
 export const config = signal<Config>({ ...PADRAO, ...lerJson<Partial<Config>>("roque.config") });
 silenciar(!config.value.som);
+vestir();
+/** Leva cores e velocidade para o CSS. As cores do resto do app não mudam. */
+function vestir() {
+  if (typeof document === "undefined") return;
+  const { casaEscura, casaClara, animacao } = config.value, e = corValida(casaEscura) ? casaEscura : CASAS.casaEscura, c = corValida(casaClara) ? casaClara : CASAS.casaClara;
+  const ponto = (f: string) => (luminancia(f) > 0.1 ? "#122430" : "#ffffff"), v = {
+    "--casa-escura": e, "--casa-clara": c, "--letra-na-escura": legivelSobre(e, c), "--letra-na-clara": legivelSobre(c, e),
+    "--ponto-na-escura": ponto(e), "--ponto-na-clara": ponto(c), "--deslize": `${DURACAO[animacao] ?? DURACAO.normal}ms`,
+  };
+  for (const [k, x] of Object.entries(v)) document.documentElement.style.setProperty(k, x);
+}
 export function configurar(c: Partial<Config>) {
   config.value = { ...config.value, ...c };
   try { localStorage.setItem("roque.config", JSON.stringify(config.value)); } catch { /* sem espaço: vale até fechar */ }
-  silenciar(!config.value.som);
+  silenciar(!config.value.som); vestir();
 }
 
 /** A partida em andamento fica no localStorage porque a gravação é imediata, mesmo com o app sendo fechado. */

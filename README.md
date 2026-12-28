@@ -23,6 +23,8 @@ O bot sorteia lances com as probabilidades da Maia-3, uma rede treinada para pre
 
 A revisão usa o Stockfish e as faixas de perda por lance divulgadas pelo chess.com. São estimativas próprias a curva de pontos esperados por rating, a precisão (fórmula pública do Lichess), o rating da partida e os critérios de brilhante, ótimo e chance perdida.
 
+Os conjuntos de peças ficam em `public/pecas/`, um JSON por conjunto com uma imagem para cada peça, e a lista está em `src/ui/pecas.ts`. Os 20 conjuntos de imagens foram recortados de duas pranchas enviadas pelo dono do projeto, com os scripts de `scripts/pecas/`.
+
 Os níveis do bot foram espaçados com partidas entre bots, em amostras pequenas. A escala do chess.com é aproximada.
 
 Mais em [como adicionar bots](docs/como-adicionar-bots.md).

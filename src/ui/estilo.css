@@ -99,16 +99,18 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px;
 .relogio.ativo { background: var(--clara); color: #1f2f3b; } .relogio.ativo.pouco { background: #c63a34; color: #fff; }
 
 .tabuleiro { position: relative; width: 100%; aspect-ratio: 1; flex: none; touch-action: none; overflow: visible; z-index: 1;
-  background: conic-gradient(var(--escura) 25%, var(--clara) 0 50%, var(--escura) 0 75%, var(--clara) 0) 0 0 / 25% 25%; }
-.tabuleiro .peca, .marca { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; pointer-events: none; }
-.peca { transition: transform .17s ease-out; will-change: transform; z-index: 2; } .peca.parada, .peca.arrastando { transition: none; } .peca.arrastando { z-index: 9; }
+  background: conic-gradient(var(--casa-escura) 25%, var(--casa-clara) 0 50%, var(--casa-escura) 0 75%, var(--casa-clara) 0) 0 0 / 25% 25%; }
+.tabuleiro .peca, .capturada, .marca { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; pointer-events: none; }
+.peca { transition: transform var(--deslize) cubic-bezier(.3, .1, .25, 1); will-change: transform; z-index: 2; } .peca.andou { z-index: 3; } .peca.parada { transition-duration: min(80ms, var(--deslize)); } .peca.arrastando { transition: none; z-index: 9; }
+.capturada { opacity: 0; z-index: 1; animation: capturada var(--deslize) linear; } @keyframes capturada { 0%, 65% { opacity: 1; } }
 .promocao .virada { transform: rotate(180deg); }
-.coordenadas span { position: absolute; font: 700 10px system-ui; color: var(--clara); pointer-events: none; padding: 2px 3px; line-height: 1; } .coordenadas [data-clara=true] { color: #4b757d; }
+.coordenadas span { position: absolute; font: 700 10px system-ui; color: var(--letra-na-escura); pointer-events: none; padding: 2px 3px; line-height: 1; } .coordenadas [data-clara=true] { color: var(--letra-na-clara); }
 .coordenadas .lin { left: 0; } .coordenadas .col { bottom: 0; width: 12.5%; text-align: right; }
 .marca.ultimo { background: #ffb35c80; } .marca.sel { background: #ff7a5999; } .marca.prelance { background: #6d5bd08c; } .marca.dica { background: #ffd34da6; }
 .marca.xeque { background: radial-gradient(circle, #ff2d1f 20%, #e0281c99 55%, transparent 75%); }
 .marca.sobre { box-shadow: inset 0 0 0 4px #fff8; z-index: 3; }
-.marca.legal { background: radial-gradient(circle, #12243059 17%, transparent 18.5%); z-index: 3; } .marca.captura { background: radial-gradient(circle, transparent 58%, #12243066 59% 69%, transparent 70%); z-index: 3; }
+.marca.legal, .marca.captura { --ponto: var(--ponto-na-escura); opacity: .38; z-index: 3; } .marca[data-clara=true] { --ponto: var(--ponto-na-clara); }
+.marca.legal { background: radial-gradient(circle, var(--ponto) 17%, transparent 18.5%); } .marca.captura { background: radial-gradient(circle, transparent 58%, var(--ponto) 59% 69%, transparent 70%); }
 .setas { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
 .selo, .bola { display: inline-grid; place-items: center; color: #fff; font: 800 12px/1 system-ui; border-radius: 50%; }
 .selo { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; z-index: 5; pointer-events: none; box-shadow: 0 1px 3px #0006; font-size: 14px; }
@@ -152,4 +154,14 @@ dl { display: flex; gap: 18px; margin: 0; text-align: right; } dt { font-size: 1
 @media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) { .deitado { display: grid; } }
 @media (max-height: 700px) { .revisao .palco .grafico { height: 22px; } .jogador { height: 48px; } .avatar { width: 34px; height: 34px; } .tecnico { height: 84px; } .tecnico p { font-size: 13.5px; } .tecnico strong { font-size: 16px; } .topo { height: 44px; } .acoes { min-height: 58px; } .acoes button { min-height: 50px; } .cartao { min-height: 92px; } .cartao.bot { min-height: 108px; } .cartao.bot img { width: 86px; height: 86px; } .cartao img { width: 70px; height: 70px; } .recado { min-height: 46px; padding: 2px 16px 6px; } }
 @media (min-width: 521px) { .veu { align-items: center; } .folha { border-radius: 24px; } .tabuleiro { width: min(100%, 62vh); margin: 0 auto; } }
-@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+.vitrine { flex: none; overflow: hidden; aspect-ratio: 2; } .vitrine .tabuleiro { width: 100%; } .vitrine .coordenadas .col { display: none; }
+.abas { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin: 12px 16px 4px; border-radius: 14px; background: var(--papel); } .rola .abas { margin: 12px 0; }
+.abas button { min-height: 44px; border-radius: 11px; font-weight: 650; font-size: 15px; color: var(--fraco); } .abas .atual { background: var(--papel2); color: var(--texto); }
+.conjuntos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .conjuntos button { border-radius: 14px; background: var(--papel); border: 2px solid transparent; padding: 6px 6px 9px; font-weight: 600; font-size: 14px; } .conjuntos .ligado { border-color: var(--coral); background: var(--papel2); }
+.conjuntos span { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 9px; overflow: hidden; margin-bottom: 7px; } .conjuntos i { aspect-ratio: 1; background: var(--casa-escura); } .conjuntos i:nth-child(odd) { background: var(--casa-clara); } .conjuntos img { width: 100%; height: 100%; display: block; }
+.amostra { display: inline-block; width: 18px; height: 18px; border-radius: 5px; margin-right: 8px; vertical-align: -3px; box-shadow: inset 0 0 0 1px #fff4; }
+.disco { position: relative; width: min(200px, 50vw); aspect-ratio: 1; margin: 2px auto 10px; border-radius: 50%; touch-action: none; background: radial-gradient(closest-side, #fff, #fff0), conic-gradient(from 90deg, red, #f0f, #00f, #0ff, #0f0, #ff0, red); }
+.disco::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #000; opacity: var(--sombra); } .disco i { position: absolute; width: 32px; height: 32px; margin: -16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #0008, 0 2px 6px #0008; }
+.barra-cor { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; } .barra-cor input[type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 9px; background: var(--faixa); } .barra-cor input[type=range]::-webkit-slider-thumb { margin-top: -6px; background: var(--cor); border: 3px solid #fff; box-shadow: 0 0 0 1px #0008; }
+/* O deslize das peças tem controle próprio em Tabuleiro e peças, por isso fica fora desta regra. */
+@media (prefers-reduced-motion: reduce) { *:not(.peca):not(.capturada), *::after { animation: none !important; transition: none !important; } }

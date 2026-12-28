@@ -4,8 +4,9 @@ import { ehIphone, instalado } from "../../dados/instalador.ts";
 import { novoPerfil, type PerfilJogador } from "../../puzzles/puzzles.ts";
 import { tocar } from "../../som/som.ts";
 import { Chave, compartilharArquivo, Folha, Topo } from "../comum.tsx";
-import { avisar, carregarPerfis, config, configurar, perfilAtual, perfis, salvarPerfil } from "../estado.ts";
+import { avisar, carregarPerfis, config, configurar, ir, perfilAtual, perfis, salvarPerfil } from "../estado.ts";
 import { Icone } from "../icones.tsx";
+import { urlPeca } from "../pecas.ts";
 import { EstadoOffline, PassosInstalar } from "./Inicio.tsx";
 
 const REPO = import.meta.env.VITE_REPO as string | undefined;
@@ -41,6 +42,7 @@ export function Ajustes() {
         <button class="so-icone" aria-label={`Editar ${p.nome}`} onClick={() => setEdita(p)}><Icone n="ajustes" /></button></div>)}
       <button class="botao vazado" onClick={() => setEdita("novo")}><Icone n="pessoa" />Novo perfil</button>
       <h2>Jogo</h2>
+      <button class="linha" onClick={() => ir({ nome: "aparencia", volta: "ajustes" })}><span><strong>Tabuleiro e peças</strong><small>Conjuntos, cores das casas e movimento</small></span><img src={urlPeca("n", "w")} alt="" width={44} height={44} /></button>
       <Chave ligado={c.som} aoMudar={(som) => { configurar({ som }); if (som) tocar("lance"); }} nome="Sons" nota="Também respeita o modo silencioso do iPhone." />
       <Chave ligado={c.marcarLegais} aoMudar={(marcarLegais) => configurar({ marcarLegais })} nome="Mostrar lances possíveis" />
       <h2>Sem internet</h2><EstadoOffline />

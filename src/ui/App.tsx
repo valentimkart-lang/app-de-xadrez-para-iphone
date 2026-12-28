@@ -3,6 +3,7 @@ import { atualizar, baixarPesados, instalado, offline, versaoNova } from "../dad
 import { aviso, ir, perfilAtual, tela } from "./estado.ts";
 import { Icone } from "./icones.tsx";
 import { Ajustes } from "./telas/Ajustes.tsx";
+import { Aparencia } from "./telas/Aparencia.tsx";
 import { Inicio } from "./telas/Inicio.tsx";
 import { Jogo } from "./telas/Jogo.tsx";
 import { Partidas } from "./telas/Partidas.tsx";
@@ -20,7 +21,7 @@ export function App() {
   return <>
     {t.nome === "inicio" && <Inicio />}{t.nome === "novo-bot" && <NovoBot />}{t.nome === "novo-local" && <NovoLocal />}
     {t.nome === "jogo" && <Jogo />}
-    {t.nome === "puzzles" && <Puzzles key={perfilAtual.value.id} />}{t.nome === "partidas" && <Partidas />}{t.nome === "ajustes" && <Ajustes />}
+    {t.nome === "puzzles" && <Puzzles key={perfilAtual.value.id} />}{t.nome === "partidas" && <Partidas />}{t.nome === "ajustes" && <Ajustes />}{t.nome === "aparencia" && <Aparencia volta={t.volta} />}
     {t.nome === "revisao" && <Revisao key={t.partida.id} partida={t.partida} volta={t.volta} />}
     {comMenu && versaoNova.value && <button class="nova-versao" onClick={atualizar}>Versão nova pronta. Toque para atualizar.</button>}
     {comMenu && <nav class="menu">{MENU.map(([nome, rotulo, icone]) => <button key={nome} class={t.nome === nome ? "atual" : ""} onClick={() => ir({ nome })}><Icone n={icone} />{rotulo}</button>)}</nav>}

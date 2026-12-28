@@ -1,3 +1,24 @@
+import { signal } from "@preact/signals";
+import { config } from "./estado.ts";
+
+/** Conjuntos de imagens em public/pecas/<id>.json: um data URL por peça ("wk", "bp"...). O "roque" é desenhado aqui embaixo. */
+export const CONJUNTOS = [
+  { grupo: "Do app", itens: [["roque", "Roque"]] },
+  { grupo: "Minimalistas", itens: [["linha-unica", "Linha única"], ["silhueta", "Silhueta sólida"], ["geometrico", "Geométrico puro"], ["icone", "Ícone vetorial"], ["nordico", "Escandinavo"], ["papel", "Papel cortado"], ["duotone", "Duotone"], ["contorno", "Contorno duplo"], ["totem", "Totem modular"], ["estencil", "Estêncil"]] },
+  { grupo: "Temáticos", itens: [["pixel", "Pixel art"], ["bauhaus", "Bauhaus"], ["medieval", "Fantasia medieval"], ["steampunk", "Steampunk"], ["neon", "Neon"], ["madeira", "Madeira"], ["cristal", "Cristal"], ["cartoon", "Cartoon"], ["gotico", "Gótico"], ["egipcio", "Egípcio"]] },
+] as { grupo: string; itens: [id: string, nome: string][] }[];
+
+const carregados = signal<Record<string, Record<string, string>>>({});
+export const conjuntoPronto = (id: string) => id === "roque" || id in carregados.value;
+export async function carregarConjunto(id: string): Promise<void> {
+  if (conjuntoPronto(id)) return;
+  if (!CONJUNTOS.some((g) => g.itens.some((i) => i[0] === id))) throw new Error(`conjunto desconhecido: ${id}`);
+  const r = await fetch(`./pecas/${id}.json`);
+  if (!r.ok) throw new Error(`peças ${id}: ${r.status}`);
+  const dados = await r.json();
+  carregados.value = { ...carregados.value, [id]: dados };
+}
+
 /** Peças desenhadas para o Roque: silhuetas de recorte, base comum e um único traço de detalhe. */
 const BASE = `<rect x="21" y="79" width="58" height="12" rx="6"/>`;
 const FORMAS: Record<string, { corpo: string; detalhe: string }> = {
@@ -38,8 +59,9 @@ export function svgPeca(tipo: string, cor: "w" | "b"): string {
 }
 
 const cache = new Map<string, string>();
-export function urlPeca(tipo: string, cor: "w" | "b"): string {
-  const k = cor + tipo;
+export function urlPeca(tipo: string, cor: "w" | "b", conjunto = config.value.pecas): string {
+  const k = cor + tipo, imagem = carregados.value[conjunto]?.[k];
+  if (imagem) return imagem;
   if (!cache.has(k)) cache.set(k, `data:image/svg+xml,${encodeURIComponent(svgPeca(tipo, cor))}`);
   return cache.get(k)!;
 }

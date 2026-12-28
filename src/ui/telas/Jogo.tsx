@@ -198,7 +198,8 @@ export function Jogo() {
       </Folha>}
       {modal === "menu" && <Folha titulo={`${contraBot ? "Contra o bot" : "Dois jogadores"}, ${ritmoPorExtenso(e.ritmo).toLowerCase()}`} aoFechar={() => setModal(null)}>
         {!p.acabou && <><button class="botao secundario" disabled={e.lances.length < 2} onClick={proporEmpate}><Icone n="empate" />Propor empate</button>
-          <button class="botao secundario" onClick={() => setModal("desistir")}><Icone n="bandeira" />Desistir</button></>}
+          <button class="botao secundario" onClick={() => setModal("desistir")}><Icone n="bandeira" />Desistir</button>
+          <button class="botao secundario" onClick={() => ir({ nome: "aparencia", volta: "jogo" })}><Icone n="tabuleiro" />Tabuleiro e peças</button></>}
         <button class="botao secundario" disabled={!e.lances.length} onClick={() => setModal("pgn")}><Icone n="enviar" />Exportar PGN</button>
         <button class="botao vazado" onClick={() => setModal(null)}>Fechar</button>
       </Folha>}
