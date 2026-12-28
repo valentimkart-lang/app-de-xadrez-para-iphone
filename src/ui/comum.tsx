@@ -28,18 +28,19 @@ export function Folha({ aoFechar, children, titulo }: { aoFechar?: () => void; c
   );
 }
 
-export function BarraJogador({ nome, rating, cor, fen, tempo, ativo, virada, extra }: {
-  nome: string; rating?: number; cor: Cor; fen: string; tempo?: number | null; ativo?: boolean; virada?: boolean; extra?: string | null;
+export function BarraJogador({ nome, rating, cor, fen, tempo, ativo, virada, extra, foto, fala }: {
+  nome: string; rating?: number; cor: Cor; fen: string; tempo?: number | null; ativo?: boolean; virada?: boolean; extra?: string | null; foto?: string; fala?: string | null;
 }) {
   const c = capturadas(fen), pegou = c[cor === "w" ? "b" : "w"], saldo = cor === "w" ? c.saldo : -c.saldo;
   return (
     <div class={`jogador${virada ? " virada" : ""}`}>
-      <img class={`avatar ${cor}`} src={urlPeca("k", cor)} alt={cor === "w" ? "Brancas" : "Pretas"} draggable={false} />
+      {foto ? <img class="avatar foto" src={`./${foto}`} alt={nome} draggable={false} /> : <img class={`avatar ${cor}`} src={urlPeca("k", cor)} alt={cor === "w" ? "Brancas" : "Pretas"} draggable={false} />}
       <div class="quem">
         <strong>{nome}{rating ? <small> {rating}</small> : null}</strong>
         <span class="capturas">
           {extra ? <em>{extra}</em> : <>{pegou.map((t, i) => <img key={i} class={pegou[i - 1] === t ? "junta" : ""} src={urlPeca(t, cor === "w" ? "b" : "w")} alt="" draggable={false} />)}{saldo > 0 && <b>+{saldo}</b>}</>}
         </span>
+        {fala && <p class="fala" role="status" key={fala}>{fala}</p>}
       </div>
       {tempo != null && <time class={`relogio${ativo ? " ativo" : ""}${tempo < 20_000 ? " pouco" : ""}`}>{formatar(tempo)}</time>}
     </div>

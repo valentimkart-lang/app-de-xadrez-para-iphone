@@ -92,7 +92,12 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px;
 .jogador { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 12px; flex: none; }
 .jogador.virada { transform: rotate(180deg); }
 .avatar { width: 40px; height: 40px; border-radius: 11px; padding: 3px; } .avatar.w { background: var(--escura); } .avatar.b { background: var(--clara); }
-.quem { flex: 1; min-width: 0; display: grid; gap: 1px; } .quem strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.foto { background: #fff; padding: 2px; border-radius: 8px; }
+.fala { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 2; margin: 0; max-width: 100%; padding: 7px 12px; border-radius: 4px 14px 14px 14px; background: var(--texto); color: #1f2f3b; font-size: 14.5px; font-weight: 600; line-height: 1.2; animation: surge .15s; }
+.despedida { display: flex; align-items: center; gap: 14px; margin: 4px 0 14px; } .despedida img { width: 72px; height: 72px; flex: none; background: #fff; padding: 2px; border-radius: 12px; } .despedida q { quotes: none; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: var(--texto); color: #1f2f3b; font-weight: 600; }
+.bots { margin-bottom: 14px; } .bots .linha { justify-content: flex-start; border: 2px solid transparent; } .bots .ligado { border-color: var(--coral); background: var(--papel2); } .bots strong { white-space: normal; } .bots em { font: 650 14px var(--f); color: var(--fraco); max-width: none; margin-left: 4px; }
+.retrato { width: 72px; height: 72px; flex: none; border-radius: 12px; } .retrato.w { background: var(--escura); padding: 8px; }
+.quem { position: relative; flex: 1; min-width: 0; display: grid; gap: 1px; } .quem strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
 .quem em { font-style: normal; font-size: 13px; color: var(--fraco); }
 .capturas { display: flex; align-items: center; height: 20px; justify-self: start; } .capturas:has(img) { background: var(--escura); border-radius: 6px; padding: 0 5px 0 3px; } .capturas:has(img) b { color: #fff; } .capturas img { width: 18px; height: 18px; margin-left: 1px; } .capturas .junta { margin-left: -9px; } .capturas b { font-size: 13px; color: var(--fraco); margin-left: 5px; }
 .relogio { min-width: 96px; padding: 5px 12px; border-radius: 11px; background: var(--papel); color: var(--fraco); font-size: 25px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }

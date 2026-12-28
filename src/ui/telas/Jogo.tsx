@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "preact/hooks";
+import { Falador, foiMuitoBom, type Momento, momentoDoFim, momentoDoLance, semTempo } from "../../bots/falas.ts";
 import { criarBot, perfilGenerico } from "../../bots/registro.ts";
 import type { Bot, Contexto, PerfilBot } from "../../bots/tipos.ts";
 import { guardar } from "../../dados/banco.ts";
@@ -9,7 +10,7 @@ import { tempoDe } from "../../nucleo/relogio.ts";
 import type { Cor, EstadoPartida } from "../../nucleo/tipos.ts";
 import { outra } from "../../nucleo/tipos.ts";
 import { somDoLance, tocar } from "../../som/som.ts";
-import { avisar, botsImportados, config, configurar, emAndamento, ir, salvarPartida } from "../estado.ts";
+import { avisar, botsProntos, config, configurar, emAndamento, ir, salvarPartida } from "../estado.ts";
 import { BarraJogador, Folha, FolhaPgn, ListaLances, Topo } from "../comum.tsx";
 import { Icone } from "../icones.tsx";
 import { Tabuleiro } from "../Tabuleiro.tsx";
@@ -24,7 +25,12 @@ export function reiDe(fen: string): string | null {
 
 const perfilDo = (e: EstadoPartida): PerfilBot => {
   const j = e.jogadores[outra(e.humano!)];
-  return botsImportados.value.find((b) => b.id === j.bot) ?? perfilGenerico(j.rating ?? 700);
+  return botsProntos().find((b) => b.id === j.bot) ?? perfilGenerico(j.rating ?? 700);
+};
+
+const novoFalador = (e: EstadoPartida): Falador | null => {
+  const b = e.modo === "bot" ? perfilDo(e) : null, chave = `roque.falas.${b?.id}`;
+  return b?.falas ? new Falador(b.falas, e.id, { ler: () => localStorage.getItem(chave), gravar: (s) => { try { localStorage.setItem(chave, s); } catch { /* sem espaço: só perde a memória */ } } }) : null;
 };
 
 /** Quanto o bot "pensa": mais nas posições cheias, menos com pouco tempo, nunca a ponto de cair a seta. */
@@ -49,11 +55,24 @@ export function Jogo() {
   const bot = useRef<Bot | null>(null);
   const escondidoEm = useRef<number | null>(null);
   const empateEm = useRef(-99);
+  const falador = useRef<Falador | null | undefined>(undefined);
+  if (falador.current === undefined) falador.current = novoFalador(e);
+  const [fala, setFala] = useState<string | null>(null), [falaFinal, setFalaFinal] = useState<string | null>(null), calar = useRef(0);
   const prelanceRef = useRef(prelance); prelanceRef.current = prelance;
 
   const mudou = () => { salvarPartida(p.estado); redesenhar(0); };
 
+  const falar = (q: Momento) => {
+    const f = falador.current?.falar(q, Math.floor(p.estado.lances.length / 2));
+    if (!f) return;
+    setFala(f); clearTimeout(calar.current); calar.current = window.setTimeout(() => setFala(null), 5000);
+  };
+  const falarAgora = useRef(falar); falarAgora.current = falar;
+  useEffect(() => () => clearTimeout(calar.current), []);
+
   const encerrou = () => {
+    const r = p.estado.resultado; setFala(null);
+    if (r && falador.current) setFalaFinal(falador.current.falar(momentoDoFim(r, outra(p.estado.humano!)), Math.floor(p.estado.lances.length / 2)));
     setPrelance(null); setModal("fim"); tocar("fim");
     guardar("partidas", p.estado).catch(() => avisar("Não foi possível salvar no histórico"));
   };
@@ -63,12 +82,13 @@ export function Jogo() {
     if (!l) { if (p.acabou) { mudou(); encerrou(); } return false; }
     setVendo(null); mudou(); tocar(somDoLance(l.san));
     if (p.acabou) setTimeout(encerrou, 500);
+    else if (falador.current) { const q = momentoDoLance(p.estado, outra(e.humano!)); if (q) falar(q); }
     return true;
   };
 
   // Partida nova ou retomada.
   useEffect(() => {
-    if (!e.lances.length) tocar("inicio");
+    if (!e.lances.length) { tocar("inicio"); falar("inicio"); }
     p.retomar(); mudou();
     return () => { p.pausarEm(Date.now()); salvarPartida(p.estado); maia.liberar(); stockfish.liberar(); };
   }, []);
@@ -119,8 +139,11 @@ export function Jogo() {
     const pensar = tempoDePensar(p.estado, p.vez, p.chess.moves().length, Date.now());
     (async () => {
       try {
-        const u = await bot.current!.escolherLance(contexto(c.signal));
-        await new Promise((ok) => setTimeout(ok, Math.max(0, pensar - (performance.now() - t0))));
+        const f = falador.current, rel = p.estado.relogio;
+        if (f && rel && semTempo(p.estado, tempoDe(rel, p.vez, Date.now()))) falar("tempo");
+        if (f?.pode("boa", Math.floor(n / 2)) && !(rel && semTempo(p.estado, tempoDe(rel, p.vez, Date.now()))) && await foiMuitoBom(p.estado, bot.current!.perfil.modelo?.elo ?? 900, motores, c.signal)) falar("boa");
+        const ctx = contexto(c.signal), u = await bot.current!.escolherLance(ctx);
+        await new Promise((ok) => setTimeout(ok, Math.max(0, (bot.current!.tempoDoLance?.(ctx, u) ?? pensar) - (performance.now() - t0))));
         if (c.signal.aborted || p.estado.lances.length !== n) return;
         if (!jogar(u) || p.acabou) return;
         const pre = prelanceRef.current;
@@ -152,16 +175,16 @@ export function Jogo() {
     const j = p.estado.jogadores;
     const nova = novaPartida({ modo: e.modo, w: j.b, b: j.w, ritmo: e.ritmo, humano: e.humano && outra(e.humano), mesa: e.mesa });
     p.estado = { ...p.estado, relogio: null };
-    ref.current = new Partida(nova); salvarPartida(nova); setModal(null); setVendo(null); setPrelance(null); setBaixo(nova.humano ?? "w"); empateEm.current = -99; tocar("inicio");
+    ref.current = new Partida(nova); salvarPartida(nova); falador.current = novoFalador(nova); setFalaFinal(null); setFala(null); setTimeout(() => falarAgora.current("inicio"), 0); setModal(null); setVendo(null); setPrelance(null); setBaixo(nova.humano ?? "w"); empateEm.current = -99; tocar("inicio");
     setTentativa((n) => n + 1);
   };
 
   const ultimoIndice = e.lances.length - 1, indice = vendo ?? ultimoIndice, aoVivo = indice === ultimoIndice;
   const fen = indice < 0 ? e.fenInicial : e.lances[indice].fen, lance = e.lances[indice];
-  const agora = Date.now(), cima = outra(baixo);
+  const agora = Date.now(), cima = outra(baixo), perfilBot = contraBot ? perfilDo(e) : null;
   const irPara = (i: number) => setVendo(i >= ultimoIndice ? null : Math.max(-1, i));
   const barra = (cor: Cor, virada = false) => (
-    <BarraJogador nome={e.jogadores[cor].nome} rating={contraBot ? e.jogadores[cor].rating : undefined} cor={cor} fen={fen} virada={virada}
+    <BarraJogador nome={e.jogadores[cor].nome} rating={contraBot ? e.jogadores[cor].rating : undefined} cor={cor} fen={fen} virada={virada} foto={cor !== e.humano ? perfilBot?.foto : undefined} fala={contraBot && cor !== e.humano ? fala : null}
       tempo={e.relogio && tempoDe(e.relogio, cor, agora)} ativo={!p.acabou && p.vez === cor}
       extra={contraBot && cor !== e.humano && vezDoBot && estadoBot === "abrindo" ? "Abrindo o bot…" : null} />
   );
@@ -216,6 +239,7 @@ export function Jogo() {
       {modal === "pgn" && <FolhaPgn partida={p.estado} aoFechar={() => setModal(p.acabou ? "fim" : null)} />}
       {modal === "fim" && r && <Folha titulo={titulo} aoFechar={() => setModal(null)}>
         <p class="motivo">Por {motivoPorExtenso(r)}</p>
+        {falaFinal && <div class="despedida">{perfilBot?.foto && <img src={`./${perfilBot.foto}`} alt={perfilBot.nome} />}<q>{falaFinal}</q></div>}
         <button class="botao" disabled={e.lances.length < 2} onClick={() => ir({ nome: "revisao", partida: p.estado, volta: "inicio" })}><Icone n="lupa" />Revisar partida</button>
         <button class="botao secundario" onClick={outraPartida}><Icone n="repetir" />Jogar de novo com as cores trocadas</button>
         <div class="dupla"><button class="botao vazado" onClick={() => setModal("pgn")}>Exportar PGN</button><button class="botao vazado" onClick={() => setModal(null)}>Ver tabuleiro</button></div>

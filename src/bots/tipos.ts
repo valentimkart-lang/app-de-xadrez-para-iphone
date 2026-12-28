@@ -1,6 +1,8 @@
 import type { Cor, EstadoPartida } from "../nucleo/tipos.ts";
 import type { MotorUci } from "../motores/uci.ts";
 import type { Maia } from "../motores/maia.ts";
+import type { Falas } from "./falas.ts";
+import type { ModeloTempo } from "./pessoal/tempo.ts";
 
 /** Lances já jogados por alguém em cada posição: chave da posição -> lance uci -> vezes. */
 export type Repertorio = Record<string, Record<string, number>>;
@@ -25,6 +27,14 @@ export interface PerfilBot {
   repertorio?: Repertorio;
   estilo?: Estilo;
   origem?: string;
+  /** texto e imagem da tela de escolha; a foto é um caminho dentro do app */
+  descricao?: string;
+  foto?: string;
+  falas?: Falas;
+  /** treinado com as partidas da pessoa (tipo "pessoal") */
+  modelo?: { elo: number; k: number; nos: number;
+    /** abaixo de 1 concentra o sorteio; regulada pela força em partidas inteiras (scripts/pessoal/estilo.ts) */
+    temperatura?: number; pesos: Record<string, number>; tempo: ModeloTempo; feitoCom?: { partidas: number; de: string; ate: string } };
 }
 
 export interface Contexto {
@@ -42,6 +52,8 @@ export interface Bot {
   preparar(): Promise<void>;
   escolherLance(c: Contexto): Promise<string>;
   aceitaEmpate(c: Contexto): Promise<boolean>;
+  /** quanto a pessoa pensaria neste lance, em ms; sem isto, o app usa o tempo padrão */
+  tempoDoLance?(c: Contexto, lance: string): number;
 }
 
 export interface Motores { stockfish(): MotorUci; maia(): Maia; aleatorio?: () => number }

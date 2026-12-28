@@ -7,3 +7,4 @@ public/motores
 .env.*
 !.env.example
 .DS_Store
+.bots-cache

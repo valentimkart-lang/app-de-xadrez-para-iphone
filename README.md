@@ -21,6 +21,8 @@ npm run e2e      # partidas completas em WebKit; precisa do pacote playwright di
 
 O bot sorteia lances com as probabilidades da Maia-3, uma rede treinada para prever o que gente de cada rating joga. O Stockfish veta entregas que quase ninguém do nível faria. Acima de 2000, o Stockfish escolhe entre os lances que a Maia propõe.
 
+O bot Valentim joga como uma pessoa de verdade: aberturas, erros, estilo e tempo por lance foram treinados com partidas públicas dela, com o consentimento dela.
+
 A revisão usa o Stockfish e as faixas de perda por lance divulgadas pelo chess.com. São estimativas próprias a curva de pontos esperados por rating, a precisão (fórmula pública do Lichess), o rating da partida e os critérios de brilhante, ótimo e chance perdida.
 
 Os conjuntos de peças ficam em `public/pecas/`, um JSON por conjunto com uma imagem para cada peça, e a lista está em `src/ui/pecas.ts`. Os 20 conjuntos de imagens foram recortados de duas pranchas enviadas pelo dono do projeto, com os scripts de `scripts/pecas/`.

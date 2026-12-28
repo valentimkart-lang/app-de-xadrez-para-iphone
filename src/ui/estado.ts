@@ -4,6 +4,7 @@ import { ler, listar, guardar } from "../dados/banco.ts";
 import { novoPerfil, type PerfilJogador } from "../puzzles/puzzles.ts";
 import { silenciar } from "../som/som.ts";
 import type { PerfilBot } from "../bots/tipos.ts";
+import { BOTS_DO_APP } from "../bots/doApp.ts";
 import { Partida } from "../nucleo/partida.ts";
 import { corValida, legivelSobre, luminancia } from "./cores.ts";
 
@@ -65,6 +66,8 @@ export function salvarPartida(e: EstadoPartida | null) {
 export const perfis = signal<PerfilJogador[]>([]);
 export const perfilAtual = signal<PerfilJogador | null>(null);
 export const botsImportados = signal<PerfilBot[]>([]);
+/** Todos menos o genérico, na ordem da tela de escolha. */
+export const botsProntos = () => [...BOTS_DO_APP, ...botsImportados.value];
 export async function carregarPerfis() {
   perfis.value = (await listar<PerfilJogador>("perfis")).sort((a, b) => a.criadoEm - b.criadoEm);
   if (!perfis.value.length) { const p = novoPerfil("Jogador 1"); await guardar("perfis", p); perfis.value = [p]; }

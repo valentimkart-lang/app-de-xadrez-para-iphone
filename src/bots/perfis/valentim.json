@@ -1,0 +1,18 @@
+{
+  "id": "valentim",
+  "nome": "Valentim",
+  "rating": 700,
+  "descricao": "Sou a escolha certa pra quem quer tomar couro.",
+  "foto": "bots/valentim.jpg",
+  "falas": {
+    "inicio": ["Bora, sem chorar depois hein", "Show, vamo pro jogo", "Já aqueci os pneus, pode vir", "Fala, tá pronto ou quer mais um minutinho?"],
+    "captura": ["Opa, essa aí ficou comigo", "Valeu pelo presente, mano", "Deixou a porta aberta, eu passei"],
+    "perda": ["Putz, não vi essa", "Tá, essa doeu", "Calma que ainda tem corrida"],
+    "xeque": ["Xeque, se vira aí", "Olha o rei passeando"],
+    "boa": ["Boa, essa foi bonita", "Aí sim, jogou demais"],
+    "tempo": ["Eita, o relógio tá me matando", "Última volta, agora é no braço"],
+    "vitoria": ["Bandeirada! Boa partida, mano", "Show, mais uma pra conta", "Quer revanche ou já deu por hoje?"],
+    "derrota": ["Mandou bem, essa foi sua", "Rodei sozinho nessa, bora outra", "Tá, mas a revanche é agora"],
+    "empate": ["Empate? Então ninguém vai dormir feliz", "Justo, mas bora desempatar"]
+  }
+}

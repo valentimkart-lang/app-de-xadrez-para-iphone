@@ -1,4 +1,5 @@
 import { BotGenerico } from "./generico.ts";
+import { BotPessoal } from "./pessoal/pessoal.ts";
 import type { Bot, FabricaBot, Motores, PerfilBot } from "./tipos.ts";
 
 /**
@@ -7,6 +8,7 @@ import type { Bot, FabricaBot, Motores, PerfilBot } from "./tipos.ts";
  */
 const FABRICAS: Record<string, FabricaBot> = {
   generico: (p, m) => new BotGenerico(p, m),
+  pessoal: (p, m) => new BotPessoal(p, m),
 };
 
 export const RATING_MIN = 250, RATING_MAX = 2600;
