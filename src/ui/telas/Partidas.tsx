@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { apagar, listar } from "../../dados/banco.ts";
-import { motivoPorExtenso, ritmoPorExtenso } from "../../nucleo/partida.ts";
+import { contarLances, motivoPorExtenso, ritmoPorExtenso } from "../../nucleo/partida.ts";
 import type { EstadoPartida } from "../../nucleo/tipos.ts";
 import { Folha, FolhaPgn, Topo } from "../comum.tsx";
 import { ir } from "../estado.ts";
@@ -23,7 +23,7 @@ export function Partidas() {
     <div class="rola">
       {ps?.length === 0 && <div class="vazio-grande"><p>Nenhuma partida terminada ainda.</p><button class="botao" onClick={() => ir({ nome: "novo-bot" })}>Jogar contra o bot</button></div>}
       {ps?.map((p) => { const [d, c] = desfecho(p); return <button key={p.id} class="linha" onClick={() => setSel(p)}>
-        <span><strong>{p.jogadores.w.nome} × {p.jogadores.b.nome}</strong><small>{new Date(p.criadaEm).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })} · {ritmoPorExtenso(p.ritmo)} · {Math.ceil(p.lances.length / 2)} lances</small></span>
+        <span><strong>{p.jogadores.w.nome} × {p.jogadores.b.nome}</strong><small>{new Date(p.criadaEm).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })} · {ritmoPorExtenso(p.ritmo)} · {contarLances(p)}</small></span>
         <em class={c}>{d}</em></button>; })}
     </div>
     {sel && !pgn && !certeza && <Folha titulo={`${sel.jogadores.w.nome} × ${sel.jogadores.b.nome}`} aoFechar={fechar}>

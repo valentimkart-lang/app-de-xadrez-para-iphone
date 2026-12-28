@@ -169,3 +169,5 @@ export function capturadas(fen: string): { w: string[]; b: string[]; saldo: numb
   };
   return { w: faltam("w"), b: faltam("b"), saldo };
 }
+
+export const contarLances = (e: EstadoPartida) => { const n = Math.ceil(e.lances.length / 2); return `${n} ${n === 1 ? "lance" : "lances"}`; };

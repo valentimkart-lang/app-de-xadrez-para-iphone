@@ -81,13 +81,14 @@ export function precisaoDaPartida(cpsBrancas: number[], cor: "w" | "b"): number 
 
 /** Precisão média por rating, medida em partidas entre os bots deste app (scripts/ajustar-curva.ts). */
 export const PRECISAO_RATING: [number, number][] = [
-  [45, 250], [58, 500], [68, 900], [76, 1300], [83, 1700], [89, 2100], [94, 2500], [98, 2800],
+  [50, 100], [72, 250], [77, 600], [81, 1000], [83.5, 1500], [86.5, 2000], [92.5, 2600], [98, 2900],
 ];
 export function ratingEstimado(precisao: number, rating: number | undefined, lances: number): number {
   const bruto = interpolar(PRECISAO_RATING, precisao);
-  // Poucos lances dizem pouco: a estimativa se aproxima do rating conhecido.
+  // Uma partida só diz pouco (a precisão varia uns 7 pontos no mesmo nível), então a
+  // estimativa fica entre o que a precisão sugere e o rating conhecido, ou o padrão.
   const confianca = 0.65 * Math.min(1, lances / 25);
-  const r = rating ? confianca * bruto + (1 - confianca) * rating : bruto;
+  const r = confianca * bruto + (1 - confianca) * (rating ?? RATING_PADRAO);
   return Math.min(3000, Math.max(100, Math.round(r / 50) * 50));
 }
 

@@ -17,6 +17,7 @@ async function carregar(base: string) {
   // Uma linha só: threads exigiriam cabeçalhos que o GitHub Pages não envia, e aqueceriam mais o aparelho.
   maia = new Maia3({ modelBytes: modelo, numThreads: 1, topK: 0 });
   await maia.load();
+  env.wasm.wasmBinary = undefined; // 15 MB que não servem mais depois de aberto
 }
 
 self.onmessage = async (ev: MessageEvent<{ id: number; tipo: "carregar" | "prever"; base: string; pedido?: PedidoMaia }>) => {

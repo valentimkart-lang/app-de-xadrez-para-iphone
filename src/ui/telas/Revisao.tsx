@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { guardar, ler } from "../../dados/banco.ts";
-import { BASE, motores, stockfish } from "../../motores/navegador.ts";
+import { BASE, maia, motores, stockfish } from "../../motores/navegador.ts";
 import { Cancelado } from "../../motores/uci.ts";
 import { deUci, motivoPorExtenso, placar } from "../../nucleo/partida.ts";
 import { sanDe, sanPt } from "../../nucleo/notacao.ts";
@@ -75,6 +75,7 @@ export function Revisao({ partida: p, volta }: { partida: EstadoPartida; volta: 
 
   useEffect(() => {
     const c = (cancelar.current = new AbortController()); setErro(null);
+    maia.liberar(0); // a revisão só usa o Stockfish
     (async () => {
       const salva = await ler<TRevisao & { id: string }>("revisoes", p.id).catch(() => undefined);
       if (salva?.versao === VERSAO_REVISAO) { if (!c.signal.aborted) setR(salva); return; }
