@@ -1,0 +1,99 @@
+nome: Francesa
+lado: pretas
+lances: 1.e4 e6
+frase: Deixa avançar e ataca a base em d4
+
+== Resumo
+ideia: Responder ao centro branco com d5, apoiado pelo peão de e6. Se as brancas avançarem para e5, você ataca a base da corrente de peões, em d4.
+brancas: Usar o espaço a mais e atacar o rei preto.
+pretas: Pressionar d4 com c5, Cc6 e Db6 e achar uma saída para o bispo de c8, que fica preso atrás de e6.
+combina: Com quem gosta de contra-atacar e não se incomoda de começar com menos espaço.
+
+== Principal: Avanço com e5
+1.e4 | Ocupa o centro. | d5 f5
+1...e6 | Prepara d5 e aceita, por enquanto, um bispo preso em c8. | e6-d5 c8
+2.d4 | Dois peões no centro. | d4 e4
+2...d5 | Ataca e4. | d5-e4
+3.e5 | Avança. A base da corrente de peões agora é d4. | d4-e5
+3...c5 | Ataca a base. | c5-d4
+4.c3 | Reforça d4 com outro peão. | c3-d4
+4...Cc6 | Segundo ataque a d4. | c6-d4
+5.Cf3 | Mais um defensor de d4. | f3-d4
+5...Db6 | A dama ataca b2 e vai pressionar d4 quando o peão de c5 sair da frente. | b6-b2 d4
+6.Be2 | Prepara o roque. | e2
+6...cxd4 | Troca antes de trazer o cavalo, para fixar o alvo em d4. | d4
+7.cxd4 | Recaptura. Nenhum peão branco defende mais d4. | d4
+7...Cge7 | O cavalo vai para f5, onde atacará d4. | e7-f5 d4
+8.Cc3 | Desenvolve e olha para d5. | c3-d5
+8...Cf5 | Agora são três peças contra d4: os dois cavalos e a dama. | f5-d4 c6-d4 b6-d4
+9.Ca4 | Ataca a sua dama para aliviar a pressão. | a4-b6
+9...Da5+ | Sai com xeque e ataca o cavalo de a4. | a5-e1 a5-a4
+10.Bd2 | Tapa o xeque e ataca a dama. | d2-a5
+10...Bb4 | Entra na frente e propõe a troca. O bispo de f8 já está em jogo, e d4 continua sob ataque. | b4-d2 f5-d4
+
+== Variação: Roque apressado
+id: roque
+tipo: erro
+muda: As brancas rocam sem contar os atacantes de d4. O peão cai.
+8.O-O | Roque natural, mas d4 precisava de ajuda. | d4
+8...Cf5 | Terceiro atacante em d4. As brancas têm só dois defensores. | f5-d4 c6-d4 b6-d4
+9.Bd3 | Ataca o cavalo de f5 e larga d4 de vez. | d3-f5 d3
+9...Cfxd4 | Captura o peão. | d4
+10.Cxd4 | Troca um cavalo. | d4
+10...Dxd4 | Recaptura com a dama, que segue no centro. Você tem um peão a mais, e o de e5 é o próximo alvo. | d4-e5 c6-e5
+
+== Variação: Brancas trocam em d5
+id: troca
+tipo: resposta
+muda: A troca abre a diagonal do bispo de c8, e o maior problema da Francesa desaparece. O jogo fica simétrico.
+3.exd5 | Troca e simplifica. | d5
+3...exd5 | Recaptura e liberta o bispo de c8. | d5 c8-g4
+4.Cf3 | Desenvolve. | f3-e5
+4...Cf6 | Desenvolve e controla e4. | f6-e4
+5.Bd3 | O bispo mira h7. | d3-h7
+5...Bd6 | O seu mira h2. | d6-h2
+6.O-O | Rei seguro. | g1
+6...O-O | O seu também. | g8
+7.Bg5 | Prende o cavalo de f6 na frente da dama. | g5-f6 d8
+7...Bg4 | Você faz o mesmo com o cavalo de f3. O bispo que costuma ficar preso está em ótima casa. | g4-f3 d1
+
+== Variação: Brancas sem c3
+id: cf3
+tipo: erro
+muda: As brancas não reforçam d4 com um peão. Você troca, e o peão de e5 perde a base que o sustentava.
+4.Cf3 | Defende d4 com o cavalo em vez do peão. | f3-d4
+4...cxd4 | Elimina a base da corrente. | d4 e5
+5.Cxd4 | O cavalo recaptura, e ninguém mais defende e5. | d4 e5
+5...Cc6 | Ataca o cavalo de d4 e o peão de e5. | c6-d4 c6-e5
+6.Cxc6 | Troca os cavalos. | c6
+6...bxc6 | Recaptura para o centro. Agora d5 tem mais apoio. | c6-d5
+7.Bd3 | Mira h7. | d3-h7
+7...Ce7 | O cavalo vai para g6, onde vai atacar o peão de e5. | e7-g6 e5
+
+== Variação: Cavalo em c3
+id: cc3
+tipo: resposta
+muda: As brancas defendem e4 com o cavalo. Você troca em e4 e desenvolve com calma, sem a corrente de peões.
+3.Cc3 | Defende e4. | c3-e4
+3...dxe4 | Troca e evita as linhas mais longas de decorar. | e4
+4.Cxe4 | Recaptura no centro. | e4
+4...Cd7 | Prepara Cgf6: se trocarem lá, outro cavalo recaptura. | d7-f6 g8-f6
+5.Cf3 | Desenvolve e vigia e5. | f3-e5
+5...Cgf6 | Ataca o cavalo de e4. | f6-e4
+6.Bd3 | Defende o cavalo e mira h7. | d3-e4
+6...Cxe4 | Troca uma peça para ter mais espaço. | e4
+7.Bxe4 | O bispo recaptura. | e4
+7...Cf6 | Desenvolve atacando o bispo. O próximo passo é c5, para atacar d4. | f6-e4 c7-c5
+
+== Variação: Cavalo em f3 antes de d4
+id: dois-cavalos
+tipo: resposta
+muda: Sem o peão em d4, o avanço e5 fica sem base. Você joga c5 do mesmo jeito e aproveita o xeque para trocar o bispo ruim.
+2.Cf3 | Desenvolve e adia d4. | f3-d4
+2...d5 | O plano não muda. | d5-e4
+3.e5 | Avança e tira a casa f6 do seu cavalo. | e5-f6
+3...c5 | Ganha espaço e dificulta o avanço d4. | c5-d4
+4.Bb5+ | Xeque para desenvolver o bispo. | b5-e8
+4...Bd7 | Ótima notícia: o bispo preso ganha uma troca. | d7-b5
+5.Bxd7+ | As brancas trocam. | d7
+5...Dxd7 | Recaptura desenvolvendo a dama. O bispo problemático saiu do tabuleiro, e Cc6 vem a seguir. | b8-c6 c8

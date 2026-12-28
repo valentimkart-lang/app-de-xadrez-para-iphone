@@ -1,0 +1,99 @@
+nome: Italiana
+lado: brancas
+lances: 1.e4 e5 2.Cf3 Cc6 3.Bc4
+frase: Mira f7 desde o terceiro lance
+
+== Resumo
+ideia: Colocar as peças em jogo depressa e apontar o bispo para f7, o ponto mais fraco das pretas no começo da partida: só o rei defende essa casa.
+brancas: Rocar cedo, apoiar o centro com c3 e d3 e só depois avançar d4. Se as pretas se descuidarem, atacar f7 na hora.
+pretas: Desenvolver no mesmo ritmo, proteger f7 e brigar pelo centro com o avanço d5.
+combina: Com quem gosta de peças ativas e quer atacar sem decorar muita coisa. É uma boa primeira abertura.
+
+== Principal: Jogo calmo
+1.e4 | Ocupa o centro e abre caminho para a dama e o bispo de f1. | d5 f5
+1...e5 | As pretas também querem um pé no centro. O peão de e5 impede que o seu avance mais. | d4 f4
+2.Cf3 | O cavalo entra no jogo já atacando o peão de e5. | f3-e5
+2...Cc6 | Defende o peão de e5 e desenvolve uma peça ao mesmo tempo. | c6-e5
+3.Bc4 | O bispo mira f7, que só o rei defende. É este lance que dá nome à Italiana. | c4-f7
+3...Bc5 | As pretas fazem o mesmo e miram a sua casa fraca, f2. | c5-f2
+4.c3 | Prepara o avanço d4: se trocarem ali, este peão recaptura. Também tira a casa d4 do cavalo de c6. | c3-d4 d4
+4...Cf6 | O cavalo ataca o seu peão de e4, que está sem defesa. | f6-e4
+5.d3 | Defende o peão de e4 e abre a saída do bispo de c1. A ideia é arrumar as peças antes de abrir o centro. | d3-e4 c1-g5
+5...d6 | Reforça o peão de e5 e abre a saída do bispo de c8. | d6-e5 c8-g4
+6.O-O | O rei sai do meio do tabuleiro e a torre entra no jogo. | g1 f1
+6...O-O | As pretas também guardam o rei. A partir daqui a disputa é por quem abre o centro em melhor hora. | g8 e4 e5
+7.Te1 | A torre apoia o peão de e4, o que deixa o avanço d4 mais forte. A casa f1 fica livre para um cavalo. | e1-e4 d3-d4
+7...a6 | Prepara a casa a7 para o bispo de c5, caso ele seja atacado. | c5-a7
+8.Bb3 | O bispo recua antes de levar um ataque de b5 ou Ca5. Ele continua apontado para f7. | b3-f7
+8...Ba7 | Mesma ideia: o bispo sai do alcance do avanço d4 e continua mirando f2. | a7-f2
+9.h3 | Impede que uma peça preta incomode em g4. Agora é jogar Cbd2, levar esse cavalo para f1 e g3 e preparar d4. | h3-g4 b1-d2
+
+== Variação: Dois Cavalos, com Cg5
+id: dois-cavalos
+tipo: resposta
+muda: O cavalo em f6 ataca e4, mas fecha o caminho da dama preta até g5. Por isso você troca o plano calmo por um ataque imediato a f7.
+3...Cf6 | Ataca o peão de e4. Em troca, tapa a própria dama e deixa a casa g5 livre para o seu cavalo. | f6-e4 g5
+4.Cg5 | Cavalo e bispo atacam f7 juntos. São dois atacantes contra um só defensor, o rei. | g5-f7 c4-f7
+4...d5 | A defesa correta: fecha a diagonal e ataca o seu bispo. | d5-c4
+5.exd5 | Captura e ataca o cavalo de c6. As pretas vão querer o peão de volta, e é aí que muita gente erra. | d5-c6
+5...Ca5 | Em vez de recapturar, ataca o bispo de c4. É a resposta que segura a posição. | a5-c4
+6.Bb5+ | O bispo foge dando xeque, e as pretas não têm tempo para mais nada. | b5-e8
+6...c6 | Tapa o xeque e entrega mais um peão para ganhar tempo. | c6-b5
+7.dxc6 | Captura. Mesmo depois da recaptura, você continua com um peão a mais. | c6
+7...bxc6 | Recaptura e volta a atacar o bispo de b5. | c6-b5
+8.Bd3 | O bispo protege e4, para onde o cavalo de g5 pode voltar. Você tem um peão a mais, e as pretas têm as peças mais soltas em troca. | d3-e4 g5-e4
+
+== Variação: Fígado Frito
+id: figado-frito
+de: dois-cavalos
+tipo: erro
+muda: Aqui as pretas recapturam o peão em vez de atacar o bispo. Parece natural, mas permite um sacrifício que arrasta o rei para o meio do tabuleiro.
+5...Cxd5 | Recupera o peão, mas f7 continua com um defensor só. O cavalo de d5 vai virar alvo. | g5-f7 c4-d5
+6.Cxf7 | Entrega o cavalo para puxar o rei. De f7 ele ataca a dama e a torre, então as pretas precisam capturar. | f7-d8 f7-h8
+6...Rxf7 | O rei captura e não pode mais rocar. | f7
+7.Df3+ | Xeque que também ataca o cavalo de d5, já na mira do bispo de c4. | f3-f7 f3-d5 c4-d5
+7...Re6 | Para não perder o cavalo de d5, o rei vai defendê-lo no meio do tabuleiro. | e6-d5
+8.Cc3 | Terceiro ataque ao cavalo de d5. Ele nem pode fugir, porque atrás dele está o rei. | c3-d5 f3-d5 c4-d5
+8...Ce7 | Dá mais uma defesa ao cavalo, mas tranca o bispo de f8. | e7-d5
+9.d4 | Abre o centro para o bispo de c1 entrar no ataque. Você tem uma peça a menos, mas o rei preto não tem onde se esconder. | d4-e5 c1-g5
+
+== Variação: Pretas jogam h6
+id: h6
+tipo: erro
+muda: As pretas gastam um lance para evitar Cg5, e nenhuma peça nova entra em jogo. Com esse tempo a mais, você não precisa preparar d4: joga já.
+3...h6 | Evita Cg5, mas não desenvolve nada. É um lance que você vai ver muito. | h6-g5
+4.d4 | Abre o centro enquanto você tem mais peças em jogo. O peão de e5 passa a ter dois atacantes. | d4-e5 f3-e5
+4...exd4 | As pretas trocam para não perder o peão de e5. | d4
+5.Cxd4 | Recupera o peão com o cavalo bem no centro. | d4
+5...Cxd4 | Troca os cavalos, mas convida a sua dama para o centro. | d1-d4
+6.Dxd4 | A dama fica ótima aqui e ataca g7. Sem o cavalo que as pretas tinham em c6, é difícil expulsá-la. | d4-g7
+6...d6 | Abre a saída do bispo de c8. | c8-e6
+7.Cc3 | Você já tem três peças em jogo, e as pretas, nenhuma. | c3-d5
+7...Cf6 | O cavalo tapa a diagonal da dama e protege g7. | d4-f6
+8.Bf4 | O bispo pressiona d6 e apoia o avanço e5. Depois é rocar e continuar atacando. | f4-d6 e4-e5
+
+== Variação: Armadilha do Cd4
+id: armadilha-cd4
+tipo: erro
+muda: O cavalo pula para d4 e larga o peão de e5 de propósito. É uma isca: não capture em e5, troque o cavalo.
+3...Cd4 | Se você jogar Cxe5, vem Dg5, atacando o seu cavalo e o peão de g2 ao mesmo tempo. | d8-g5
+4.Cxd4 | Recusa a isca e troca o único cavalo preto que estava em jogo. | d4
+4...exd4 | As pretas recapturam e ficam com dois peões na mesma coluna, d7 e d4. | d7 d4
+5.O-O | O seu rei já está seguro, e as pretas ainda não têm nenhuma peça em jogo. | g1
+5...d6 | Abre a saída do bispo de c8, com atraso. | c8-g4
+6.c3 | Ataca o peão de d4, que ficou longe dos outros. | c3-d4
+6...Cf6 | Desenvolve e ataca e4, mas não salva o peão de d4. | f6-e4
+7.cxd4 | Você tem um peão a mais, o centro e o rei seguro. Agora é desenvolver o resto das peças. | d4 e4
+
+== Variação: Pretas jogam d6 e Bg4
+id: d6-bg4
+tipo: erro
+muda: O peão em d6 fecha a saída do bispo de f8 para c5. Você joga c3 como sempre, e a dama ganha a casa b3 se o outro bispo sair cedo demais.
+3...d6 | Defende e5 mais uma vez, mas o bispo de f8 fica atrás do peão. | d6-e5
+4.c3 | Prepara d4, como na linha principal. Também abre o caminho da dama até b3. | c3-d4 d1-b3
+4...Bg4 | Prende o cavalo de f3 na frente da dama. O problema é que o bispo abandonou o peão de b7. | g4-f3 b7
+5.Db3 | A dama ataca b7 e reforça o bispo contra f7. As pretas não conseguem defender os dois pontos. | b3-b7 c4-f7
+5...Dd7 | Protege f7 e deixa b7 sem defesa. | d7-f7
+6.Dxb7 | Ganha um peão e ataca a torre de a8. | b7-a8
+6...Tb8 | A torre escapa e ataca a sua dama. | b8-b7
+7.Da6 | A dama sai do ataque e continua de olho no cavalo de c6. Você saiu com um peão a mais. | a6-c6

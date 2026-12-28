@@ -9,7 +9,7 @@
     "build": "node scripts/copiar-motores.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
-    "e2e": "for t in local puzzles offline ajustes aparencia bot pessoal; do node testes/e2e/$t.cjs || exit 1; done"
+    "e2e": "for t in local puzzles offline ajustes aparencia bot pessoal aberturas; do node testes/e2e/$t.cjs || exit 1; done && LADO=b node testes/e2e/aberturas.cjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.1",

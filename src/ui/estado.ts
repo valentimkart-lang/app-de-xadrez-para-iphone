@@ -10,6 +10,7 @@ import { corValida, legivelSobre, luminancia } from "./cores.ts";
 
 export type Tela =
   | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
+  | { nome: "aberturas"; lado?: Cor } | { nome: "abertura" | "aula" | "memoria" | "tatica"; id: string }
   | { nome: "partidas" } | { nome: "ajustes" } | { nome: "aparencia"; volta: "ajustes" | "jogo" } | { nome: "revisao"; partida: EstadoPartida; volta: "inicio" | "partidas" };
 export const tela = signal<Tela>({ nome: "inicio" });
 export const ir = (t: Tela) => { tela.value = t; };

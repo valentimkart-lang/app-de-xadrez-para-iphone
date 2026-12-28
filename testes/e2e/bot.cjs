@@ -29,7 +29,11 @@ const b = require("./base.cjs"); const { confere } = b; const NIVEL = +(process.
     const novo = p.getByRole("button", { name: "Tentar de novo" });
     if (!tentou && await novo.isEnabled()) {
       await p.waitForTimeout(250); await p.screenshot({ path: `${F}/rev-${NIVEL}-2.png` }); console.log("  explicação:", (await p.locator(".tecnico").innerText()).replace(/\s+/g, " ")); await novo.tap();
-      const f = await b.fen(p), a = await sf.analisar({ fen: f, nos: 400000 }); await b.tocar(p, a.linhas[0].pv[0]); await p.getByText(/Isso mesmo|Ainda não/).waitFor({ timeout: 15000 }); confere(await p.getByText("Isso mesmo").count() === 1, "tentar de novo aceita o melhor lance"); await p.screenshot({ path: `${F}/rev-${NIVEL}-3.png` }); tentou = true; await p.getByRole("button", { name: "Seguir" }).tap(); continue;
+      const f = await b.fen(p), a = await sf.analisar({ fen: f, nos: 400000 }); const { pontosEsperados } = await import("../../src/revisao/curva.ts");
+      // Joga o lance que a própria revisão indica e confere, com outro motor e mais cálculo, se a indicação é boa.
+      const lances = await p.evaluate(() => new Promise((ok) => { const r = indexedDB.open("roque"); r.onsuccess = () => { const q = r.result.transaction("revisoes").objectStore("revisoes").getAll(); q.onsuccess = () => ok(q.result.at(-1).lances); }; })), melhor = lances[i].melhor, meu = await sf.analisar({ fen: f, nos: 400000, somente: [melhor] });
+      const perda = pontosEsperados(a.linhas[0].cp, 1500) - pontosEsperados(meu.linhas[0].cp, 1500); confere(perda < 0.04, `a revisão indicou ${melhor}, e o motor independente concorda (diferença ${perda.toFixed(3)})`);
+      await b.tocar(p, melhor); await p.getByText(/Isso mesmo|Ainda não/).waitFor({ timeout: 15000 }); confere(await p.getByText("Isso mesmo").count() === 1, "tentar de novo aceita o melhor lance"); await p.screenshot({ path: `${F}/rev-${NIVEL}-3.png` }); tentou = true; await p.getByRole("button", { name: "Seguir" }).tap(); continue;
     }
     const av = p.getByRole("button", { name: "Avançar", exact: true }); if (!(await av.count())) break; await av.tap();
   }

@@ -12,7 +12,7 @@ chess.js, Jeff Hlywa. BSD de 2 cláusulas. https://github.com/jhlywa/chess.js
 Preact. MIT. https://github.com/preactjs/preact
 Bricolage Grotesque, Mathieu Triay. SIL Open Font License 1.1. https://github.com/ateliertriay/bricolage
 
-Puzzles: base aberta do Lichess, CC0. https://database.lichess.org
+Puzzles e estatísticas de aberturas: base aberta do Lichess, CC0. https://database.lichess.org
 Nomes de aberturas: lichess-org/chess-openings, CC0. https://github.com/lichess-org/chess-openings
 
 Efeitos sonoros gerados com ElevenLabs.

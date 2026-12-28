@@ -1,0 +1,83 @@
+nome: Escandinava
+lado: pretas
+lances: 1.e4 d5
+frase: Ataca e4 no primeiro lance
+
+== Resumo
+ideia: Atacar o peão de e4 logo no primeiro lance, para a partida seguir os caminhos que você conhece. A dama sai cedo, mas acha uma boa casa em a5.
+brancas: Ganhar tempo atacando a dama, desenvolver depressa e ocupar o centro com d4.
+pretas: Tirar o bispo de c8 antes de jogar e6, montar os peões em c6 e e6 e completar o desenvolvimento.
+combina: Com quem quer poucas linhas para estudar e uma estrutura firme de peões.
+
+== Principal: Dama em a5
+1.e4 | As brancas tomam o centro. | d5 f5
+1...d5 | A Escandinava: você ataca e4 na hora, sem preparação. | d5-e4
+2.exd5 | A resposta natural é capturar. | d5
+2...Dxd5 | A dama recupera o peão. Ela será atacada, mas já tem para onde ir. | d5
+3.Cc3 | Desenvolve atacando a dama. | c3-d5
+3...Da5 | Boa casa: a dama escapa e continua ativa, olhando para o cavalo de c3. | a5-c3
+4.d4 | Ocupa o centro e abre a saída do bispo de c1. | c1-d2 e5 c5
+4...Cf6 | Desenvolve e vigia e4 e d5. | f6-e4 f6-d5
+5.Cf3 | Desenvolve e prepara o roque. | f3-e5
+5...c6 | Dá à dama um caminho de volta até c7 ou d8 e tira a casa b5 das peças brancas. | a5-c7 c6-b5
+6.Bc4 | O bispo mira f7. | c4-f7
+6...Bf5 | O bispo sai agora, antes de e6 fechar o caminho. É a regra mais importante desta abertura. | c8 f5 e6
+7.Bd2 | Prepara um ataque escondido: quando o cavalo de c3 sair, o bispo ataca a sua dama. | d2-c3 a5
+7...e6 | Segura o bispo de c4 e abre a saída do seu bispo de f8. Se o cavalo pular para d5, volte a dama para d8. | e6-d5 a5-d8
+
+== Variação: Brancas avançam e5
+id: e5
+tipo: resposta
+muda: As brancas avançam em vez de trocar. Você joga com a estrutura da Francesa, mas com o bispo de c8 já do lado de fora.
+2.e5 | Evita a troca e ganha espaço. | e5-f6 e5-d6
+2...Bf5 | Aproveite: o bispo sai antes de e6. | c8 f5
+3.d4 | Sustenta o peão de e5. | d4-e5
+3...e6 | Agora sim, o peão reforça d5 com o bispo já do lado de fora. | e6-d5 f5
+4.Cf3 | Desenvolve e reforça o centro. | f3-d4
+4...c5 | Ataca d4, a base que sustenta o peão de e5. | c5-d4
+5.Bd3 | Propõe a troca dos bispos. | d3-f5
+5...Bxd3 | Troca sem perder tempo. | d3
+6.Dxd3 | A dama recaptura. | d3
+6...Cc6 | Mais um atacante em d4. O próximo alvo é justamente esse peão. | c6-d4 c5-d4
+
+== Variação: Brancas não atacam a dama
+id: cf3
+tipo: resposta
+muda: Sem o cavalo em c3, ninguém incomoda a sua dama. Você desenvolve mais rápido e pode até fazer o roque longo.
+3.Cf3 | Desenvolve, mas deixa a sua dama em paz no centro. | d5
+3...Bg4 | Prende o cavalo de f3 na frente da dama branca. | g4-f3 d1
+4.Be2 | Desfaz a presa. | e2-f3
+4...Cc6 | Desenvolve depressa e deixa livre o caminho para o roque longo. | c6-d4 e8-c8
+5.O-O | As brancas levam o rei para o canto. | g1
+5...O-O-O | Roque longo: o rei sai do centro, e a torre já entra na coluna d. | c8 d8
+
+== Variação: Peão de e4 sem defesa
+id: cf3-gambito
+tipo: erro
+muda: As brancas deixam o peão de e4 sem defesa. Você captura e, quando o cavalo tentar recuperá-lo, ganha tempo atacando esse cavalo.
+2.Cf3 | Desenvolve e esquece que o peão de e4 está atacado. | d5-e4
+2...dxe4 | Captura o peão e ataca o cavalo de f3. | e4-f3
+3.Cg5 | O cavalo foge e ataca e4 para recuperar o peão. | g5-e4
+3...e5 | Abre a diagonal da sua dama, que passa a atacar o cavalo de g5. | d8-g5
+4.Cxe4 | Recupera o peão e salva o cavalo. | e4
+4...f5 | Ataca o cavalo de novo. Os seus peões tomam conta do centro enquanto ele se mexe pela quarta vez. | f5-e4 e5 f5
+
+== Variação: Cavalo em c3 no segundo lance
+id: cc3
+tipo: resposta
+muda: As brancas defendem e4 em vez de trocar em d5. Você captura, e o seu bispo sai ganhando tempo contra o cavalo.
+2.Cc3 | Defende e4 e ataca d5. | c3-e4 c3-d5
+2...dxe4 | Troca o peão e traz o cavalo para uma casa em que ele pode ser atacado. | e4
+3.Cxe4 | Recaptura. | e4
+3...Bf5 | Desenvolve atacando o cavalo. | f5-e4
+4.Cg3 | O cavalo sai e ataca o bispo. | g3-f5
+4...Bg6 | O bispo recua e continua do lado de fora. Depois é só jogar e6 e desenvolver, como na linha principal. | g6 e7-e6
+
+== Variação: Gambito com b4
+id: b4
+tipo: resposta
+muda: As brancas entregam o peão de b4 para ganhar tempo contra a dama. Você aceita e volta com ela para uma casa segura.
+4.b4 | Oferece um peão para atrair a dama. | b4-a5
+4...Dxb4 | Aceite: a dama continua com casas para escapar. | b4
+5.Tb1 | A torre ataca a dama. | b1-b4
+5...Dd6 | Casa segura, perto da defesa. Você tem um peão a mais, as brancas têm peças mais ativas, e o jogo está equilibrado. | d6

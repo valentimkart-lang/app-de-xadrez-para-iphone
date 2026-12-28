@@ -1,0 +1,13 @@
+# Ordem do desbloqueio. O nome é o do arquivo, sem .txt.
+brancas:
+italiana
+londres
+quatro-cavalos
+bispo
+gambito-da-dama
+pretas:
+escandinava
+philidor
+caro-kann
+francesa
+siciliana

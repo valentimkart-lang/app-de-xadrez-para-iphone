@@ -1,3 +1,5 @@
+import type { Estudo } from "../aberturas/progresso.ts";
+
 export interface Puzzle { id: string; fen: string; lances: string[]; rating: number; temas: string[] }
 
 export interface PerfilJogador {
@@ -6,6 +8,8 @@ export interface PerfilJogador {
   criadoEm: number;
   /** rating informado pelo jogador; ajusta a revisão */
   rating?: number;
+  /** aulas de abertura; ausente em perfis antigos */
+  aberturas?: Estudo;
   puzzles: { pontos: number; recorde: number; resolvidos: number; tentados: number; sequencia: number; vistos: string[]; historico: number[] };
 }
 export const PONTOS_INICIAIS = 400;

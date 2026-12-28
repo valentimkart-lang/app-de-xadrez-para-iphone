@@ -1,0 +1,92 @@
+nome: Quatro Cavalos
+lado: brancas
+lances: 1.e4 e5 2.Cf3 Cc6 3.Cc3 Cf6
+frase: Cavalos em jogo antes de abrir o centro
+
+== Resumo
+ideia: Colocar os dois cavalos em jogo e só então abrir o centro com d4. É desenvolvimento natural, com um golpe útil quando as pretas jogam Bc5 cedo.
+brancas: Abrir o centro com d4, rocar depressa e usar o espaço a mais.
+pretas: Pressionar e4, trocar peças e responder no centro com d5.
+combina: Com quem gosta de posições equilibradas e quer desenvolver as peças sem complicação.
+
+== Principal: Centro aberto com d4
+1.e4 | Ocupa o centro e libera a dama e o bispo de f1. | d5 f5
+1...e5 | As pretas disputam o centro com um peão na mesma altura. | d4 f4
+2.Cf3 | Ataca o peão de e5 já com uma peça em jogo. | f3-e5
+2...Cc6 | Protege o peão de e5. | c6-e5
+3.Cc3 | Defende e4 e vigia d5. Em vez de mirar f7, você reforça o centro primeiro. | c3-e4 c3-d5
+3...Cf6 | O quarto cavalo entra em jogo e ataca e4, que já está defendido. | f6-e4
+4.d4 | Abre o centro com os seus dois cavalos já em jogo. | d4-e5
+4...exd4 | Troca, porque o peão de e5 estava atacado duas vezes. | d4
+5.Cxd4 | Recupera o peão e coloca o cavalo no centro. | d4
+5...Bb4 | Prende o cavalo de c3 na frente do rei. Com isso, e4 fica sem defensor. | b4-c3 f6-e4
+6.Cxc6 | Troca os cavalos para ganhar tempo de defender e4. | c6
+6...bxc6 | Recaptura com o peão e abre a coluna b para a torre. | a8-b8
+7.Bd3 | Defende e4 e prepara o roque. | d3-e4
+7...d5 | As pretas atacam o seu centro na melhor hora. | d5-e4
+8.exd5 | Troca o peão atacado. | d5
+8...cxd5 | Recaptura e fica com um peão firme no centro. | d5
+9.O-O | O rei sai da coluna e, que está aberta. | g1
+9...O-O | Pela mesma razão, o rei preto também sai de lá. | g8
+10.Bg5 | Prende o cavalo de f6 na frente da dama. Depois, Df3 aumenta a pressão sobre ele. | g5-f6 d1-f3
+
+== Variação: Troca em d4
+id: troca-d4
+tipo: erro
+muda: As pretas trocam os cavalos em d4 e trazem a sua dama para o centro. Com o cavalo de c6 fora do tabuleiro, é difícil expulsá-la.
+5...Cxd4 | É a resposta mais natural, e ajuda você: some a única peça que atacava d4. | d4
+6.Dxd4 | A dama domina o centro sem correr perigo. | d4
+6...d6 | Segura o avanço e5 e abre a saída do bispo de c8. | d6-e5 c8-g4
+7.Bf4 | Pressiona d6 e prepara o avanço e5. | f4-d6 e4-e5
+7...Be7 | Defende d6 e prepara o roque. | e7-d6
+8.O-O-O | Roque longo: o rei fica em c1, e a torre já aparece na coluna d. | c1 d1
+8...O-O | Os reis estão em lados opostos. Quem atacar primeiro leva vantagem. | g8 c1
+9.f3 | Sustenta e4 e prepara o avanço g4, para abrir caminho até o rei preto. | f3-e4 g2-g4
+
+== Variação: Bispo em c5 cedo
+id: bc5
+tipo: erro
+muda: O bispo em c5 parece ativo, mas permite um golpe. Você entrega o cavalo em e5 e recupera a peça atacando duas de uma vez com um peão.
+3...Bc5 | Desenvolve o bispo para uma casa em que o seu avanço d4 vai atacá-lo. | d2-d4 c5
+4.Cxe5 | Entrega o cavalo por um peão, mas só por um instante. | e5
+4...Cxe5 | As pretas aceitam. Agora o cavalo de e5 e o bispo de c5 estão ao alcance do mesmo peão. | d2-d4 e5 c5
+5.d4 | Isso se chama garfo: um peão ataca duas peças, e uma delas vai cair. | d4-c5 d4-e5
+5...Bd6 | Salva o bispo e defende o cavalo. | d6-e5
+6.dxe5 | Você recupera a peça. | e5
+6...Bxe5 | O bispo recaptura, e o material fica igual. | e5
+7.Bd3 | Protege e4. Você tem mais espaço e pode rocar para depois expulsar o bispo de e5 com f4. | d3-e4 f2-f4
+
+== Variação: Bispo em b4 cedo
+id: bb4
+tipo: resposta
+muda: O bispo foi para b4 antes de o cavalo sair para f6, e ninguém vigia d5. O seu cavalo de c3 pula para lá atacando.
+3...Bb4 | Quer trocar em c3 e tirar o defensor de e4. | b4-c3
+4.Cd5 | Foge da troca e ataca o bispo de b4. | d5-b4
+4...Ba5 | O bispo recua para não ser capturado. | a5
+5.Bc4 | Desenvolve e apoia o cavalo de d5. | c4-d5
+5...Cf6 | Ataca o cavalo de d5 e o peão de e4. | f6-d5 f6-e4
+6.O-O | Rei seguro e peças ativas. Depois vêm c3 e d4, que tomam o centro e deixam o bispo de a5 fora do jogo. | c2-c3 d2-d4
+
+== Variação: Bispo em c5 depois da troca
+id: bc5-d4
+tipo: resposta
+muda: O bispo ataca o cavalo de d4 em vez de prender o de c3. Você troca em c6 e arruma as peças com calma.
+5...Bc5 | Segundo ataque ao cavalo de d4. | c5-d4 c6-d4
+6.Cxc6 | Resolve o problema trocando a peça atacada. | c6
+6...bxc6 | Os peões pretos ficam separados: a7 de um lado, c6 e c7 do outro. | a7 c6 c7
+7.Bd3 | Sustenta e4 e deixa o roque pronto. | d3-e4
+7...d6 | Tira a casa e5 do seu peão e abre a saída do bispo de c8. | d6-e5 c8-g4
+8.O-O | Roque feito. O próximo passo é Ca4, para trocar o bispo de c5, ou Bg5, para prender o cavalo de f6. | c3-a4 c1-g5
+
+== Variação: Pretas jogam d6
+id: d6
+tipo: resposta
+muda: Com o peão em d6, o bispo de f8 fica atrás dele. Você abre o centro e ganha mais espaço.
+3...d6 | Sustenta e5 de forma sólida, mas passiva. | d6-e5
+4.d4 | Ataca e5 mais uma vez e abre a saída do bispo de c1. | d4-e5 c1-g5
+4...exd4 | As pretas cedem o centro. | d4
+5.Cxd4 | O cavalo recaptura e fica bem colocado. | d4
+5...Cf6 | Ataca e4, que o cavalo de c3 já defende. | f6-e4
+6.Bb5 | Prende o cavalo de c6 na frente do rei. Com o cavalo de d4, já são dois atacantes sobre ele. | b5-c6 d4-c6
+6...Bd7 | Defende o cavalo e desfaz a presa. | d7-c6
+7.O-O | Rei seguro e mais espaço no centro. Te1 vem a seguir para reforçar e4. | f1-e1 e4

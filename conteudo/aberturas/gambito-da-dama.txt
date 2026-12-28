@@ -1,0 +1,97 @@
+nome: Gambito da Dama
+lado: brancas
+lances: 1.d4 d5 2.c4
+frase: Oferece um peão lateral para ganhar o centro
+
+== Resumo
+ideia: Oferecer o peão de c4 para desviar o peão de d5 e ficar com mais espaço no centro. Se as pretas aceitarem, dificilmente conseguem segurá-lo.
+brancas: Pressionar d5, desenvolver atrás dos peões e usar a coluna c para a torre. Se o centro ficar livre, avançar e4.
+pretas: Segurar d5, rocar e soltar as peças com c5 ou e5.
+combina: Com quem tem paciência, gosta de planos longos e prefere apertar aos poucos.
+
+== Principal: Recusado com e6
+1.d4 | Ocupa o centro e abre a saída do bispo de c1. | c1-f4 e5
+1...d5 | Impede o avanço e4. | d5-e4
+2.c4 | Oferece um peão lateral para tirar o peão de d5 do centro. | c4-d5
+2...e6 | Defende d5, mas tranca o bispo de c8. | e6-d5 c8
+3.Cc3 | Aumenta a pressão em d5. | c3-d5
+3...Cf6 | Mais uma defesa para d5. | f6-d5
+4.Bg5 | Prende o cavalo de f6 na frente da dama. Assim ele defende d5 com menos liberdade. | g5-f6
+4...Be7 | Desfaz a presa e prepara o roque. | e7-f6
+5.e3 | Apoia d4 e abre o bispo de f1, que passa a defender c4. | e3-d4 f1-c4
+5...O-O | As pretas colocam o rei em segurança. | g8
+6.Cf3 | Desenvolve o outro cavalo e vigia e5. | f3-e5
+6...Cbd7 | Apoia o cavalo de f6 e prepara o avanço c5. | d7-f6 c7-c5
+7.Tc1 | A torre ocupa a coluna c, que deve abrir quando os peões forem trocados. | c1 c4
+7...c6 | Reforça d5 mais uma vez. | c6-d5
+8.Bd3 | Desenvolve o bispo e mira h7. | d3-h7
+8...dxc4 | As pretas esperaram o seu bispo se mexer para só então capturar. Ele vai gastar mais um lance. | c4
+9.Bxc4 | Recupera o peão. Você tem mais espaço, e o bispo de c8 continua trancado: esse é o problema das pretas. | c4 c8
+
+== Variação: Aceito
+id: aceito
+tipo: resposta
+muda: As pretas aceitam o peão. Não corra atrás dele com a dama: jogue e3, e o bispo de f1 o recupera.
+2...dxc4 | Aceita o peão, mas deixa o centro para você. | d4 e4
+3.e3 | Abre o bispo de f1, que agora ataca c4. | f1-c4
+3...Cf6 | Desenvolve e não tenta segurar o peão, o que é o certo. | f6-e4
+4.Bxc4 | Peão recuperado, com o bispo já em boa casa. | c4-f7
+4...e6 | Fecha a diagonal do bispo de c4. | c4 e6
+5.Cf3 | Desenvolve e deixa o roque pronto. | f3-e5
+5...c5 | Ataca o seu centro. | c5-d4
+6.O-O | Guarda o rei antes de resolver a tensão no centro. | g1
+6...a6 | Prepara b5, para atacar o bispo de c4 e ganhar espaço. | b7-b5
+7.Bb3 | Sai antes do ataque e continua de olho em e6. | b3-e6
+
+== Variação: Pretas seguram o peão com b5
+id: b5
+de: aceito
+tipo: erro
+muda: As pretas tentam segurar c4 com b5. Com a4, a corrente de peões desmorona, e a torre de a8 fica exposta.
+3...b5 | Defende c4, mas cria um alvo novo. | b5-c4
+4.a4 | Ataca o peão que sustenta c4. | a4-b5
+4...c6 | Apoia b5. Parece firme, mas este peão é tudo o que protege a diagonal até a8. | c6-b5 a8
+5.axb5 | Troca para tirar o peão de c6 do caminho. | b5-c6
+5...cxb5 | Recaptura e abre a diagonal longa. | b5 a8
+6.Df3 | A dama ataca a torre de a8, e as pretas não têm uma boa defesa. Elas perdem pelo menos uma peça. | f3-a8
+
+== Variação: Cavalo em f6
+id: cf6
+tipo: resposta
+muda: As pretas defendem d5 com o cavalo em vez de um peão. Depois da troca, você expulsa o cavalo e fica com o centro.
+2...Cf6 | Defende d5 com uma peça, que será atacada logo depois. | f6-d5
+3.cxd5 | Elimina o peão central das pretas. | d5
+3...Cxd5 | O cavalo recaptura e vira alvo. | d5 e2-e4
+4.e4 | Toma o centro atacando o cavalo de d5. | e4-d5
+4...Cf6 | O cavalo volta para onde estava, e as pretas perderam tempo. | f6-e4
+5.Cc3 | Defende o peão de e4. | c3-e4
+5...e6 | Abre a saída do bispo de f8. | f8-b4
+6.Cf3 | Você tem dois peões no centro e as peças livres. Agora é Bd3 e roque. | d4 e4 f1-d3
+
+== Variação: Eslava, com c6
+id: eslava
+tipo: resposta
+muda: As pretas defendem d5 com c6, e o bispo de c8 continua livre para sair. Quando elas capturarem em c4, você segura b5 com a4.
+2...c6 | Defende d5 sem trancar o bispo de c8. | c6-d5 c8-f5
+3.Cf3 | Desenvolve e cuida da casa e5. | f3-e5
+3...Cf6 | O cavalo reforça d5 e controla e4. | f6-d5 f6-e4
+4.Cc3 | Aumenta a pressão em d5 e sonha com e4. | c3-d5 c3-e4
+4...dxc4 | Agora a captura faz sentido, porque c6 apoia o avanço b5. | b7-b5 c6-b5
+5.a4 | Impede b5, e o peão de c4 fica sem apoio. | a4-b5 c4
+5...Bf5 | O bispo sai antes de e6 e controla e4. | f5-e4
+6.e3 | Abre o bispo de f1 para buscar o peão. | f1-c4
+6...e6 | Solta o outro bispo. | f8-b4
+7.Bxc4 | Recupera o peão com uma peça ativa. | c4
+7...Bb4 | Prende o cavalo de c3 na frente do rei. | b4-c3
+8.O-O | O rei sai da linha do bispo de b4. O plano agora é De2 e e4, para tomar o centro. | d1-e2 e3-e4
+
+== Variação: Bispo em f5 cedo
+id: bf5
+tipo: erro
+muda: O bispo sai cedo e deixa d5 para a dama defender. Você troca em d5 e desenvolve atacando essa dama.
+2...Bf5 | Desenvolve o bispo antes de resolver o centro. | f5-b1
+3.cxd5 | Captura, e as pretas não têm um peão para recapturar. | d5
+3...Dxd5 | A dama recupera o peão e fica exposta no centro. | d5
+4.Cc3 | Desenvolve atacando a dama. | c3-d5
+4...Da5 | A dama foge e prende o cavalo de c3 na frente do rei. | a5-c3
+5.Bd2 | Desfaz a presa e deixa a dama preta na mira, assim que o cavalo sair da frente. A seguir, e4 ataca o bispo de f5. | e2-e4 c3

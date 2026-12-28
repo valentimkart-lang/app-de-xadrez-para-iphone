@@ -1,0 +1,101 @@
+nome: Caro-Kann
+lado: pretas
+lances: 1.e4 c6
+frase: Sólida, com o bispo de c8 livre
+
+== Resumo
+ideia: Preparar o avanço d5 com o peão em c6. Se as brancas trocarem em d5, você recaptura com um peão, e o bispo de c8 continua com caminho aberto.
+brancas: Ganhar espaço com e5 ou desenvolver rápido e atacar o rei.
+pretas: Tirar o bispo de c8 antes de jogar e6 e depois atacar d4 com c5.
+combina: Com quem prefere uma posição sem fraquezas e tem paciência para esperar o erro do adversário.
+
+== Principal: Avanço com e5
+1.e4 | Ocupa o centro. | d5 f5
+1...c6 | Prepara d5: se trocarem lá, outro peão recaptura. | c6-d5
+2.d4 | As brancas aceitam o convite e colocam dois peões no centro. | d4 e4
+2...d5 | Ataca e4, como planejado. | d5-e4
+3.e5 | Avança e ganha espaço. O peão de e5 tira a casa f6 do seu cavalo. | e5-f6
+3...Bf5 | A vantagem da Caro-Kann: o bispo sai antes de e6. | c8 f5
+4.Cf3 | Desenvolve e protege o centro. | f3-d4 f3-e5
+4...e6 | Reforça d5 e abre a saída do bispo de f8. | e6-d5 f8-e7
+5.Be2 | Prepara o roque. | e2 g1
+5...c5 | Ataca d4, a base do centro branco. O peão gasta dois lances até aqui, mas a posição fechada permite. | c5-d4
+6.O-O | Rei seguro. | g1
+6...Cc6 | Aumenta a pressão em d4. | c6-d4
+7.c3 | Reforça d4. | c3-d4
+7...cxd4 | Troca para abrir a coluna c. | d4 a8-c8
+8.cxd4 | Recaptura com o peão. | d4
+8...Cge7 | O cavalo sai por aqui, porque f6 está vigiada. Ele apoia f5 e pode ir a g6 ou c8. | e7-f5 e7-g6 e5-f6
+
+== Variação: Brancas trocam em d5
+id: troca
+tipo: resposta
+muda: A troca abre o centro e deixa o jogo equilibrado. O bispo de c8 tem caminho livre, e você prende o cavalo de f3.
+3.exd5 | Desfaz a tensão no centro. | d5
+3...cxd5 | Recaptura com o peão, como planejado. | d5
+4.Cc3 | Desenvolve e olha para d5. | c3-d5
+4...Cc6 | Desenvolve e olha para d4. | c6-d4
+5.Cf3 | Defende d4. | f3-d4
+5...Bg4 | Prende o cavalo que defende d4. | g4-f3 c6-d4
+6.Be2 | Desfaz a presa e prepara o roque. | e2-f3
+6...e6 | Reforça d5 com o bispo já do lado de fora. Depois vêm Cf6, Bd6 e roque. | e6-d5 g8-f6 f8-d6
+
+== Variação: Cavalo em f3 antes de d4
+id: cf3
+tipo: resposta
+muda: As brancas colocam o cavalo em f3 antes do peão em d4. Aqui o bispo vai para g4, onde prende esse cavalo.
+2.Cf3 | Desenvolve e adia o avanço d4. | f3-d4
+2...d5 | O plano é o mesmo: atacar e4. | d5-e4
+3.e5 | Avança para ganhar espaço. | e5-f6
+3...Bg4 | Com o cavalo em f3, esta casa é melhor que f5: o bispo prende o cavalo. | g4-f3 d1
+4.d4 | Sustenta e5. | d4-e5
+4...e6 | Fecha a corrente de peões com o bispo do lado de fora. | e6-d5
+5.Be2 | Desfaz a presa. | e2-f3
+5...c5 | Ataca a base em d4. | c5-d4
+6.c3 | Dá a d4 o apoio de um peão. | c3-d4
+6...Cc6 | Põe mais pressão em d4. Se você trocar o cavalo de f3, d4 perde mais um defensor. | c6-d4 g4-f3
+
+== Variação: Cavalo em c3
+id: cc3
+tipo: resposta
+muda: As brancas defendem e4 e deixam você trocar. O bispo sai atacando o cavalo e recua para g6.
+3.Cc3 | Defende e4 em vez de avançar. | c3-e4
+3...dxe4 | Troca para abrir o jogo do bispo de c8. | e4
+4.Cxe4 | Recaptura. | e4
+4...Bf5 | Desenvolve atacando o cavalo. Se Bd3 vier defendê-lo, a sua dama pode capturar o peão de d4. | f5-e4 d8-d4
+5.Cg3 | O cavalo escapa atacando o bispo. | g3-f5
+5...Bg6 | Recua com calma e continua ativo. | g6
+6.Cf3 | Desenvolve e olha para e5. | f3-e5
+6...Cd7 | Vigia e5 e prepara Cgf6. | d7-e5 g8-f6
+7.Bd3 | Propõe a troca dos bispos. | d3-g6
+7...e6 | Abre o bispo de f8. Se trocarem em g6, você recaptura com o peão de h7 e abre a coluna h para a torre. | h7-g6 h8
+
+== Variação: Bispo em d3
+id: bd3
+tipo: resposta
+muda: As brancas propõem trocar os bispos. Aceite: sem o bispo delas, a sua dama pode propor também a troca de damas, em a6.
+4.Bd3 | Quer eliminar o seu melhor bispo. | d3-f5
+4...Bxd3 | Troca sem medo. O bispo de d3 também era o mais perigoso das brancas. | d3
+5.Dxd3 | A dama recaptura. | d3
+5...e6 | Reforça d5. | e6-d5
+6.Cf3 | Desenvolve e protege d4. | f3-d4
+6...Da5+ | Xeque com uma ideia: chegar a a6 ganhando tempo. | a5-e1
+7.c3 | Tapa o xeque. | c3
+7...Da6 | Propõe a troca de damas. Se a dama branca sair, a sua fica dona da diagonal até f1 e atrapalha o roque. | a6-d3 f1
+
+== Variação: Bispo em c4 cedo
+id: bc4
+tipo: erro
+muda: O bispo mira f7, mas d5 vem atacando esse bispo. As brancas perdem tempo, e você ganha o centro.
+2.Bc4 | Mira f7 antes de cuidar do centro. | c4-f7
+2...d5 | O avanço planejado agora ataca também o bispo. | d5-c4 d5-e4
+3.exd5 | Captura para salvar a situação. | d5
+3...cxd5 | Recaptura e ataca o bispo de novo. | d5-c4
+4.Bb3 | O bispo precisa sair. | b3
+4...Cf6 | Desenvolve e reforça d5. | f6-d5
+5.Cf3 | Desenvolve. | f3-e5
+5...Cc6 | Outro cavalo em jogo, com controle de d4 e e5. | c6-d4 c6-e5
+6.d4 | As brancas chegam ao centro. | d4-e5
+6...Bg4 | O bispo sai antes de e6 e segura o cavalo de f3 na frente da dama. | g4-f3
+7.c3 | Protege d4 com um peão. | c3-d4
+7...e6 | Reforça d5, e o bispo de b3 fica olhando para um muro. | e6-d5 b3-d5

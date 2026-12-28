@@ -23,6 +23,8 @@ interface Props {
   setas?: Seta[];
   selo?: { casa: string; categoria: Categoria } | null;
   dica?: string | null;
+  /** casas que o comentário de uma aula destaca */
+  casas?: string[];
   /** modo mesa: as peças de cima ficam viradas para quem está do outro lado */
   mesa?: boolean;
 }
@@ -160,6 +162,7 @@ export function Tabuleiro(p: Props) {
       {p.ultimo?.map((c) => marca(c, "ultimo"))}
       {p.selo && <i class="marca" style={`${estilo(p.selo.casa)};background:${SELO[p.selo.categoria].cor}8c`} />}
       {p.prelance?.map((c) => marca(c, "prelance"))}
+      {p.casas?.map((c) => marca(c, "alvo"))}
       {p.dica && marca(p.dica, "dica")}
       {sel && marca(sel, "sel")}
       {p.xeque && marca(p.xeque, "xeque")}

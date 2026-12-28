@@ -1,0 +1,103 @@
+nome: Siciliana
+lado: pretas
+lances: 1.e4 c5
+frase: Disputa o centro pela lateral
+
+== Resumo
+ideia: Controlar d4 com o peão da coluna c. Quando ele for trocado pelo peão de d4, você fica com dois peões centrais contra um.
+brancas: Abrir o centro com d4, desenvolver rápido e atacar o rei.
+pretas: Usar a coluna c aberta, pressionar o centro com o bispo em g7 e contra-atacar pelo lado da dama.
+combina: Com quem gosta de posições desiguais, joga para ganhar de pretas e aceita estudar um pouco mais.
+
+== Principal: Bispo em g7
+1.e4 | Ocupa o centro e prepara d4. | d4 d5
+1...c5 | Controla d4 sem copiar as brancas. | c5-d4
+2.Cf3 | Desenvolve e prepara d4. | f3-d4
+2...d6 | Vigia e5 e abre a saída do bispo de c8. | d6-e5 c8-g4
+3.d4 | Abre o centro. | d4-c5
+3...cxd4 | Troca um peão lateral por um central. | d4
+4.Cxd4 | O cavalo recaptura. | d4
+4...Cf6 | Ataca e4 e obriga as brancas a defendê-lo. | f6-e4
+5.Cc3 | Defende e4. | c3-e4
+5...g6 | Abre a casa g7 para o bispo. | f8-g7
+6.Be2 | Desenvolvimento calmo, para rocar. | e2
+6...Bg7 | O bispo ocupa a diagonal longa. Quando o cavalo de f6 sair, ele alcança o centro. | g7 d4
+7.O-O | Rei seguro. | g1
+7...O-O | O seu rei também, com o bispo de g7 na frente. | g8 g7
+8.Be3 | Defende o cavalo de d4. | e3-d4
+8...Cc6 | Ataca o cavalo de d4 e completa a montagem. A sua próxima missão é ocupar a coluna c com a torre. | c6-d4 c8
+
+== Variação: Bispo em c4 no segundo lance
+id: bc4
+tipo: resposta
+muda: O bispo mira f7 cedo demais. Com e6 você fecha a diagonal dele, e depois d5 o ataca.
+2.Bc4 | Mira f7, uma ideia que funciona melhor contra 1...e5. | c4-f7
+2...e6 | Fecha a diagonal e prepara d5. | e6-d5 c4
+3.Cf3 | Desenvolve. | f3-d4
+3...d5 | Ataca o bispo e o centro ao mesmo tempo. | d5-c4 d5-e4
+4.exd5 | Troca. | d5
+4...exd5 | Recaptura e ataca o bispo outra vez. | d5-c4
+5.Bb5+ | O bispo sai dando xeque. | b5-e8
+5...Bd7 | Tapa o xeque e propõe a troca. | d7-b5
+6.Bxd7+ | As brancas trocam. | d7
+6...Dxd7 | Recaptura e defende d5. | d7-d5
+7.O-O | O rei sai do centro, e a torre fica pronta para a coluna e. | f1-e1
+7...Cc6 | Desenvolve e controla d4. Depois vêm Cf6 e Be7, para rocar logo. | c6-d4 c5 d5
+
+== Variação: Bispo em c4 no terceiro lance
+id: cf3-bc4
+tipo: resposta
+muda: As brancas não abrem o centro e miram f7. Você joga e6 para fechar a diagonal e roca sem pressa.
+3.Bc4 | Mira f7 e adia d4. | c4-f7
+3...Cf6 | Desenvolve e ataca e4. | f6-e4
+4.d3 | O peão cuida de e4 e abre a saída do bispo de c1. | d3-e4
+4...e6 | Fecha a diagonal do bispo de c4. | e6-d5 c4
+5.O-O | As brancas rocam cedo. | g1
+5...Be7 | Prepara o roque. | e7 g8
+6.Cc3 | Desenvolve e vigia d5. | c3-d5
+6...O-O | Rei protegido. Depois vêm Cc6 e a6, com b5 para expulsar o bispo de c4. | b8-c6 a7-a6 b7-b5
+
+== Variação: Dama cedo em d4
+id: dxd4
+tipo: erro
+muda: As brancas abrem o centro sem o cavalo pronto e recapturam com a dama. Você ganha tempo atacando essa dama.
+2.d4 | Abre o centro um lance antes da hora. | d4-c5
+2...cxd4 | Captura e convida a dama a sair. | d4
+3.Dxd4 | Só a dama pode recapturar. | d4
+3...Cc6 | Desenvolve atacando a dama. | c6-d4
+4.Dd1 | A dama volta para casa, e as brancas perderam dois lances. | d1
+4...Cf6 | Ataca e4. | f6-e4
+5.Cc3 | O cavalo cuida de e4. | c3-e4
+5...e5 | Ocupa o centro e abre a saída do bispo de f8. | f8-b4 e5-d4
+6.Cf3 | Desenvolve e ataca e5, que está defendido. | f3-e5 c6-e5
+6...Bb4 | Prende o cavalo de c3, e e4 volta a ficar fraco. | b4-c3 f6-e4
+
+== Variação: Gambito com c3
+id: c3
+tipo: resposta
+muda: As brancas entregam um peão para desenvolver mais rápido. Aceite, feche a diagonal de c4 com e6 e termine o desenvolvimento.
+2.d4 | Abre o centro logo. | d4-c5
+2...cxd4 | Aceita a troca. | d4
+3.c3 | Oferece mais um peão em troca de tempo. | c3-d4
+3...dxc3 | Aceita o presente, com cuidado daqui em diante. | c3
+4.Cxc3 | As brancas têm uma peça em jogo e linhas abertas. | c3
+4...Cc6 | Desenvolve e controla d4 e e5. | c6-d4 c6-e5
+5.Cf3 | Mais uma peça em jogo. | f3-e5
+5...d6 | Impede o avanço e5. | d6-e5
+6.Bc4 | Mira f7. | c4-f7
+6...e6 | Fecha a diagonal. | e6 c4
+7.O-O | Rei protegido, e as torres vão para o centro. | g1
+7...Cf6 | Desenvolve. Faltam Be7 e o roque, e aí o peão a mais começa a valer. | f8-e7 g8
+
+== Variação: Cavalo em c3 primeiro
+id: cc3
+tipo: resposta
+muda: O cavalo sai antes de f3 e d4. A sua montagem é a mesma: g6, Bg7 e pressão em d4.
+2.Cc3 | Reforça e4 e controla d5. | c3-e4 c3-d5
+2...Cc6 | Controla d4 mais uma vez. | c6-d4 c5-d4
+3.Cf3 | Prepara d4. | f3-d4
+3...g6 | Abre g7 para o bispo. | f8-g7
+4.d4 | O mesmo avanço da linha principal. | d4-c5
+4...cxd4 | A troca de sempre: o seu peão de c pelo de d. | d4
+5.Cxd4 | Recaptura. | d4
+5...Bg7 | O bispo e o cavalo de c6 atacam o cavalo de d4 juntos. | g7-d4 c6-d4

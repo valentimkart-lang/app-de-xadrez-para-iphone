@@ -1,0 +1,94 @@
+nome: Philidor
+lado: pretas
+lances: 1.e4 e5 2.Cf3 d6
+frase: Defende e5 com um peão e joga firme
+
+== Resumo
+ideia: Defender o peão de e5 com outro peão e montar uma posição compacta, com o bispo em e7 e o rei rocado cedo.
+brancas: Usar o espaço a mais, abrir o centro com d4 e mirar f7 com o bispo em c4.
+pretas: Desenvolver sem criar fraquezas, rocar e buscar o avanço d5 na hora certa.
+combina: Com quem gosta de se defender bem primeiro e contra-atacar depois.
+
+== Principal: Centro aberto com d4
+1.e4 | Ocupa o centro e abre caminho para a dama e o bispo. | f1-c4 d5
+1...e5 | Você também ocupa o centro. | d4 f4
+2.Cf3 | Ataca o peão de e5. | f3-e5
+2...d6 | A Philidor: um peão defende o outro. O bispo de f8 fica atrás dele, e por isso vai para e7. | d6-e5 f8-e7
+3.d4 | Ataca e5 mais uma vez. | d4-e5 f3-e5
+3...exd4 | Troca o peão e tira a pressão do centro. | d4
+4.Cxd4 | O cavalo recaptura e fica forte no centro. | d4
+4...Cf6 | Ataca o peão de e4 e desenvolve. | f6-e4
+5.Cc3 | Defende e4. | c3-e4
+5...Be7 | Prepara o roque sem complicar. | e7 g8
+6.Bc4 | O bispo mira f7. | c4-f7
+6...O-O | Rei protegido, com a torre defendendo f7. | f8-f7
+7.O-O | As brancas também rocam. | g1
+7...Cxe4 | O golpe da linha: você entrega o cavalo por um peão e já sabe como recuperar a peça. | e4 d6-d5
+8.Cxe4 | Captura o cavalo. | e4
+8...d5 | O peão ataca o bispo e o cavalo ao mesmo tempo. Uma das duas peças volta para você. | d5-c4 d5-e4
+9.Bd3 | Salva o bispo e defende o cavalo, mas ele cai do mesmo jeito. | d3-e4
+9...dxe4 | Recupera a peça. | e4
+10.Bxe4 | O bispo recaptura, e o material está igual. | e4
+10...Cd7 | O cavalo vai para f6, de onde ataca o bispo de e4. A sua posição não tem fraquezas. | d7-f6 e4
+
+== Variação: Bispo em c4
+id: bc4
+tipo: resposta
+muda: Em vez de abrir o centro, as brancas miram f7. Você joga Be7 antes do cavalo, para que o salto do cavalo branco até g5 não funcione.
+3.Bc4 | Mira f7, a casa que só o rei defende. | c4-f7
+3...Be7 | Vigia g5. Se você jogasse Cf6 primeiro, Cg5 atacaria f7 duas vezes. | e7-g5
+4.O-O | Coloca o rei em segurança. | g1
+4...Cf6 | Agora o cavalo pode sair e atacar e4. | f6-e4
+5.d3 | Defende e4 com um peão. | d3-e4
+5...O-O | O seu rei também fica seguro. | g8 f8-f7
+6.c3 | Prepara o avanço d4. | c3-d4
+6...c6 | Prepara o seu avanço d5, que atacaria o bispo de c4. | c6-d5 d6-d5
+7.Bb3 | Recua antes do ataque. | b3-f7
+7...Cbd7 | Reforça e5 e completa a montagem. Depois, a torre vai para e8, e o bispo pode voltar a f8. | d7-e5 f8-e8
+
+== Variação: Cavalo apressado em g5
+id: cg5
+de: bc4
+tipo: erro
+muda: É raro, mas é bom conhecer: as brancas atacam f7 mesmo com o seu bispo vigiando g5. Você captura o cavalo e responde com calma à ameaça da dama.
+4.Cg5 | Ataca f7 com duas peças, mas o cavalo pode ser capturado. | g5-f7 e7-g5
+4...Bxg5 | O bispo captura o cavalo. | g5
+5.Dh5 | A dama ataca o bispo de g5 e ameaça mate em f7. | h5-g5 h5-f7
+5...g6 | Tapa o caminho até f7 e ataca a dama. O bispo de g5 está defendido pela sua dama, e você tem uma peça a mais. | g6-h5 d8-g5
+
+== Variação: Dama captura em d4
+id: dxd4
+tipo: resposta
+muda: As brancas recapturam com a dama. O seu cavalo de b8 sai atacando essa dama, e você ganha tempo.
+4.Dxd4 | A dama vai cedo para o centro. | d4
+4...Cc6 | Desenvolve atacando a dama. | c6-d4
+5.Bb5 | Prende o cavalo de c6 na frente do rei, para a dama não precisar sair. | b5-c6 e8
+5...Bd7 | Desfaz a presa, e o ataque à dama volta a valer. | d7-c6 c6-d4
+6.Bxc6 | Troca o bispo pelo cavalo para manter a dama em d4. | c6
+6...Bxc6 | Você fica com os dois bispos e ataca o peão de e4. | c6-e4
+7.Cc3 | Segura e4 com o cavalo. | c3-e4
+7...Cf6 | Segundo ataque ao peão de e4. Agora são Be7 e roque. | f6-e4 f8-e7
+
+== Variação: Cavalo em c3
+id: cc3
+tipo: resposta
+muda: As brancas defendem e4 antes de qualquer coisa. Ninguém pressiona e5 com peões, e você completa a montagem sem pressa.
+3.Cc3 | Defende e4 e vigia d5. | c3-e4 c3-d5
+3...Cf6 | Desenvolve e ataca e4. | f6-e4
+4.Bc4 | Mira f7. | c4-f7
+4...Be7 | Casa discreta, mas útil: libera o roque. | e7 g8
+5.d3 | Sustenta e4 e abre a saída do bispo de c1. | d3-e4 c1-g5
+5...O-O | Rei protegido, e f7 ganha mais um defensor. | f8-f7
+6.O-O | O rei branco também vai para o canto. | g1
+6...c6 | Tira as casas b5 e d5 das peças brancas e prepara o avanço d5. | c6-b5 c6-d5
+
+== Variação: Gambito com Bc4
+id: gambito-bc4
+tipo: resposta
+muda: As brancas deixam o peão de d4 para depois e miram f7. Não tente segurá-lo a qualquer custo: desenvolva e ataque o bispo de c4.
+4.Bc4 | Deixa o peão para depois e mira f7. | c4-f7 d4
+4...Cc6 | Defende o peão de d4 e desenvolve. | c6-d4
+5.O-O | Rei seguro, com a torre perto da coluna e. | f1-e1
+5...Cf6 | Traz outra peça e pressiona e4. | f6-e4
+6.Cg5 | O ataque mais tentador: duas peças contra f7. | g5-f7 c4-f7
+6...Ce5 | Defende f7 e ataca o bispo de c4. As brancas ainda recuperam o peão de d4, mas o ataque delas acabou. | e5-f7 e5-c4

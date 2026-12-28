@@ -34,7 +34,7 @@ a { color: var(--coral); }
 .botao.curto { width: auto; min-height: 44px; margin: 0; white-space: nowrap; }
 .dupla { display: flex; gap: 10px; }
 
-.menu { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px calc(4px + var(--b)); background: var(--papel); }
+.menu { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(4px + var(--b)); background: var(--papel); }
 .menu button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; min-height: 50px; font-size: 12px; font-weight: 600; color: var(--fraco); }
 .menu .atual { color: var(--coral); }
 
@@ -170,3 +170,28 @@ dl { display: flex; gap: 18px; margin: 0; text-align: right; } dt { font-size: 1
 .barra-cor { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; } .barra-cor input[type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 9px; background: var(--faixa); } .barra-cor input[type=range]::-webkit-slider-thumb { margin-top: -6px; background: var(--cor); border: 3px solid #fff; box-shadow: 0 0 0 1px #0008; }
 /* O deslize das peças tem controle próprio em Tabuleiro e peças, por isso fica fora desta regra. */
 @media (prefers-reduced-motion: reduce) { *:not(.peca):not(.capturada), *::after { animation: none !important; transition: none !important; } }
+
+/* Aberturas */
+.marca.alvo { box-shadow: inset 0 0 0 4px #ff7a59; border-radius: 6px; z-index: 1; }
+.menu button { min-width: 0; }
+.trilhas button { display: flex; align-items: center; justify-content: center; gap: 6px; } .trilhas img { width: 30px; height: 30px; background: var(--escura); border-radius: 8px; }
+.resumo-trilha { display: flex; justify-content: space-between; gap: 12px; margin: 14px 2px 10px; font-size: 14px; color: var(--fraco); } .resumo-trilha b { color: var(--texto); }
+.trilha { list-style: none; margin: 0; padding: 0; }
+.cartao-ab { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px; margin-bottom: 10px; border-radius: 18px; background: var(--papel); text-align: left; border: 2px solid transparent; }
+.cartao-ab > span:not(.mini-tab) { flex: 1; min-width: 0; display: grid; gap: 3px; } .cartao-ab strong { font: 700 18px/1.2 var(--f); } .cartao-ab em { font-style: normal; font-weight: 650; font-size: 13px; color: var(--coral); } .cartao-ab em.bom { color: var(--bom); }
+.cartao-ab .estado { flex: none; display: grid; color: var(--fraco); } .cartao-ab.feita .estado { color: var(--bom); }
+.trancada { cursor: default; } .trancada:active { opacity: 1 !important; } .trancada .mini-tab { opacity: .35; } .trancada strong { color: var(--fraco); }
+.mini-tab { position: relative; flex: none; width: 88px; height: 88px; border-radius: 8px; overflow: hidden; background: conic-gradient(var(--casa-escura) 25%, var(--casa-clara) 0 50%, var(--casa-escura) 0 75%, var(--casa-clara) 0) 0 0 / 25% 25%; } .mini-tab img { position: absolute; width: 12.5%; height: 12.5%; }
+.capa-ab { display: flex; align-items: center; gap: 16px; margin: 4px 0 14px; } .capa-ab .mini-tab { width: 116px; height: 116px; } .capa-ab > div { display: grid; gap: 6px; min-width: 0; } .capa-ab strong { font: 700 19px/1.2 var(--f); } .capa-ab p { margin: 0; } .lances-ab { font-weight: 600; color: var(--texto); }
+.faixa-feita { display: flex; align-items: center; gap: 8px; color: var(--bom); font-weight: 600; font-size: 15px; }
+.etapa { justify-content: flex-start; } .etapa > i { display: grid; color: var(--coral); } .etapa > i.bom { color: var(--bom); } .etapa > span { flex: 1; }
+.resumo-ab p { line-height: 1.5; } .resumo-ab h2 { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px; } .resumo-ab h2 img { width: 28px; height: 28px; background: var(--escura); border-radius: 7px; } .resumo-ab .capa-ab { align-items: flex-start; }
+.cartao-simples { background: var(--papel); border-radius: 14px; padding: 0 14px; margin-top: 14px; } .cartao-simples summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; } .cartao-simples summary::-webkit-details-marker { display: none; } .cartao-simples summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--coral); } .cartao-simples[open] summary::after { content: "−"; }
+.palavras { margin: 0 0 14px; font-size: 14px; } .palavras div { margin-bottom: 10px; } .palavras dt { font-weight: 650; } .palavras dd { margin: 0; color: var(--fraco); }
+.faixa-linha { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; padding: 0 16px 6px; } .faixa-linha > span { display: grid; min-width: 0; } .faixa-linha b { font-size: 15px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.faixa-linha progress { grid-column: 1 / -1; width: 100%; height: 4px; -webkit-appearance: none; appearance: none; border: 0; background: var(--linha); border-radius: 2px; overflow: hidden; } .faixa-linha progress::-webkit-progress-bar { background: var(--linha); } .faixa-linha progress::-webkit-progress-value { background: var(--coral); }
+.comentario { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 6px 16px; } .comentario::before, .comentario::after { content: ""; flex: 1; } .comentario p { margin: 0 0 6px; line-height: 1.4; font-size: 17px; } .comentario small { line-height: 1.3; }
+.comentario .troca { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; } .troca strong { font: 700 21px/1.2 var(--f); }
+.comentario.errou strong { color: var(--ruim); } .comentario.jogavel strong { color: #ffd34d; } .comentario.resolvido strong { color: var(--bom); }
+.resultado { display: grid; justify-items: center; gap: 8px; padding: 36px 4px; } .resultado svg { color: var(--bom); } .resultado output { font-size: 60px; font-weight: 800; line-height: 1; color: var(--texto); } .resultado strong { font: 700 22px/1.25 var(--f); color: var(--texto); } .resultado p { margin: 0; } .resultado .botao svg { color: inherit; }
+@media (max-height: 700px) { .comentario p { font-size: 15px; line-height: 1.35; margin-bottom: 2px; } .troca strong { font-size: 18px; } .faixa-linha small { font-size: 12px; } .faixa-linha { padding-bottom: 4px; } .aula .topo { height: 42px; } .comentario { padding: 2px 16px; } .aula .acoes { min-height: 56px; padding-bottom: 4px; } .aula .acoes button { min-height: 48px; } }

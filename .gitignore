@@ -8,3 +8,4 @@ public/motores
 !.env.example
 .DS_Store
 .bots-cache
+.aberturas-cache

@@ -2,7 +2,7 @@
 
 Abra no iPhone: https://valentimkart-lang.github.io/app-de-xadrez-para-iphone/
 
-Xadrez para iPhone em português, instalado pela Tela de Início e jogável sem internet. Tem bot de 250 a 2600, revisão de partida, jogo local com modo mesa e puzzles.
+Xadrez para iPhone em português, instalado pela Tela de Início e jogável sem internet. Tem bot de 250 a 2600, revisão de partida, jogo local com modo mesa, puzzles e aulas de dez aberturas.
 
 ## Rodar
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev      # desenvolvimento
 npm run build    # gera dist/
 bash scripts/publicar.sh   # build e envio para o GitHub Pages
-npm test         # regras (perft), relógio, revisão, puzzles e importador
+npm test         # regras (perft), relógio, revisão, puzzles, aberturas e importador
 npm run e2e      # partidas completas em WebKit; precisa do pacote playwright disponível
 ```
 
@@ -29,7 +29,9 @@ Os conjuntos de peças ficam em `public/pecas/`, um JSON por conjunto com uma im
 
 Os níveis do bot foram espaçados com partidas entre bots, em amostras pequenas. A escala do chess.com é aproximada.
 
-Mais em [como adicionar bots](docs/como-adicionar-bots.md).
+As aberturas ficam em arquivos de texto em `conteudo/aberturas/`. `scripts/aberturas/montar.ts` confere cada linha com o Stockfish e gera o que o app lê. As porcentagens vêm de partidas rápidas da base aberta do Lichess, entre jogadores de até 1500 pontos lá.
+
+Mais em [como adicionar bots](docs/como-adicionar-bots.md) e [como adicionar aberturas](docs/como-adicionar-aberturas.md).
 
 ## Licença
 
