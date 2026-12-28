@@ -18,4 +18,5 @@ Nomes de aberturas: lichess-org/chess-openings, CC0. https://github.com/lichess-
 Efeitos sonoros gerados com ElevenLabs.
 Peças do conjunto Roque, ícone e interface: feitos para o app.
 Demais conjuntos de peças: recortados de imagens enviadas pelo dono do projeto e ampliados com Real-ESRGAN (BSD-3-Clause). https://github.com/xinntao/Real-ESRGAN
+Foto do bot Valentim: enviada pela própria pessoa. Todos os direitos reservados, fora da licença do app.
 Roque não tem ligação com o chess.com, o Lichess ou os projetos acima.
