@@ -1,6 +1,7 @@
 import numpy as np, sys, os
 from PIL import Image
 from scipy import ndimage as nd
+FRESTA={("min",1):22,("min",10):10,("ui",2):2,("ui",9):26}
 LIM=17; K=4*1.152; TIPOS="prbnqk"; LADO=192
 def bordas(m):
     r,_=nd.label(m); b=np.unique(np.concatenate([r[0],r[-1],r[:,0],r[:,-1]])); return np.isin(r,b[b>0])
@@ -20,18 +21,26 @@ def recortar(nome,i,j,cor):
         pre=np.dstack([q*a[...,None],a*255]); m=dentro
     else:
         if cor=="b": claro=d<70
+        elif nome=="ui" and i==2: claro=d<75  # a sombra impressa fica fora; só o contorno segura
+        elif nome=="ui" and i==10: claro=(c.max(2)-c.min(2)<26)&(c.min(2)>110)
         elif nome=="min" and i==6: claro=(c.max(2)-c.min(2)<LIM)&(c.min(2)>120)
         else: claro=d<16
         m=~bordas(claro)
         r,n=nd.label(m); t=nd.sum(m,r,range(1,n+1)); m=np.isin(r,1+np.flatnonzero(t>(max(t)*.02 if nome=='tem' else 150)))
-        if cor=="w" and nome=="min" and i in (1,10):  # contorno aberto: fecha a fresta e preenche por dentro
-            R=22 if i==1 else 10; g=np.pad(m,R*2); g=nd.binary_fill_holes(nd.distance_transform_edt(~g)<=R); g=nd.distance_transform_edt(g)>R; m=m|g[R*2:-R*2,R*2:-R*2]
+        if (nome,i) in FRESTA and (cor=="w" or i==9):  # contorno aberto: fecha a fresta e preenche por dentro
+            def fechar(R): g=np.pad(m,R*2); g=nd.binary_fill_holes(nd.distance_transform_edt(~g)<=R); g=nd.distance_transform_edt(g)>R; return m|g[R*2:-R*2,R*2:-R*2]
+            R=FRESTA[nome,i]; cheia=fechar(R)
+            if nome=="ui" and i==9:  # o traço só abre na base: fecha ali e preenche, sem tapar os vãos da coroa e da cruz
+                ys=np.flatnonzero(m.any(1)); faixa=np.arange(H)[:,None]>=ys[-1]-.15*(ys[-1]-ys[0]); cheia=nd.binary_fill_holes(fechar(4)|(cheia&faixa))
+            m=cheia
         m=nd.binary_erosion(m,iterations=1); fundo_d=nd.distance_transform_edt(m); seguro=fundo_d>=3.5
         idx=nd.distance_transform_edt(~seguro,return_distances=False,return_indices=True); q=c[idx[0],idx[1]]; q=np.where((fundo_d<3.5)[...,None],q,c)
         a=nd.gaussian_filter(m.astype(np.float32),.8); pre=np.dstack([q*a[...,None],a*255])
     if nome=="min" and i==6 and cor=="w":  # creme sobre casa clara some; ganha um contorno fino
         o=nd.gaussian_filter((nd.distance_transform_edt(~m)<=5).astype(np.float32),.8); b=np.array([120,98,70],np.float32); fundo_a=o*(1-pre[...,3:]/255)[...,0]
         pre=np.dstack([pre[...,:3]+b*fundo_a[...,None],pre[...,3]+255*fundo_a]); m=o>.5
+    if nome=="ui" and i in (2,10):  # refaz a sombra da prancha como transparência, para valer em qualquer cor de casa
+        o=nd.shift(nd.gaussian_filter(m.astype(np.float32),7),(9,0),order=1)*.38; pre=np.dstack([pre[...,:3],pre[...,3]+255*np.clip(o,0,1)*(1-pre[...,3]/255)])
     ys,xs=np.where(m); return pre,(xs.min(),ys.min(),xs.max()+1,ys.max()+1)
 def conjunto(nome,i):
     r={(cor,j):recortar(nome,i,j,cor) for cor in "wb" for j in range(6)}
@@ -51,7 +60,8 @@ def folha(conj,arq):
         for k,(n,p) in enumerate(cj.items()):
             q=Image.new("RGB",(s,s),C[(k+l)%2]); r=p.resize((s,s),Image.LANCZOS); q.paste(r,(0,0),r); t.paste(q,(k*s,l*s))
     t.save(arq)
-IDS={'min':'linha-unica silhueta geometrico icone nordico papel duotone contorno totem estencil'.split(),'tem':'pixel bauhaus medieval steampunk neon madeira cristal cartoon gotico egipcio'.split()}
+IDS={'min':'linha-unica silhueta geometrico icone nordico papel duotone contorno totem estencil'.split(),'tem':'pixel bauhaus medieval steampunk neon madeira cristal cartoon gotico egipcio'.split(),
+ 'ui':'contorno-suave sombra-mesa esmalte chanfro coroa acento marfim-grafite vetor caligrafico placa'.split()}
 if __name__=="__main__":
     import pickle
     nome=sys.argv[1]; cj=[conjunto(nome,i) for i in range(1,11)]; pickle.dump(cj,open(nome+".pkl","wb")); folha(cj,f"folha-{nome}.png")

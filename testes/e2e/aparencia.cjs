@@ -16,8 +16,8 @@ const partes = {
   async escolhas(s) {
     const { nav, p, erros } = await b.abrir(s.url, { config: { ritmoLocal: { base: null, incremento: 0 } } });
     await p.getByRole("button", { name: "Ajustes" }).tap(); await p.getByRole("button", { name: /Tabuleiro e peças/ }).tap();
-    await p.waitForFunction(() => document.querySelectorAll(".conjuntos img").length === 84 && [...document.querySelectorAll(".conjuntos img")].every((i) => i.complete && i.naturalWidth > 0)); confere(true, "21 conjuntos carregados"); await foto(p, "pecas");
-    const srcs = await p.evaluate(() => new Set([...document.querySelectorAll(".conjuntos img")].map((i) => i.src)).size); confere(srcs === 84, "nenhuma peça repetida entre conjuntos");
+    await p.waitForFunction(() => document.querySelectorAll(".conjuntos img").length === 124 && [...document.querySelectorAll(".conjuntos img")].every((i) => i.complete && i.naturalWidth > 0)); confere(true, "31 conjuntos carregados"); await foto(p, "pecas");
+    const srcs = await p.evaluate(() => new Set([...document.querySelectorAll(".conjuntos img")].map((i) => i.src)).size); confere(srcs === 124, "nenhuma peça repetida entre conjuntos");
     await p.getByRole("button", { name: "Madeira" }).tap(); await p.waitForTimeout(150); confere(await p.locator(".vitrine .peca[src^='data:image/webp']").count() === 18, "o tabuleiro de cima usa o conjunto escolhido"); await foto(p, "madeira");
     await p.getByRole("tab", { name: "Cores" }).tap(); const cor = (n = "escura") => p.evaluate((n) => document.documentElement.style.getPropertyValue("--casa-" + n), n);
     const d = await p.locator(".disco").boundingBox(), em = (g, r) => [d.x + d.width / 2 * (1 + r * Math.cos(g * Math.PI / 180)), d.y + d.height / 2 * (1 - r * Math.sin(g * Math.PI / 180))];

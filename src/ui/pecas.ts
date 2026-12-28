@@ -4,6 +4,7 @@ import { config } from "./estado.ts";
 /** Conjuntos de imagens em public/pecas/<id>.json: um data URL por peça ("wk", "bp"...). O "roque" é desenhado aqui embaixo. */
 export const CONJUNTOS = [
   { grupo: "Do app", itens: [["roque", "Roque"]] },
+  { grupo: "Clássicos", itens: [["contorno-suave", "Contorno suave"], ["sombra-mesa", "Sombra de mesa"], ["esmalte", "Esmalte acetinado"], ["chanfro", "Chanfro geométrico"], ["coroa", "Coroa exagerada"], ["acento", "Acento cromático"], ["marfim-grafite", "Marfim e grafite"], ["vetor", "Vetor compacto"], ["caligrafico", "Traço caligráfico"], ["placa", "Placa de jogo"]] },
   { grupo: "Minimalistas", itens: [["linha-unica", "Linha única"], ["silhueta", "Silhueta sólida"], ["geometrico", "Geométrico puro"], ["icone", "Ícone vetorial"], ["nordico", "Escandinavo"], ["papel", "Papel cortado"], ["duotone", "Duotone"], ["contorno", "Contorno duplo"], ["totem", "Totem modular"], ["estencil", "Estêncil"]] },
   { grupo: "Temáticos", itens: [["pixel", "Pixel art"], ["bauhaus", "Bauhaus"], ["medieval", "Fantasia medieval"], ["steampunk", "Steampunk"], ["neon", "Neon"], ["madeira", "Madeira"], ["cristal", "Cristal"], ["cartoon", "Cartoon"], ["gotico", "Gótico"], ["egipcio", "Egípcio"]] },
 ] as { grupo: string; itens: [id: string, nome: string][] }[];
