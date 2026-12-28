@@ -1,0 +1,10 @@
+Como instalar o Roque no iPhone
+
+O Roque é um app de xadrez com bot, revisão de partidas, puzzles e jogo para duas pessoas no mesmo aparelho. É grátis e não pede cadastro.
+
+1. Abra este link no Safari: LINK_DO_APP
+2. Toque em Compartilhar, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.
+3. Role a lista e toque em Adicionar à Tela de Início. Se aparecer a opção Abrir como app, deixe ligada. Toque em Adicionar.
+4. Abra o Roque pelo ícone novo, com Wi-Fi, e espere a barra de download terminar (cerca de 40 MB). Quando aparecer "Pronto para jogar sem internet", pode usar até no avião.
+
+Seus pontos e partidas ficam só no seu iPhone. Para não perder nada, use Ajustes, Guardar cópia, antes de apagar o app ou trocar de aparelho.

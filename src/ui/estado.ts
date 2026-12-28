@@ -1,0 +1,66 @@
+import { signal } from "@preact/signals";
+import type { Cor, EstadoPartida, Ritmo } from "../nucleo/tipos.ts";
+import { ler, listar, guardar } from "../dados/banco.ts";
+import { novoPerfil, type PerfilJogador } from "../puzzles/puzzles.ts";
+import { silenciar } from "../som/som.ts";
+import type { PerfilBot } from "../bots/tipos.ts";
+import { Partida } from "../nucleo/partida.ts";
+
+export type Tela =
+  | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
+  | { nome: "partidas" } | { nome: "ajustes" } | { nome: "revisao"; partida: EstadoPartida; volta: "inicio" | "partidas" };
+export const tela = signal<Tela>({ nome: "inicio" });
+export const ir = (t: Tela) => { tela.value = t; };
+
+export interface Config {
+  som: boolean; marcarLegais: boolean; perfil: string | null; nivelBot: number; bot: string;
+  ritmo: Ritmo; ritmoLocal: Ritmo; cor: Cor | "sorteio"; nomesLocal: [string, string]; mesa: boolean; pulouInstalar: boolean;
+}
+const PADRAO: Config = {
+  som: true, marcarLegais: true, perfil: null, nivelBot: 700, bot: "generico", ritmo: { base: 600_000, incremento: 0 },
+  ritmoLocal: { base: 600_000, incremento: 0 }, cor: "sorteio", nomesLocal: ["", ""], mesa: false, pulouInstalar: false,
+};
+const lerJson = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; } };
+export const config = signal<Config>({ ...PADRAO, ...lerJson<Partial<Config>>("roque.config") });
+silenciar(!config.value.som);
+export function configurar(c: Partial<Config>) {
+  config.value = { ...config.value, ...c };
+  try { localStorage.setItem("roque.config", JSON.stringify(config.value)); } catch { /* sem espaço: vale até fechar */ }
+  silenciar(!config.value.som);
+}
+
+/** A partida em andamento fica no localStorage porque a gravação é imediata, mesmo com o app sendo fechado. */
+export const emAndamento = signal<EstadoPartida | null>(carregarPartida());
+function carregarPartida(): EstadoPartida | null {
+  const e = lerJson<EstadoPartida>("roque.partida");
+  if (!e || e.resultado) return null;
+  try { const p = new Partida(e); p.pausarEm(e.salvoEm ?? Date.now()); return p.estado; } catch { return null; }
+}
+export function salvarPartida(e: EstadoPartida | null) {
+  emAndamento.value = e && !e.resultado ? e : null;
+  try {
+    if (e && !e.resultado) localStorage.setItem("roque.partida", JSON.stringify({ ...e, salvoEm: Date.now() }));
+    else localStorage.removeItem("roque.partida");
+  } catch (x) { console.warn("não foi possível salvar a partida", x); }
+}
+
+export const perfis = signal<PerfilJogador[]>([]);
+export const perfilAtual = signal<PerfilJogador | null>(null);
+export const botsImportados = signal<PerfilBot[]>([]);
+export async function carregarPerfis() {
+  perfis.value = (await listar<PerfilJogador>("perfis")).sort((a, b) => a.criadoEm - b.criadoEm);
+  if (!perfis.value.length) { const p = novoPerfil("Jogador 1"); await guardar("perfis", p); perfis.value = [p]; }
+  perfilAtual.value = perfis.value.find((p) => p.id === config.value.perfil) ?? perfis.value[0];
+  configurar({ perfil: perfilAtual.value.id });
+  botsImportados.value = await listar<PerfilBot>("bots");
+}
+export async function salvarPerfil(p: PerfilJogador) {
+  perfis.value = perfis.value.some((x) => x.id === p.id) ? perfis.value.map((x) => (x.id === p.id ? p : x)) : [...perfis.value, p];
+  if (perfilAtual.value?.id === p.id) perfilAtual.value = p;
+  await guardar("perfis", p);
+}
+export const lerPartida = (id: string) => ler<EstadoPartida>("partidas", id);
+
+export const aviso = signal<string | null>(null);
+let t = 0;
+export function avisar(s: string) { aviso.value = s; clearTimeout(t); t = window.setTimeout(() => { aviso.value = null; }, 2600); }
