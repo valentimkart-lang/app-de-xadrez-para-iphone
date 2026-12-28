@@ -13,9 +13,9 @@ const TEMPERATURA: [number, number][] = [[250, 1], [1000, 0.9], [2000, 0.7]];
 const TETO_ABSURDO: [number, number][] = [[250, 0.34], [600, 0.26], [1000, 0.18], [1500, 0.12], [2000, 0.07]];
 /** Acima disso a Maia sozinha não alcança o nível: ela sugere e o Stockfish escolhe. */
 export const INICIO_GUIADO = 2000;
-const TOLERANCIA_CP: [number, number][] = [[2000, 190], [2300, 75], [2600, 14]];
-const PESO_HUMANO: [number, number][] = [[2000, 1.1], [2300, 0.8], [2600, 0.3]];
-const NOS_GUIADO: [number, number][] = [[2000, 15_000], [2300, 40_000], [2600, 200_000]];
+const TOLERANCIA_CP: [number, number][] = [[2000, 190], [2300, 130], [2600, 62]];
+const PESO_HUMANO: [number, number][] = [[2000, 1.1], [2300, 1.0], [2600, 0.8]];
+const NOS_GUIADO: [number, number][] = [[2000, 15_000], [2300, 20_000], [2600, 45_000]];
 
 export function sortear(pares: [string, number][], aleatorio: () => number): string {
   let r = aleatorio() * pares.reduce((s, [, p]) => s + p, 0);

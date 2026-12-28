@@ -147,7 +147,7 @@ export function exportarPgn(e: EstadoPartida): string {
       c.setComment(`[%clk ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}]`);
     }
   }
-  return c.pgn({ maxWidth: 80 });
+  return (c.pgn({ maxWidth: 80 })).replace(/\}(?=[^\s])/g, "} ");
 }
 
 const INICIAIS: Record<string, number> = { p: 8, n: 2, b: 2, r: 2, q: 1 };

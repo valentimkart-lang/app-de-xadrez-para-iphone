@@ -12,9 +12,7 @@ export const ehIphone = () => /iPhone|iPod/.test(navigator.userAgent);
 
 export async function registrarServico() {
   if (!("serviceWorker" in navigator) || import.meta.env.DEV) { offline.value = { fase: "sem-suporte", feito: 0, total: 0 }; return; }
-  const tinhaControle = !!navigator.serviceWorker.controller;
-  let recarregou = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinhaControle && !recarregou) { recarregou = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (pediuVersao) { pediuVersao = false; location.reload(); } });
   try {
     const reg = await navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE });
     const vigiar = () => { const w = reg.waiting; if (w && navigator.serviceWorker.controller) versaoNova.value = w; };
@@ -25,7 +23,8 @@ export async function registrarServico() {
     await conferir();
   } catch (e) { console.warn("serviço offline", e); offline.value = { ...offline.value, fase: "erro" }; }
 }
-export const atualizar = () => versaoNova.value?.postMessage("assumir");
+let pediuVersao = false;
+export const atualizar = () => { pediuVersao = true; versaoNova.value?.postMessage("assumir"); };
 
 const abrirCache = () => caches.open("roque");
 const chave = (c: string, hash: string) => `${BASE}${c}?h=${hash}`;

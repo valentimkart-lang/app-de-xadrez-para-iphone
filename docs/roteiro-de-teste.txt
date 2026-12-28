@@ -1,0 +1,10 @@
+Roteiro de teste no iPhone (uns 10 minutos)
+
+1. Instale pelo guia e abra pelo ícone. A barra do Safari não pode aparecer, e nada pode ficar atrás da Dynamic Island ou da barra inferior.
+2. Espere "Pronto para jogar sem internet". Ligue o modo avião, feche o app de vez e abra de novo.
+3. Jogue contra o bot em 3+2, nível 700. Mova arrastando e tocando. Veja se o lance, a captura e o xeque têm som. Faça um pré-lance enquanto o bot pensa.
+4. No meio da partida, vá para outro app por 20 segundos na sua vez e volte: seu relógio deve ter descontado os 20 segundos. Depois feche o app de vez e abra: deve aparecer "Continuar".
+5. Termine e toque em Revisar partida. Anote quanto tempo leva e se o iPhone esquenta.
+6. Abra Dois no mesmo iPhone, ligue o modo mesa e jogue alguns lances com o aparelho deitado entre vocês.
+7. Resolva cinco puzzles e erre um de propósito.
+8. Suba o bot para 2600 e jogue dez lances. Se o app recarregar sozinho, faltou memória: anote o modelo do iPhone.

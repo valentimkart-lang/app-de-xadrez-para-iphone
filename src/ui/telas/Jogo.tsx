@@ -32,7 +32,7 @@ function tempoDePensar(e: EstadoPartida, cor: Cor, opcoes: number, agora: number
   const base = 500 + Math.random() * 900 + Math.min(opcoes, 40) * 18, r = e.relogio;
   if (!r) return base;
   const resta = tempoDe(r, cor, agora), porLance = resta / 32 + e.ritmo.incremento * 0.6;
-  return Math.max(120, Math.min(base + Math.random() * porLance * 0.7, porLance * 1.6, resta * 0.25));
+  return Math.max(120, Math.min(base + Math.random() * Math.min(porLance * 0.5, 3000), porLance * 1.6, resta * 0.25));
 }
 
 export function Jogo() {

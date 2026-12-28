@@ -1,0 +1,29 @@
+# Roque
+
+Xadrez para iPhone em português, instalado pela Tela de Início e jogável sem internet. Tem bot de 250 a 2600, revisão de partida, jogo local com modo mesa e puzzles.
+
+## Rodar
+
+```sh
+npm ci
+npm run dev      # desenvolvimento
+npm run build    # gera dist/
+npm test         # regras (perft), relógio, revisão, puzzles e importador
+npm run e2e      # partidas completas em WebKit; precisa do pacote playwright disponível
+```
+
+`dist/` é um site estático. Funciona em qualquer hospedagem com HTTPS, inclusive em subpasta.
+
+## Como funciona
+
+O bot sorteia lances com as probabilidades da Maia-3, uma rede treinada para prever o que gente de cada rating joga. O Stockfish veta entregas que quase ninguém do nível faria. Acima de 2000, o Stockfish escolhe entre os lances que a Maia propõe.
+
+A revisão usa o Stockfish e as faixas de perda por lance divulgadas pelo chess.com. São estimativas próprias a curva de pontos esperados por rating, a precisão (fórmula pública do Lichess), o rating da partida e os critérios de brilhante, ótimo e chance perdida.
+
+Os níveis do bot foram espaçados com partidas entre bots, em amostras pequenas. A escala do chess.com é aproximada.
+
+Mais em [como adicionar bots](docs/como-adicionar-bots.md).
+
+## Licença
+
+AGPL-3.0. Componentes de terceiros em [public/licencas/avisos.txt](public/licencas/avisos.txt).

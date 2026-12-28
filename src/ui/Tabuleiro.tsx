@@ -63,9 +63,11 @@ export function Tabuleiro(p: Props) {
   const raiz = useRef<HTMLDivElement>(null);
   const anteriores = useRef<Item[]>([]);
   const semAnimar = useRef<string | null>(null);
-  const arrasto = useRef<{ casa: string; x: number; y: number; moveu: boolean; jaEstava: boolean; el: HTMLElement } | null>(null);
+  const arrasto = useRef<{ casa: string; x: number; y: number; moveu: boolean; jaEstava: boolean; el: HTMLElement; volta: string } | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [sobre, setSobre] = useState<string | null>(null);
+  // O iOS manda um "click" logo depois do toque que abriu a escolha; só vale um toque começado nela.
+  const tocouEscolha = useRef(false);
   const [promo, setPromo] = useState<{ de: string; para: string; cor: Cor } | null>(null);
 
   const itens = useMemo(() => (anteriores.current = conciliar(anteriores.current, p.fen, p.ultimo)), [p.fen]);
@@ -99,13 +101,13 @@ export function Tabuleiro(p: Props) {
     setSel(null);
     if (papel === "prelance") return p.aoPrelance?.([de, para]);
     if (arrastado) semAnimar.current = para;
-    if (p.ehPromocao?.(de, para)) return setPromo({ de, para, cor });
+    if (p.ehPromocao?.(de, para)) { tocouEscolha.current = false; return setPromo({ de, para, cor }); }
     p.aoJogar?.(de + para);
   };
 
   const soltarPeca = () => {
     const a = arrasto.current; arrasto.current = null; setSobre(null);
-    if (a) { a.el.style.transform = ""; a.el.classList.remove("arrastando"); }
+    if (a) { a.el.style.transform = a.volta; a.el.classList.remove("arrastando"); }
     return a;
   };
 
@@ -117,7 +119,7 @@ export function Tabuleiro(p: Props) {
     if (!papelDe(casa)) return setSel(null);
     raiz.current!.setPointerCapture(e.pointerId);
     const el = raiz.current!.querySelector<HTMLElement>(`[data-peca="${casa}"]`);
-    if (el) arrasto.current = { casa, x: e.clientX, y: e.clientY, moveu: false, jaEstava: sel === casa, el };
+    if (el) arrasto.current = { casa, x: e.clientX, y: e.clientY, moveu: false, jaEstava: sel === casa, el, volta: el.style.transform };
     setSel(casa);
   };
   const mover = (e: PointerEvent) => {
@@ -127,7 +129,7 @@ export function Tabuleiro(p: Props) {
     a.moveu = true; a.el.classList.add("arrastando");
     // No toque a peça sobe um pouco para o dedo não escondê-la.
     const sobe = e.pointerType === "touch" ? t * 0.55 : 0;
-    a.el.style.transform = `translate(${e.clientX - r.left - t / 2}px, ${e.clientY - r.top - t / 2 - sobe}px) scale(${sobe ? 1.7 : 1.1})`;
+    a.el.style.transform = `translate(${e.clientX - r.left - t / 2}px, ${e.clientY - r.top - t / 2 - sobe}px) scale(${sobe ? 1.7 : 1.1})${a.volta.includes("rotate") ? " rotate(180deg)" : ""}`;
     const c = casaDoEvento(e); if (c !== sobre) setSobre(c);
   };
   const subir = (e: PointerEvent) => {
@@ -159,7 +161,7 @@ export function Tabuleiro(p: Props) {
       {sobre && alvos.includes(sobre) && marca(sobre, "sobre")}
       {itens.map((i) => (
         <img key={i.id} data-peca={i.casa} data-cor={i.cor} class={`peca${i.casa === naoAnimar ? " parada" : ""}${p.mesa && i.cor !== p.orientacao ? " virada" : ""}`}
-          src={urlPeca(i.tipo, i.cor)} alt="" draggable={false} style={estilo(i.casa)} />
+          src={urlPeca(i.tipo, i.cor)} alt="" draggable={false} style={estilo(i.casa) + (p.mesa && i.cor !== p.orientacao ? " rotate(180deg)" : "")} />
       ))}
       {p.marcarLegais !== false && alvos.map((c) => marca(c, em(c) ? "captura" : "legal"))}
       {!!p.setas?.length && (
@@ -176,11 +178,11 @@ export function Tabuleiro(p: Props) {
       )}
       {p.selo && <span class="selo" style={`left:${(pos(p.selo.casa)[0] + 1) * 12.5}%;top:${pos(p.selo.casa)[1] * 12.5}%;background:${SELO[p.selo.categoria].cor}`}>{SELO[p.selo.categoria].sinal}</span>}
       {promo && (
-        <div class="promocao" onPointerDown={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) setPromo(null); }}>
-          <div class="opcoes" style={`left:${pos(promo.para)[0] * 12.5}%;${pos(promo.para)[1] === 0 ? "top:0" : "bottom:0;flex-direction:column-reverse"}`}>
+        <div class="promocao" onPointerDown={(e) => { e.stopPropagation(); tocouEscolha.current = true; if (e.target === e.currentTarget) setPromo(null); }}>
+          <div class={`opcoes${pos(promo.para)[0] === 0 ? " esq" : pos(promo.para)[0] === 7 ? " dir" : ""}`} style={`left:${pos(promo.para)[0] * 12.5}%;${pos(promo.para)[1] === 0 ? "top:0" : "bottom:0;flex-direction:column-reverse"}`}>
             {["q", "n", "r", "b"].map((t) => (
               <button key={t} aria-label={`Promover a ${{ q: "dama", n: "cavalo", r: "torre", b: "bispo" }[t]}`}
-                onClick={() => { const { de, para } = promo; setPromo(null); p.aoJogar?.(de + para + t); }}>
+                onClick={(e) => { if (!tocouEscolha.current && e.detail) return; const { de, para } = promo; setPromo(null); p.aoJogar?.(de + para + t); }}>
                 <img src={urlPeca(t, promo.cor)} alt="" draggable={false} class={p.mesa && promo.cor !== p.orientacao ? "virada" : ""} />
               </button>
             ))}

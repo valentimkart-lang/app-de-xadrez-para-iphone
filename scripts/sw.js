@@ -25,7 +25,8 @@ self.addEventListener("message", (e) => { if (e.data === "assumir") self.skipWai
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || !u.href.startsWith(BASE) || u.searchParams.has("baixar")) return;
-  const c = e.request.mode === "navigate" ? "index.html" : decodeURIComponent(u.href.slice(BASE.length).split(/[?#]/)[0]);
+  let c = decodeURIComponent(u.href.slice(BASE.length).split(/[?#]/)[0]);
+  if (e.request.mode === "navigate" && !LISTA[c]) c = "index.html";
   if (!LISTA[c]) return;
   e.respondWith((async () => (await (await caches.open("roque")).match(chave(c))) ?? fetch(e.request))());
 });

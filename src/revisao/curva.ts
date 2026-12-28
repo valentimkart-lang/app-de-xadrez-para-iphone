@@ -6,9 +6,11 @@ import { MATE } from "../motores/uci.ts";
  * O chess.com diz que usa avaliação e rating, mas não publica a fórmula. Aqui a curva
  * é logística, com inclinação ajustada por rating a partir das previsões de resultado
  * da Maia-3 (scripts/ajustar-curva.ts): a mesma vantagem vale menos entre iniciantes.
+ * O ajuste puro daria 0,00075 em 250 e 0,00165 em 1000. O piso de 0,0017 é escolha nossa:
+ * sem ele, entregar uma torre entre iniciantes não chegaria a ser capivarada.
  */
 export const INCLINACAO: [rating: number, k: number][] = [
-  [250, 0.0016], [600, 0.0019], [1000, 0.0023], [1500, 0.0028], [2000, 0.0033], [2600, 0.0039],
+  [250, 0.0017], [1000, 0.0018], [1500, 0.0021], [2000, 0.0026], [2600, 0.0031],
 ];
 
 export function interpolar(tabela: [number, number][], x: number): number {

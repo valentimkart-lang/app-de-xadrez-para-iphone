@@ -79,7 +79,7 @@ export function Puzzles() {
   };
 
   const pontos = perfil.puzzles, setas: Seta[] = [], minha = chess?.turn() === lado, acabou = fase === "resolvido" || fase === "solucao";
-  const mensagem = erro ? "Os puzzles não carregaram" : fase === "abrindo" ? "Observe o lance do adversário" : fase === "errou" ? "Não é esse lance" : fase === "resolvido" ? (ajudou.current ? "Resolvido com dica" : "Resolvido") : fase === "solucao" ? "Solução" : `${lado === "w" ? "Brancas" : "Pretas"} jogam e ganham`;
+  const mensagem = erro ? "Os puzzles não carregaram" : fase === "abrindo" ? "Observe o lance do adversário" : fase === "errou" ? "Não é esse lance" : fase === "resolvido" ? (ajudou.current ? "Resolvido com dica" : "Resolvido") : fase === "solucao" ? "Solução" : `${lado === "w" ? "Brancas" : "Pretas"} jogam. Ache o melhor lance`;
   return <main class="tela jogo">
     <Topo titulo="Puzzles" voltar={() => ir({ nome: "inicio" })}><button class="so-icone" aria-label={config.value.som ? "Silenciar" : "Ligar o som"} onClick={() => configurar({ som: !config.value.som })}><Icone n={config.value.som ? "som" : "mudo"} /></button></Topo>
     <div class="palco">

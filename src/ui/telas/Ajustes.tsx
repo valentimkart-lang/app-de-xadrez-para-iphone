@@ -27,7 +27,7 @@ function EditarPerfil({ p, aoFechar }: { p: PerfilJogador | null; aoFechar(): vo
 }
 
 export function Ajustes() {
-  const c = config.value, [edita, setEdita] = useState<PerfilJogador | null | "novo">(null), [guia, setGuia] = useState(false), arquivo = useRef<HTMLInputElement>(null);
+  const c = config.value, [edita, setEdita] = useState<PerfilJogador | null | "novo">(null), [guia, setGuia] = useState(false), [avisos, setAvisos] = useState<string | null>(null), arquivo = useRef<HTMLInputElement>(null);
   const restaurar = async (f?: File) => {
     if (!f) return;
     try { const n = await importarTudo(await f.text()); await carregarPerfis(); avisar(`${n} ${n === 1 ? "item restaurado" : "itens restaurados"}`); } catch (e) { avisar((e as Error).message); }
@@ -52,8 +52,10 @@ export function Ajustes() {
       <input type="file" hidden ref={arquivo} accept=".json,application/json" onChange={(e) => restaurar(e.currentTarget.files?.[0])} />
       <h2>Sobre</h2>
       <p class="miudo">Roque é software livre (AGPL-3.0){REPO ? <>, com <a href={REPO} target="_blank" rel="noopener">código aberto no GitHub</a></> : null}. Usa Stockfish 19 (GPL-3.0), Maia-3 da Universidade de Toronto (código AGPL-3.0), ONNX Runtime e chess.js. Puzzles e nomes de aberturas são do Lichess (CC0). Sons criados com ElevenLabs. Sem ligação com o chess.com.</p>
+      <button class="botao vazado" onClick={async () => { try { setAvisos(await (await fetch("./licencas/avisos.txt")).text()); } catch { avisar("Não foi possível abrir"); } }}>Licenças</button>
     </div>
     {edita && <EditarPerfil p={edita === "novo" ? null : edita} aoFechar={() => setEdita(null)} />}
+    {avisos && <Folha titulo="Licenças" aoFechar={() => setAvisos(null)}><pre class="pgn alto">{avisos}</pre><button class="botao vazado" onClick={() => setAvisos(null)}>Fechar</button></Folha>}
     {guia && <Folha titulo="Instalar no iPhone" aoFechar={() => setGuia(false)}><PassosInstalar /><button class="botao" onClick={() => setGuia(false)}>Entendi</button></Folha>}
   </main>;
 }
