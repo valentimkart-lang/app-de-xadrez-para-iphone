@@ -176,7 +176,7 @@ export function Tabuleiro(p: Props) {
           })}
         </svg>
       )}
-      {p.selo && <span class="selo" style={`left:${(pos(p.selo.casa)[0] + 1) * 12.5}%;top:${pos(p.selo.casa)[1] * 12.5}%;background:${SELO[p.selo.categoria].cor}`}>{SELO[p.selo.categoria].sinal}</span>}
+      {p.selo && <span class="selo" style={`left:min(${(pos(p.selo.casa)[0] + 1) * 12.5}%, 100% - 14px);top:max(${pos(p.selo.casa)[1] * 12.5}%, 14px);background:${SELO[p.selo.categoria].cor}`}>{SELO[p.selo.categoria].sinal}</span>}
       {promo && (
         <div class="promocao" onPointerDown={(e) => { e.stopPropagation(); tocouEscolha.current = true; if (e.target === e.currentTarget) setPromo(null); }}>
           <div class={`opcoes${pos(promo.para)[0] === 0 ? " esq" : pos(promo.para)[0] === 7 ? " dir" : ""}`} style={`left:${pos(promo.para)[0] * 12.5}%;${pos(promo.para)[1] === 0 ? "top:0" : "bottom:0;flex-direction:column-reverse"}`}>
