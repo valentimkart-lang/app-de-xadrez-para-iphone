@@ -5,8 +5,8 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/copiar-motores.mjs && vite",
+    "build": "node scripts/copiar-motores.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
     "e2e": "playwright test"
