@@ -49,7 +49,7 @@ export function EscolhaDoBot({ id }: { id: string }) {
   const [min, max] = b.niveis ?? [0, 0], mudar = (n: number) => configurar({ nivelBot: Math.min(max, Math.max(min, n)) });
   return <main class="tela"><Topo titulo={b.nome} voltar={() => ir({ nome: "novo-bot" })} />
     <div class="rola">
-      <div class="capa-bot"><Rosto b={b} /><div><strong>{b.nome} {!b.niveis && <em>{b.rating}</em>}</strong><p>{b.descricao ?? "Bot importado"}</p><Etiqueta b={b} /></div></div>
+      <div class="capa-bot"><Rosto b={b} /><div><strong>{b.nome} {!b.niveis && <em>{b.rating}</em>}</strong><p>{b.descricao ?? (b.status === "em treino" ? "Descrição, falas e foto ainda a definir." : "Bot importado")}</p><Etiqueta b={b} /></div></div>
       {b.niveis && <section class="nivel"><output>{c.nivelBot}</output><span>{nivel(c.nivelBot)}</span>
         <div class="ajuste"><button aria-label="Mais fácil" onClick={() => mudar(c.nivelBot - 50)}>−</button>
           <input type="range" aria-label="Rating do bot" min={min} max={max} step={50} value={c.nivelBot} onInput={(e) => mudar(Number(e.currentTarget.value))} />

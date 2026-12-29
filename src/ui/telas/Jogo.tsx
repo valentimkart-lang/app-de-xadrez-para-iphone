@@ -1,3 +1,4 @@
+import { CASA } from "../../dados/casa.ts";
 import { useEffect, useReducer, useRef, useState } from "preact/hooks";
 import { Falador, foiMuitoBom, type Momento, momentoDoFim, momentoDoLance, semTempo } from "../../bots/falas.ts";
 import { criarBot, perfilGenerico } from "../../bots/registro.ts";
@@ -29,7 +30,7 @@ const perfilDo = (e: EstadoPartida): PerfilBot => {
 };
 
 const novoFalador = (e: EstadoPartida): Falador | null => {
-  const b = e.modo === "bot" ? perfilDo(e) : null, chave = `roque.falas.${b?.id}`;
+  const b = e.modo === "bot" ? perfilDo(e) : null, chave = `${CASA}.falas.${b?.id}`;
   return b?.falas ? new Falador(b.falas, e.id, { ler: () => localStorage.getItem(chave), gravar: (s) => { try { localStorage.setItem(chave, s); } catch { /* sem espaço: só perde a memória */ } } }) : null;
 };
 

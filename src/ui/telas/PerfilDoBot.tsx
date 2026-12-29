@@ -6,14 +6,17 @@ import { type Achadas, aberturaDe, buscarNovas, enderecoDoArquivo, lerArquivo, N
 import { corDe, type PartidaCrua } from "../../bots/pessoal/partidas.ts";
 import type { VersaoBot } from "../../bots/tipos.ts";
 import { maia, motores, stockfish } from "../../motores/navegador.ts";
+import { CASA } from "../../dados/casa.ts";
 import { sanPt } from "../../nucleo/notacao.ts";
 import { Topo } from "../comum.tsx";
 import { avisar, botsProntos, ir, versoesEmUso } from "../estado.ts";
 
 type Passo = { nome: "parado" } | { nome: "buscando" } | { nome: "lista"; a: Achadas } | { nome: "analisando"; feitos: number; total: number } | { nome: "provando" } | { nome: "pronto"; r: Resultado; xs: PartidaCrua[]; resta: number } | { nome: "erro"; texto: string; arquivo: boolean };
-const NOME = "roque.chesscom", quando = (t: number) => new Date(t * 1000).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+/** Cada bot lembra o próprio usuário. Antes só existia um, o do Valentim. */
+const chaveNome = (id: string) => id === "valentim" ? `${CASA}.chesscom` : `${CASA}.chesscom.${id}`;
+const quando = (t: number) => new Date(t * 1000).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const n1 = (x: number) => x.toFixed(1).replace(".", ","), pc = (x: number) => `${n1(100 * x)}%`, plural = (n: number, um: string, mais: string) => `${n} ${n === 1 ? um : mais}`;
-const ritmoDe = (x: PartidaCrua) => { const [b, i = "0"] = x.time_control.split("+"); return `Rapid ${Number(b) / 60}+${i}`; };
+const ritmoDe = (x: PartidaCrua) => { const [b, i = "0"] = x.time_control.split("+"); return `${{ bullet: "Bullet", blitz: "Blitz" }[x.time_class] ?? "Rapid"} ${Number(b) / 60}+${i}`; };
 
 function lanceEscrito(fen: string, uci: string) { const c = new Chess(fen), m = c.move(uci), [, vez, , , , n] = fen.split(" "); return `${n}${vez === "w" ? "." : "..."} ${sanPt(m.san)}`; }
 
@@ -26,7 +29,7 @@ function Tabela({ nome, antes, depois, trocou }: { nome: string; antes: Medida; 
 
 export function PerfilDoBot({ id }: { id: string }) {
   const b = botsProntos().find((x) => x.id === id)!, emUso = versoesEmUso.value[id]?.versao ?? b.versoes![0].id;
-  const [locais, setLocais] = useState<VersaoLocal[]>([]), [passo, setPasso] = useState<Passo>({ nome: "parado" }), [usuario, setUsuario] = useState(() => { try { return localStorage.getItem(NOME) ?? ""; } catch { return ""; } });
+  const [locais, setLocais] = useState<VersaoLocal[]>([]), [passo, setPasso] = useState<Passo>({ nome: "parado" }), [usuario, setUsuario] = useState(() => { try { return localStorage.getItem(chaveNome(id)) ?? ""; } catch { return ""; } });
   const [link, setLink] = useState(""), corta = useRef<AbortController | null>(null), arquivo = useRef<HTMLInputElement>(null);
   useEffect(() => { versoesLocais(b).then(setLocais, () => {}); return () => { corta.current?.abort(); }; }, []);
   const trocar = async (v: VersaoBot | VersaoLocal) => {
@@ -36,11 +39,11 @@ export function PerfilDoBot({ id }: { id: string }) {
   const nome = usuario.trim();
   const buscar = async () => {
     setPasso({ nome: "buscando" });
-    try { const { visto } = await aprendizadoDe(b); setLink(enderecoDoArquivo(nome, Math.floor(Date.now() / 1000))); const a = await buscarNovas(nome, visto); try { localStorage.setItem(NOME, nome); } catch { /* só não lembra o nome */ } setPasso({ nome: "lista", a }); } catch (e) { errou(e); }
+    try { const { visto } = await aprendizadoDe(b); setLink(enderecoDoArquivo(nome, Math.floor(Date.now() / 1000))); const a = await buscarNovas(nome, visto, undefined, b.ritmos); try { localStorage.setItem(chaveNome(id), nome); } catch { /* só não lembra o nome */ } setPasso({ nome: "lista", a }); } catch (e) { errou(e); }
   };
   const abrirArquivos = async (fs: File[]) => {
     if (!fs.length) return; setPasso({ nome: "buscando" });
-    try { const { visto } = await aprendizadoDe(b), xs = (await Promise.all(fs.map(async (f) => lerArquivo(await f.text())))).flat(); setPasso({ nome: "lista", a: separarNovas(xs, nome, visto) }); } catch (e) { errou(e, true); }
+    try { const { visto } = await aprendizadoDe(b), xs = (await Promise.all(fs.map(async (f) => lerArquivo(await f.text())))).flat(); setPasso({ nome: "lista", a: separarNovas(xs, nome, visto, b.ritmos) }); } catch (e) { errou(e, true); }
   };
   const analisar = async (todas: PartidaCrua[]) => {
     const xs = todas.slice(0, LOTE), c = (corta.current = new AbortController()); let trava: { release(): Promise<void> } | undefined;
@@ -54,16 +57,16 @@ export function PerfilDoBot({ id }: { id: string }) {
     } catch (e) { if (c.signal.aborted) setPasso({ nome: "parado" }); else setPasso({ nome: "erro", texto: `A análise parou: ${(e as Error).message}. O que já foi analisado está guardado.`, arquivo: false }); }
     finally { trava?.release().catch(() => {}); maia.liberar(); stockfish.liberar(); }
   };
-  const ocupado = passo.nome === "analisando" || passo.nome === "provando", f = b.modelo!.feitoCom;
+  const ocupado = passo.nome === "analisando" || passo.nome === "provando", f = b.modelo!.feitoCom, ritmos = (b.ritmos ?? ["rapid"]).map((r) => (Number(r) ? `de ${Number(r) / 60} minutos` : r)).join(" e ");
   const rival = (xs: PartidaCrua[], url: string) => { const x = xs.find((y) => y.url === url)!; return corDe(x, nome) === "w" ? x.black.username : x.white.username; };
   return <main class="tela perfil-bot"><Topo titulo={b.nome} voltar={() => ir({ nome: "bot", id })} />
     <div class="rola">
-      <div class="capa-bot">{b.foto && <img src={`./${b.foto}`} alt={b.nome} />}<div><strong>{b.nome} <em>{b.rating}</em></strong><p>{b.descricao}</p>{f && <small>Lances aprendidos em {f.partidas} partidas rapid</small>}</div></div>
+      <div class="capa-bot">{b.foto && <img src={`./${b.foto}`} alt={b.nome} />}<div><strong>{b.nome} <em>{b.rating}</em></strong><p>{b.descricao}</p>{f && <small>Lances aprendidos em {f.partidas} partidas {ritmos}</small>}</div></div>
 
       <h2>Atualizar com partidas novas</h2>
       {passo.nome === "parado" || passo.nome === "erro" || passo.nome === "buscando" ? <>
         {passo.nome === "erro" && <p class="nota-bot ruim" role="alert">{passo.texto}</p>}
-        <p class="miudo">O app busca as partidas rapid que {b.nome} jogou depois da última que o bot conhece, analisa e só troca o bot se o resultado for melhor. Vale só neste iPhone.</p>
+        <p class="miudo">O app busca as partidas {ritmos} que {b.nome} jogou depois da última que o bot conhece, analisa e só troca o bot se o resultado for melhor. Vale só neste iPhone.</p>
         <label class="campo"><input value={usuario} placeholder={`Usuário de ${b.nome} no chess.com`} aria-label="Usuário no chess.com" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck={false} enterKeyHint="done" onInput={(e) => setUsuario(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} /></label>
         <button class="botao" disabled={!nome || passo.nome === "buscando"} onClick={buscar}>{passo.nome === "buscando" ? "Buscando partidas…" : "Atualizar com partidas novas"}</button>
         {passo.nome === "erro" && passo.arquivo && <div class="cartao-texto"><strong>Usar um arquivo</strong><p>Baixe o arquivo do mês no chess.com e escolha aqui. Se a última atualização foi em outro mês, escolha os arquivos dos dois.</p>
@@ -72,7 +75,7 @@ export function PerfilDoBot({ id }: { id: string }) {
       </> : null}
 
       {passo.nome === "lista" && (() => { const { novas, fora } = passo.a, foraTexto = fora ? ` ${plural(fora, "partida de outro ritmo ficou", "partidas de outros ritmos ficaram")} de fora.` : ""; return <>
-        <p class="nota-bot">{novas.length ? `${plural(novas.length, "partida nova", "partidas novas")}, sem contar as que o bot já usou.` : "Nenhuma partida rapid nova. O chess.com pode demorar um pouco para mostrar as mais recentes."}{foraTexto}</p>
+        <p class="nota-bot">{novas.length ? `${plural(novas.length, "partida nova", "partidas novas")}, sem contar as que o bot já usou.` : `Nenhuma partida ${ritmos.replaceAll(" e ", " ou ")} nova. O chess.com pode demorar um pouco para mostrar as mais recentes.`}{foraTexto}</p>
         <div class="novas">{[...novas].reverse().map((x) => { const r = resultadoDe(x, nome); return <div class="linha" key={x.url}><span><strong>{rival([x], x.url)}</strong><small>{quando(x.end_time)}, {ritmoDe(x)}, {corDe(x, nome) === "w" ? "brancas" : "pretas"}, {aberturaDe(x)}</small></span><em class={r.tom}>{r.texto}</em></div>; })}</div>
         {novas.length > LOTE && <p class="miudo">São muitas de uma vez. O app analisa as {LOTE} mais antigas agora e o resto quando você tocar de novo.</p>}
         {novas.length > 0 && <button class="botao" onClick={() => analisar(novas)}>Analisar {plural(Math.min(LOTE, novas.length), "partida", "partidas")}</button>}

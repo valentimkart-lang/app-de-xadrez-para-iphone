@@ -1,12 +1,14 @@
 import { signal } from "@preact/signals";
 import type { Cor, EstadoPartida, Ritmo } from "../nucleo/tipos.ts";
 import { ler, listar, guardar } from "../dados/banco.ts";
+import { CASA } from "../dados/casa.ts";
 import { novoPerfil, type PerfilJogador } from "../puzzles/puzzles.ts";
 import { silenciar } from "../som/som.ts";
 import type { PerfilBot } from "../bots/tipos.ts";
 import type { EmUso } from "../bots/pessoal/noAparelho.ts";
 import { visivel } from "../bots/categorias.ts";
 import { BOTS_DO_APP, GENERICO } from "../bots/doApp.ts";
+import { EM_TREINO } from "../bots/emTreino.ts";
 import { Partida } from "../nucleo/partida.ts";
 import { corValida, legivelSobre, luminancia } from "./cores.ts";
 
@@ -32,7 +34,7 @@ const PADRAO: Config = {
   pecas: "roque", ...CASAS, animacao: "normal",
 };
 const lerJson = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; } };
-export const config = signal<Config>({ ...PADRAO, ...lerJson<Partial<Config>>("roque.config") });
+export const config = signal<Config>({ ...PADRAO, ...lerJson<Partial<Config>>(`${CASA}.config`) });
 silenciar(!config.value.som);
 vestir();
 /** Leva cores e velocidade para o CSS. As cores do resto do app não mudam. */
@@ -47,22 +49,22 @@ function vestir() {
 }
 export function configurar(c: Partial<Config>) {
   config.value = { ...config.value, ...c };
-  try { localStorage.setItem("roque.config", JSON.stringify(config.value)); } catch { /* sem espaço: vale até fechar */ }
+  try { localStorage.setItem(`${CASA}.config`, JSON.stringify(config.value)); } catch { /* sem espaço: vale até fechar */ }
   silenciar(!config.value.som); vestir();
 }
 
 /** A partida em andamento fica no localStorage porque a gravação é imediata, mesmo com o app sendo fechado. */
 export const emAndamento = signal<EstadoPartida | null>(carregarPartida());
 function carregarPartida(): EstadoPartida | null {
-  const e = lerJson<EstadoPartida>("roque.partida");
+  const e = lerJson<EstadoPartida>(`${CASA}.partida`);
   if (!e || e.resultado) return null;
   try { const p = new Partida(e); p.pausarEm(e.salvoEm ?? Date.now()); return p.estado; } catch { return null; }
 }
 export function salvarPartida(e: EstadoPartida | null) {
   emAndamento.value = e && !e.resultado ? e : null;
   try {
-    if (e && !e.resultado) localStorage.setItem("roque.partida", JSON.stringify({ ...e, salvoEm: Date.now() }));
-    else localStorage.removeItem("roque.partida");
+    if (e && !e.resultado) localStorage.setItem(`${CASA}.partida`, JSON.stringify({ ...e, salvoEm: Date.now() }));
+    else localStorage.removeItem(`${CASA}.partida`);
   } catch (x) { console.warn("não foi possível salvar a partida", x); }
 }
 
@@ -72,7 +74,7 @@ export const botsImportados = signal<PerfilBot[]>([]);
 /** Versão escolhida neste aparelho para um bot do app. Sem registro, vale a que veio no app. */
 export const versoesEmUso = signal<Record<string, EmUso>>({});
 /** Todos menos o genérico. */
-export const botsProntos = () => [...BOTS_DO_APP.filter((b) => visivel(b)).map((b) => { const v = versoesEmUso.value[b.id]; return v ? { ...b, ...v.jogador } : b; }), ...botsImportados.value];
+export const botsProntos = () => [...[...BOTS_DO_APP, ...EM_TREINO].filter((b) => visivel(b)).map((b) => { const v = versoesEmUso.value[b.id]; return v ? { ...b, ...v.jogador } : b; }), ...botsImportados.value];
 export const todosOsBots = (): PerfilBot[] => [GENERICO, ...botsProntos()];
 export async function carregarPerfis() {
   perfis.value = (await listar<PerfilJogador>("perfis")).sort((a, b) => a.criadoEm - b.criadoEm);

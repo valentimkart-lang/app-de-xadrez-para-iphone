@@ -1,4 +1,5 @@
 import { signal } from "@preact/signals";
+import { CASA } from "./casa.ts";
 import { BASE } from "../motores/navegador.ts";
 
 /** Lista gerada no build: caminho -> [hash, bytes, grupo]. Ver scripts/plugin-offline.ts. */
@@ -26,7 +27,7 @@ export async function registrarServico() {
 let pediuVersao = false;
 export const atualizar = () => { pediuVersao = true; versaoNova.value?.postMessage("assumir"); };
 
-const abrirCache = () => caches.open("roque");
+const abrirCache = () => caches.open(CASA);
 const chave = (c: string, hash: string) => `${BASE}${c}?h=${hash}`;
 async function pendentes(): Promise<{ faltam: [string, Lista[string]][]; total: number; tem: number }> {
   const lista: Lista = await (await fetch(`${BASE}arquivos.json`)).json(), cache = await abrirCache();

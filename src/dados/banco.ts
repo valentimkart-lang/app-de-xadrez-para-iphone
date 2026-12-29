@@ -1,3 +1,4 @@
+import { CASA } from "./casa.ts";
 /** IndexedDB com o mínimo necessário: uma tabela por tipo de registro, chave `id`. */
 export type Tabela = "partidas" | "revisoes" | "perfis" | "bots";
 const TABELAS: Tabela[] = ["partidas", "revisoes", "perfis", "bots"];
@@ -5,7 +6,7 @@ let aberto: Promise<IDBDatabase> | null = null;
 
 function abrir(): Promise<IDBDatabase> {
   return (aberto ??= new Promise<IDBDatabase>((ok, nao) => {
-    const r = indexedDB.open("roque", 1);
+    const r = indexedDB.open(CASA, 1);
     r.onupgradeneeded = () => TABELAS.forEach((t) => r.result.createObjectStore(t, { keyPath: "id" }));
     r.onsuccess = () => {
       // O iOS às vezes derruba a conexão com o app em segundo plano: reabre na próxima operação.

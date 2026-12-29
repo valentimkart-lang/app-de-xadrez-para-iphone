@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Chess } from "chess.js";
-import { type Dado, diferencas, escolher, type Jogador, medir, quantis, somar } from "../src/bots/pessoal/aprender.ts";
+import { type Dado, diferencas, escolher, type Jogador, medir, quantis, RECEITA, somar, treinar } from "../src/bots/pessoal/aprender.ts";
 import { aberturaDe, buscarNovas, lerArquivo, NaoEhEle, resultadoDe, separarNovas } from "../src/bots/pessoal/novas.ts";
 import { lancesDe } from "../src/bots/pessoal/partidas.ts";
 import { BotPessoal, chanceDeDesistir } from "../src/bots/pessoal/pessoal.ts";
+import { escalaDoRitmo } from "../src/bots/pessoal/tempo.ts";
 import { classificar } from "../src/bots/pessoal/erros.ts";
 import { BOTS_DO_APP } from "../src/bots/doApp.ts";
 import { novaPartida } from "../src/nucleo/partida.ts";
@@ -20,6 +21,9 @@ describe("partidas novas", () => {
   it("separa só as que vêm depois da última conhecida, sem repetir", () => {
     const a = separarNovas([...lista, lista[4], partida(9, T + 9000, EU, "60"), partida(8, T + 9500, "outra-pessoa")], EU.toUpperCase(), lista[2].end_time);
     expect(a.novas.map((x) => x.url)).toEqual([3, 4, 5].map((i) => lista[i].url)); expect(a.fora).toBe(1);
+  });
+  it("cada bot diz quais ritmos servem, por tipo ou pelo tempo exato", () => {
+    const v = [...lista, partida(9, T + 9000, EU, "300"), partida(10, T + 9500, EU, "60")]; expect(separarNovas(v, EU, lista[5].end_time, ["rapid", "300"]).novas.map((x) => x.url)).toEqual([v[6].url]); expect(separarNovas(v, EU, lista[5].end_time).novas).toHaveLength(0);
   });
   it("recusa partidas de quem não é a pessoa do bot", () => { expect(() => separarNovas(lista, EU, T + 7)).toThrow(NaoEhEle); });
   it("busca do mês da última conhecida em diante", async () => {
@@ -50,6 +54,15 @@ describe("aprendizado", () => {
   it("juntar tempos não estica a tabela", () => {
     const n = somar(sabe, ds, []), media = (q: number[]) => q.reduce((a, b) => a + b, 0) / q.length;
     for (const [g, q] of Object.entries(sabe.modelo.tempo.quantis)) { expect(n.modelo.tempo.quantis[g]).toHaveLength(q.length); expect(Math.abs(media(n.modelo.tempo.quantis[g]) / media(q) - 1)).toBeLessThan(0.15); }
+  });
+  it("a receita de cada bot vai no modelo e continua valendo ao somar partidas", () => {
+    const passo = { ritmo: 0.1, pressa: 0 }, j = treinar(ds, [], { ...RECEITA, elo: 1050, inclina: 0.7, marcas: ["captura"], passo, meia: { ...RECEITA.meia, lances: 300 } }), n = somar(j, ds.map((d) => ({ ...d, quando: d.quando + 86_400 })), []);
+    for (const m of [j.modelo, n.modelo]) { expect(m.elo).toBe(1050); expect(m.tempo.passo).toEqual(passo); expect(m.meia!.lances).toBe(300); }
+    const marcas = Object.keys(j.modelo.inclina!).filter((k) => k.startsWith("captura")); expect(marcas.length).toBeGreaterThan(0); for (const k of marcas) expect(n.modelo.inclina![k]).toBe(j.modelo.inclina![k]);
+  }, 30_000);
+  it("o ritmo da pessoa: proporcional por padrão, constante de 5 minutos para cima quando ela joga assim", () => {
+    expect(escalaDoRitmo(1_800_000, 600_000)).toBeCloseTo(3); expect(escalaDoRitmo(60_000, 600_000)).toBeCloseTo(0.1);
+    expect(escalaDoRitmo(1_800_000, 600_000, 0)).toBe(1); expect(escalaDoRitmo(300_000, 600_000, 0)).toBe(1); expect(escalaDoRitmo(60_000, 600_000, 0)).toBeCloseTo(0.2);
   });
   it("quantis respeitam o peso", () => { const q = quantis([[1, 1], [2, 1], [3, 8]]); expect(q[0]).toBe(1); expect(q[10]).toBe(3); });
   it("não troca com prova pequena nem quando a nova é pior", () => {

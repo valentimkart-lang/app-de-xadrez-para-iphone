@@ -9,3 +9,5 @@ public/motores
 .DS_Store
 .bots-cache
 .aberturas-cache
+.em-treino
+dist-teste

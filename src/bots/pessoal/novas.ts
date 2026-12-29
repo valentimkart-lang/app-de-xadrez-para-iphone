@@ -18,15 +18,15 @@ export const enderecoDoArquivo = (usuario: string, t: number) => `${API}${encode
  * Separa o que é novo. `visto` é o fim da última partida que o bot conhece: ela precisa estar na lista, porque é a
  * prova de que as partidas são da pessoa que o bot imita e de que nada ficou faltando no meio.
  */
-export function separarNovas(todas: PartidaCrua[], usuario: string, visto: number): Achadas {
+export function separarNovas(todas: PartidaCrua[], usuario: string, visto: number, ritmos?: string[]): Achadas {
   const dele = [...new Map(todas.filter((x) => corDe(x, usuario)).map((x) => [x.url, x])).values()].sort((a, b) => a.end_time - b.end_time);
   if (!dele.some((x) => x.end_time === visto)) throw new NaoEhEle("A última partida que o bot conhece não está nesta lista.");
-  const depois = dele.filter((x) => x.end_time > visto), novas = depois.filter(serve);
+  const depois = dele.filter((x) => x.end_time > visto), novas = depois.filter((x) => serve(x, ritmos));
   return { novas, fora: depois.length - novas.length };
 }
 
 type Buscar = (u: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
-export async function buscarNovas(usuario: string, visto: number, buscar: Buscar = (u) => fetch(u, { cache: "no-store" })): Promise<Achadas> {
+export async function buscarNovas(usuario: string, visto: number, buscar: Buscar = (u) => fetch(u, { cache: "no-store" }), ritmos?: string[]): Promise<Achadas> {
   const pegar = async <T>(u: string): Promise<T> => {
     let r; try { r = await buscar(u); } catch { throw new Error("Não consegui falar com o chess.com."); }
     if (!r.ok) throw new Error(r.status === 404 ? `O usuário ${usuario} não existe no chess.com.` : `O chess.com recusou o pedido (código ${r.status}).`);
@@ -35,7 +35,7 @@ export async function buscarNovas(usuario: string, visto: number, buscar: Buscar
   const { archives } = await pegar<{ archives: string[] }>(`${API}${encodeURIComponent(usuario.trim().toLowerCase())}/games/archives`), todas: PartidaCrua[] = [];
   // Em série: a API recusa rajadas.
   for (const u of archives.filter((a) => a.slice(-7) >= mes(visto))) todas.push(...(await pegar<{ games: PartidaCrua[] }>(u)).games);
-  return separarNovas(todas, usuario, visto);
+  return separarNovas(todas, usuario, visto, ritmos);
 }
 
 const FIM: [RegExp, string][] = [[/resignation/, "resigned"], [/checkmate/, "checkmated"], [/on time/, "timeout"], [/abandoned/, "abandoned"]];

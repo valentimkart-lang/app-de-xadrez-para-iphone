@@ -1,10 +1,11 @@
 import preact from "@preact/preset-vite";
 import { defineConfig } from "vite";
 import { pluginOffline } from "./scripts/plugin-offline.ts";
+import { pluginTeste } from "./scripts/plugin-teste.ts";
 
 export default defineConfig({
   base: process.env.BASE ?? "./",
-  plugins: [preact(), pluginOffline()],
+  plugins: [preact(), pluginTeste(), pluginOffline()],
   // A entrada "wasm" do onnxruntime é bem menor que a padrão, que traz também a de GPU.
   resolve: { alias: [{ find: /^onnxruntime-web$/, replacement: "onnxruntime-web/wasm" }] },
   worker: { format: "es" },

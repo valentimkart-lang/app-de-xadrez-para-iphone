@@ -11,7 +11,7 @@ export function pluginOffline(): Plugin {
     configResolved(c) { dir = c.build.outDir; },
     // O onnxruntime aponta para o próprio .wasm; o app usa a cópia de motores/, então a segunda sai do pacote.
     generateBundle(_, pacote) { for (const n of Object.keys(pacote)) if (/ort-wasm.*\.wasm$/.test(n)) delete pacote[n]; },
-    closeBundle() {
+    closeBundle: { sequential: true, order: "post", handler() {
       const todos = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? todos(p) : [p]; });
       const lista: Record<string, [string, number, string]> = {};
       for (const p of todos(dir).sort()) {
@@ -23,7 +23,7 @@ export function pluginOffline(): Plugin {
       lista["arquivos.json"] = [createHash("sha256").update(JSON.stringify(lista)).digest("hex").slice(0, 12), 0, "nucleo"];
       writeFileSync(join(dir, "arquivos.json"), JSON.stringify(lista));
       writeFileSync(join(dir, ".nojekyll"), "");
-      writeFileSync(join(dir, "sw.js"), readFileSync(new URL("./sw.js", import.meta.url), "utf8").replace("__LISTA__", JSON.stringify(lista)));
-    },
+      writeFileSync(join(dir, "sw.js"), readFileSync(new URL("./sw.js", import.meta.url), "utf8").replace("__LISTA__", JSON.stringify(lista)).replace("__CASA__", process.env.VITE_TESTE === "1" ? "roque-teste" : "roque"));
+    } },
   };
 }

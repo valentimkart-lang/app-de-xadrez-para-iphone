@@ -38,7 +38,7 @@ export async function analisarNovas(b: PerfilBot, xs: PartidaCrua[], usuario: st
     if (!a.feitas[x.url]) {
       const dados: Dado[] = [];
       for (const p of por[i]) {
-        sinal.throwIfAborted(); const t = performance.now(); dados.push(await avaliarLance(p, m, sinal)); aoAndar(feitos + dados.length, total);
+        sinal.throwIfAborted(); const t = performance.now(); dados.push(await avaliarLance(p, m, sinal, b.modelo!.elo)); aoAndar(feitos + dados.length, total);
         await new Promise((ok) => setTimeout(ok, Math.min(150, (performance.now() - t) * 0.25))); // folga para não esquentar
       }
       a.feitas[x.url] = { dados, fim: largou(x, usuario) ? await avaliarFinal(x, usuario, m, sinal) : null };

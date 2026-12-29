@@ -60,4 +60,27 @@ O botão "Atualizar com partidas novas", no perfil do bot, repete o processo no 
 
 Como funciona: a Maia-3 dá a chance de cada lance para gente daquele nível, o Stockfish mede quanto cada lance custa, e uma regressão treinada com as partidas da pessoa corrige o sorteio com uns 60 traços (erro por fase, trocas, ataque ao rei, roque, tipo de peça). Nas posições que ela já jogou, a frequência real pesa mais.
 
-Para outra pessoa: crie `<id>.json`, ponha a foto em `public/bots/`, rode `atualizar.sh <id> <usuario>` e acrescente uma linha em `src/bots/doApp.ts`. As falas saem no máximo uma vez a cada 8 lances e uma vez por momento em cada partida (`src/bots/falas.ts`).
+### Outra pessoa, do zero
+
+O bot nasce em `.em-treino/`, fora do git, e só entra no app publicado depois de aprovado.
+
+1. Crie `.em-treino/<id>.json` com `id`, `nome`, `rating`, `categoria`, `status: "em treino"` e `ritmos`, os ritmos que servem para aprender: um tipo (`"rapid"`) ou um tempo exato em segundos (`"300"`).
+2. `node scripts/pessoal/baixar.ts <id> <usuario>` baixa as partidas e reserva 20% para o teste final.
+3. `node scripts/pessoal/nivel.ts` escolhe o nível da Maia mais parecido com a pessoa, `avaliar.ts` analisa os lances e `resumo.ts` descreve como ela joga.
+4. Ajuste a receita em rodadas com `validar.ts` (compara receitas) e `desvios.ts` (mostra onde o bot ainda se afasta). Os dois só usam as partidas de treino. Grave a escolhida em `.bots-cache/<id>/receita.json`.
+5. `treinar.ts <id>` e `provar.ts <id> aplicar` gravam o modelo em `.em-treino/`.
+6. `comparar.ts <id>` é o teste final, com as partidas reservadas, contra o genérico de mesmo rating e os outros bots de pessoas. Rode uma vez: ajustar depois de ver o resultado estraga o teste.
+
+A receita aceita, além dos campos de `RECEITA`: `marcas`, traços que o sorteio não pode exagerar (capturas, xeques, roque), e `passo`, como a pessoa reage ao relógio.
+
+O uso de cada script está na primeira linha do arquivo.
+
+### Versão de teste
+
+`bash scripts/publicar-teste.sh` publica o app com os bots de `.em-treino/` na pasta `teste/` do site. Ela tem nome, ícone e dados próprios, e a versão oficial não muda. O link é o do site com `teste/?baixar=1`; o final evita que a versão oficial já instalada abra no lugar. Fica pública para quem tiver o link. Antes de publicar, rode `node testes/e2e/teste.cjs` com `COR=w` e `COR=b`.
+
+`scripts/publicar.sh` mantém a pasta `teste/` e para se achar um bot em treino na versão oficial.
+
+### Publicar um bot aprovado
+
+Mova `<id>.json`, `<id>.modelo.json` e `<id>.versoes.json` para `src/bots/perfis/`, o aprendizado e a foto para `public/bots/`, troque o status para `"publicado"` e acrescente o bot em `src/bots/doApp.ts`. As falas saem no máximo uma vez a cada 8 lances e uma vez por momento em cada partida (`src/bots/falas.ts`).

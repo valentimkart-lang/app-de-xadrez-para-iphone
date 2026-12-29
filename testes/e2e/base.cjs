@@ -7,7 +7,7 @@ exports.servir = (raiz = DIST) => new Promise((ok) => {
   const s = http.createServer((q, r) => {
     let c = decodeURIComponent(new URL(q.url, "http://x").pathname);
     if (!c.startsWith("/roque/")) { r.writeHead(404); return r.end(); }
-    c = c.slice(7) || "index.html"; const f = path.join(s.raiz, c);
+    c = c.slice(7); if (!c || c.endsWith("/")) c += "index.html"; const f = path.join(s.raiz, c);
     if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { "Content-Type": TIPOS[c.split(".").pop()] ?? "application/octet-stream", "Content-Length": fs.statSync(f).size, "Cache-Control": "max-age=600" });
     fs.createReadStream(f).pipe(r);

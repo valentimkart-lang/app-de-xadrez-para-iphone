@@ -22,8 +22,10 @@ export const corDe = (x: PartidaCrua, usuario: string): Cor | null => {
   const u = usuario.trim().toLowerCase();
   return x.white.username.toLowerCase() === u ? "w" : x.black.username.toLowerCase() === u ? "b" : null;
 };
-/** O bot é treinado no xadrez normal, em rapid, desde a posição inicial. */
-export const serve = (x: PartidaCrua) => x.time_class === "rapid" && x.rules === "chess" && !!x.pgn && !/\[(SetUp|FEN) "/.test(x.pgn);
+/** Ritmos com que o bot aprende: um tipo ("rapid") ou um tempo exato ("300"). Cada perfil pode ter os seus. */
+export const RITMOS = ["rapid"];
+/** O bot é treinado no xadrez normal, desde a posição inicial. */
+export const serve = (x: PartidaCrua, ritmos: string[] = RITMOS) => (ritmos.includes(x.time_class) || ritmos.includes(x.time_control)) && x.rules === "chess" && !!x.pgn && !/\[(SetUp|FEN) "/.test(x.pgn);
 
 const ms = (s: string) => s.split(":").reduce((a, x) => a * 60 + Number(x), 0) * 1000;
 export function lancesDe(x: PartidaCrua, usuario: string): Lance[] {

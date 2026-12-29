@@ -33,6 +33,8 @@ export interface PerfilBot {
   status?: "em treino" | "publicado";
   /** quem joga escolhe o rating, entre estes dois */
   niveis?: [min: number, max: number];
+  /** ritmos com que ele aprende (ver partidas.ts); sem o campo, só rapid */
+  ritmos?: string[];
   repertorio?: Repertorio;
   estilo?: Estilo;
   origem?: string;
@@ -53,6 +55,8 @@ export interface PerfilBot {
     /** lances que ela joga mais (acima de 0) ou menos do que gente do mesmo nível, em qualquer posição */
     habitos?: Record<string, number>;
     pesos: Record<string, number>; tempo: ModeloTempo;
+    /** em quantos dias uma partida passa a valer metade */
+    meia?: { lances: number; abertura: number };
     /** chance de desistir em cada lance, pela avaliação: até tantos centipeões, tanto por cento (de 0 a 1) */
     desiste?: [ate: number, chance: number][];
     feitoCom?: { partidas: number; de: string; ate: string };

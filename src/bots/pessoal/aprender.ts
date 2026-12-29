@@ -8,7 +8,7 @@ import type { PerfilBot, Repertorio } from "../tipos.ts";
 import { classificar, ERRO, GRAVE, type TipoErro, TIPOS } from "./erros.ts";
 import type { Lance } from "./partidas.ts";
 import { clarezaDaPosicao, preverLances } from "./pessoal.ts";
-import { situacaoDoTempo, tempoPessoal } from "./tempo.ts";
+import { escalaDoRitmo, type Passo, situacaoDoTempo, tempoPessoal } from "./tempo.ts";
 import { chances, comHistorico, type Fase, faseDe, nomesDeHabito, tracos, type Tracos } from "./tracos.ts";
 
 /** Um lance da pessoa com a opinião dos motores sobre todos os lances possíveis. */
@@ -16,10 +16,12 @@ export interface Dado extends Lance { lances: string[]; cp: number[]; maia: numb
 export type Jogador = { modelo: NonNullable<PerfilBot["modelo"]>; repertorio: Repertorio };
 
 export const ELO = 960, NOS = 40_000, LAMBDA = 40;
+/** Os tempos por lance são guardados como se toda partida fosse de 10 minutos. */
+const BASE = 600_000;
 /** Ajustes do sorteio, escolhidos por validação cruzada (scripts/pessoal/validar.ts). `inclina`: quanto dos erros que faltam é devolvido. */
-export interface Receita { k: number; temperatura: number; inclina: number; habitos: boolean; /** uma partida vale metade a cada tantos dias */ meia: { lances: number; abertura: number } }
+export interface Receita { k: number; temperatura: number; inclina: number; habitos: boolean; /** uma partida vale metade a cada tantos dias */ meia: { lances: number; abertura: number }; /** nível da Maia com que os lances foram analisados */ elo?: number;
+  /** Concentrar o sorteio exagera o que já é comum, como capturar. Os traços que começam assim voltam à frequência da pessoa. */ marcas?: string[]; passo?: Passo; /** freios do ajuste e da tabela de hábitos: maiores deixam o bot mais perto do nível médio */ lambda?: number; freio?: number }
 export const RECEITA: Receita = { k: 3, temperatura: 0.68, inclina: 0.3, habitos: true, meia: { lances: 15, abertura: 15 } };
-const MEIA_VIDA = RECEITA.meia;
 /** Um lote novo nunca pesa mais que isto no total, por maior que seja o dia. */
 export const TETO_DO_LOTE = 0.25;
 const FASES: Fase[] = ["abertura", "meio", "final"], DIA = 86_400;
@@ -67,7 +69,7 @@ function resolver(A: Float64Array, b: Float64Array): Float64Array {
 }
 interface Passado { centro: Float64Array; curva: Float64Array; peso: number }
 /** Máxima verossimilhança com freio (λ puxa para "exatamente como a Maia"), por Newton. Devolve também a curvatura dos dados. */
-function ajustar(xs: Ex[], d: number, passado?: Passado): { w: Float64Array; curva: Float64Array } {
+function ajustar(xs: Ex[], d: number, passado?: Passado, lambda = LAMBDA): { w: Float64Array; curva: Float64Array } {
   let w = passado?.centro.slice() ?? new Float64Array(d); if (!passado) w[0] = 1;
   const base = new Float64Array(d); base[0] = 1;
   const olhar = (w: Float64Array, derivadas: boolean) => {
@@ -85,7 +87,7 @@ function ajustar(xs: Ex[], d: number, passado?: Passado): { w: Float64Array; cur
       const dif = w.map((v, i) => v - passado.centro[i]);
       for (let a = 0; a < d; a++) { let h = 0; for (let b = 0; b < d; b++) { const c = passado.curva[a * d + b] * passado.peso; h += c * dif[b]; H[a * d + b] += c; } const g0 = -LAMBDA * (passado.centro[a] - base[a]) * passado.peso; f += dif[a] * (g0 + h / 2); g[a] += g0 + h; }
     }
-    const curva = H.slice(); for (let a = 0; a < d; a++) { const e = w[a] - base[a]; f += (LAMBDA / 2) * e * e; g[a] += LAMBDA * e; H[a * d + a] += LAMBDA; }
+    const curva = H.slice(); for (let a = 0; a < d; a++) { const e = w[a] - base[a]; f += (lambda / 2) * e * e; g[a] += lambda * e; H[a * d + a] += lambda; }
     return { f, g, H, curva };
   };
   for (let passo = 0; ; passo++) {
@@ -105,7 +107,7 @@ function contarHabitos(m: Memoria["habitos"], vs: Visto[], pesos: Record<string,
   for (const v of vs) { const p = comHistorico(chances(v.t, pesos), v.d.lances, v.jogados, k); nomesDeHabito(v.d.fen, v.d.lances).forEach((n, i) => { const x = (r[n] ??= [0, 0]); x[1] += v.peso * p[i]; if (v.d.lances[i] === v.d.lance) x[0] += v.peso; }); }
   return Object.fromEntries(Object.entries(r).filter(([, [a, b]]) => a + b > 0.3).map(([n, [a, b]]) => [n, [red(a, 2), red(b, 2)]]));
 }
-const tabelaHabitos = (m: Memoria["habitos"]) => Object.fromEntries(Object.entries(m).map(([n, [a, b]]) => [n, red(Math.log((a + FREIO_HABITO) / (b + FREIO_HABITO)), 3)]).filter(([, v]) => Math.abs(v as number) >= 0.02)) as Record<string, number>;
+const tabelaHabitos = (m: Memoria["habitos"], freio = FREIO_HABITO) => Object.fromEntries(Object.entries(m).map(([n, [a, b]]) => [n, red(Math.log((a + freio) / (b + freio)), 3)]).filter(([, v]) => Math.abs(v as number) >= 0.02)) as Record<string, number>;
 const comHabitos = (vs: Visto[], h: Record<string, number>) => vs.map((v) => ({ ...v, h: nomesDeHabito(v.d.fen, v.d.lances).map((n) => h[n] ?? 0) }));
 
 // ---------- quantidade de erro
@@ -124,6 +126,21 @@ function calibrar(vs: Visto[], c: Receita, pesos: Record<string, number>, alvo: 
     for (let n = 0; n < 12; n++) { const [l, g] = bot(i); i[kl] += Math.log(Math.max(al, 1e-4) / Math.max(l, 1e-4)); i[kg] += Math.log(Math.max(ag, 1e-4) / Math.max(g, 1e-4)); }
     r[kl] = red(Math.max(-2, Math.min(2, i[kl])) * c.inclina, 3); r[kg] = red(Math.max(-2, Math.min(2, i[kg])) * c.inclina, 3);
   }
+  return r;
+}
+
+/** Acerta a frequência de cada traço de `marcas` no sorteio com a da pessoa, de uma vez só, partindo da inclinação já calibrada. */
+function calibrarMarcas(vs: Visto[], c: Receita, pesos: Record<string, number>, inicio: Record<string, number>): Record<string, number> {
+  const marca = (k: string) => c.marcas!.some((m) => k.startsWith(m)), nomes = [...new Set(vs.flatMap((v) => v.t.flatMap((x) => Object.keys(x))))].filter(marca), eu: Record<string, number> = {}, r = { ...inicio };
+  for (const v of vs) { const t = v.t[v.d.lances.indexOf(v.d.lance)]; for (const k in t) if (marca(k)) eu[k] = (eu[k] ?? 0) + v.peso * t[k]; }
+  const freio = 0.002 * soma(vs.map((v) => v.peso));
+  for (let n = 0; n < 8; n++) {
+    const bot: Record<string, number> = {};
+    for (const v of vs) { const p = comHistorico(chances(v.t, pesos, c.temperatura, r, v.h), v.d.lances, v.jogados, c.k); v.t.forEach((t, i) => { for (const k in t) if (marca(k)) bot[k] = (bot[k] ?? 0) + v.peso * p[i] * t[k]; }); }
+    // Traços andam juntos (capturar, retomar, trocar): meio passo de cada vez para não oscilar.
+    for (const k of nomes) r[k] = Math.max(-1, Math.min(1, (r[k] ?? 0) + 0.5 * Math.log(((eu[k] ?? 0) + freio) / ((bot[k] ?? 0) + freio))));
+  }
+  for (const k of nomes) r[k] = red(r[k], 3);
   return r;
 }
 
@@ -161,23 +178,25 @@ export function treinar(ds: Dado[], fins: Desistencia[], c = RECEITA): Jogador {
   const MEIA_VIDA = c.meia;
   const ate = Math.max(...ds.map((d) => d.quando)), dias = (d: Dado) => (ate - d.quando) / DIA, bruto = soma(ds.map((d) => cai(dias(d), MEIA_VIDA.lances)));
   const ts = ds.map(tracosDe), nomes = ["maia"], peso = (d: Dado) => (cai(dias(d), MEIA_VIDA.lances) * ds.length) / bruto;
-  const { w, curva } = ajustar(montar(ds, ts, peso, nomes), nomes.length), pesos = objeto(nomes, w);
+  const { w, curva } = ajustar(montar(ds, ts, peso, nomes), nomes.length, undefined, c.lambda), pesos = objeto(nomes, w);
   const cheio = somarRepertorio({}, ds, (d) => cai(dias(d), MEIA_VIDA.abertura)), jogos = new Map<string, Set<string>>(), cedo = new Set<string>();
   for (const d of ds) { const k = chavePosicao(d.fen); (jogos.get(k) ?? jogos.set(k, new Set()).get(k)!).add(d.jogo); if (d.i < 24) cedo.add(k); }
   // Ao calibrar, a posição não pode contar com o lance da própria partida: seria colar a resposta.
   const vs = ds.map((d, i): Visto => { const j = { ...cheio[chavePosicao(d.fen)] }; j[d.lance] -= cai(dias(d), MEIA_VIDA.abertura); if (j[d.lance] < 1e-9) delete j[d.lance]; return { d, t: ts[i], perdas: perdasDe(d), fase: faseDe(d.fen), peso: peso(d), jogados: Object.keys(j).length ? j : undefined }; });
-  const contagem = c.habitos ? contarHabitos({}, vs, pesos, c.k) : {}, habitos = tabelaHabitos(contagem);
-  const inclina = c.inclina ? calibrar(comHabitos(vs, habitos), c, pesos, (_f, _b, eu) => eu) : {};
+  const contagem = c.habitos ? contarHabitos({}, vs, pesos, c.k) : {}, habitos = tabelaHabitos(contagem, c.freio);
+  const vh = comHabitos(vs, habitos);
+  let inclina = c.inclina ? calibrar(vh, c, pesos, (_f, _b, eu) => eu) : {};
+  if (c.marcas) inclina = calibrarMarcas(vh, c, pesos, inclina);
   const baldes = new Map<string, [number, number][]>();
-  ds.forEach((d, i) => { if (temTempo(d)) for (const g of grupos({ [chavePosicao(d.fen)]: vs[i].jogados ?? {} }, d)) (baldes.get(g) ?? baldes.set(g, []).get(g)!).push([d.gastou / 1000, cai(dias(d), MEIA_VIDA.lances)]); });
+  ds.forEach((d, i) => { if (temTempo(d)) for (const g of grupos({ [chavePosicao(d.fen)]: vs[i].jogados ?? {} }, d)) (baldes.get(g) ?? baldes.set(g, []).get(g)!).push([d.gastou / 1000 / escalaDoRitmo(d.base, BASE, c.passo?.ritmo), cai(dias(d), MEIA_VIDA.lances)]); });
   const uteis = [...baldes].filter(([, v]) => v.length >= 30), sobra: number[] = [];
   for (let n = 0; n < 16; n++) { const v = ds.filter((d) => Math.floor(Number(d.fen.split(" ")[5]) / 5) === n).map((d) => d.resta / d.base).sort((a, b) => a - b); if (v.length < 20) break; sobra.push(red(v[v.length >> 1], 3)); }
   const desiste = contarDesistencias(DEGRAUS.map((x) => [x, 0, 0]), ds, fins), dia = (t: number) => new Date(t * 1000).toISOString().slice(0, 10), partidas = new Set(ds.map((d) => d.jogo)).size;
   return {
     repertorio: arrumar(Object.fromEntries(Object.entries(cheio).filter(([k]) => cedo.has(k) || jogos.get(k)!.size > 1))),
     modelo: {
-      elo: ELO, nos: NOS, k: c.k, temperatura: c.temperatura, pesos, inclina, habitos, desiste: tabelaDesiste(desiste),
-      tempo: { base: 600_000, quantis: Object.fromEntries(uteis.map(([k, v]) => [k, quantis(v)])), sobra },
+      elo: c.elo ?? ELO, nos: NOS, meia: c.meia, k: c.k, temperatura: c.temperatura, pesos, inclina, habitos, desiste: tabelaDesiste(desiste),
+      tempo: { base: BASE, quantis: Object.fromEntries(uteis.map(([k, v]) => [k, quantis(v)])), sobra, passo: c.passo },
       feitoCom: { partidas, de: dia(Math.min(...ds.map((d) => d.quando))), ate: dia(ate) },
       memoria: { ate, partidas, nomes, pesos: [...w].map((x) => red(x)), curvatura: triangulo(curva, nomes.length), n: ds.length, bruto: red(bruto, 1), tempo: Object.fromEntries(uteis.map(([k, v]) => [k, red(soma(v.map((x) => x[1])), 1)])), habitos: contagem, desiste },
     },
@@ -186,7 +205,7 @@ export function treinar(ds: Dado[], fins: Desistencia[], c = RECEITA): Jogador {
 
 /** Soma partidas novas a um bot já treinado, sem precisar das antigas. As antigas perdem peso com o tempo; as novas têm teto. */
 export function somar(j: Jogador, novos: Dado[], fins: Desistencia[]): Jogador {
-  const m = j.modelo.memoria; if (!m) throw new Error("esta versão do bot não aceita partidas novas");
+  const m = j.modelo.memoria, MEIA_VIDA = j.modelo.meia ?? RECEITA.meia; if (!m) throw new Error("esta versão do bot não aceita partidas novas");
   const ate = Math.max(m.ate, ...novos.map((d) => d.quando)), passou = (ate - m.ate) / DIA, dias = (d: Dado) => (ate - d.quando) / DIA;
   const velho = m.bruto * cai(passou, MEIA_VIDA.lances), novoBruto = soma(novos.map((d) => cai(dias(d), MEIA_VIDA.lances))), teto = Math.min(1, (TETO_DO_LOTE / (1 - TETO_DO_LOTE)) * (velho / novoBruto));
   const bruto = velho + novoBruto * teto, n = m.n + novos.length, nomes = [...m.nomes], ts = novos.map(tracosDe);
@@ -202,7 +221,7 @@ export function somar(j: Jogador, novos: Dado[], fins: Desistencia[]): Jogador {
   const repertorio = arrumar(somarRepertorio(Object.fromEntries(Object.entries(j.repertorio).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([u, x]) => [u, x * cai(passou, MEIA_VIDA.abertura)]))])), novos.filter((d) => d.i < 24 || j.repertorio[chavePosicao(d.fen)]), (d) => cai(dias(d), MEIA_VIDA.abertura)));
   const q = { ...j.modelo.tempo.quantis }, tempo = { ...m.tempo };
   for (const g of Object.keys(q)) {
-    const v = novos.filter((d) => temTempo(d) && grupos(j.repertorio, d).includes(g)).map((d): [number, number] => [(d.gastou / 1000) * (j.modelo.tempo.base / d.base), cai(dias(d), MEIA_VIDA.lances) * teto]), w = (tempo[g] ?? 30) * cai(passou, MEIA_VIDA.lances);
+    const v = novos.filter((d) => temTempo(d) && grupos(j.repertorio, d).includes(g)).map((d): [number, number] => [d.gastou / 1000 / escalaDoRitmo(d.base, j.modelo.tempo.base, j.modelo.tempo.passo?.ritmo), cai(dias(d), MEIA_VIDA.lances) * teto]), w = (tempo[g] ?? 30) * cai(passou, MEIA_VIDA.lances);
     if (v.length) q[g] = quantis([...amostras(q[g], w), ...v]); tempo[g] = red(w + soma(v.map((x) => x[1])), 1);
   }
   const desiste = contarDesistencias(m.desiste, novos, fins), partidas = m.partidas + new Set(novos.map((d) => d.jogo)).size;
