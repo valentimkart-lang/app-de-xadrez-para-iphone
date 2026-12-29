@@ -1,37 +1,22 @@
-import { mkdirSync, readFileSync } from "node:fs";
-import { Chess } from "chess.js";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import type { Dado, Desistencia } from "../../src/bots/pessoal/aprender.ts";
+import type { PartidaCrua } from "../../src/bots/pessoal/partidas.ts";
 
 /** Tudo que sai do chess.com fica aqui, fora do git: partidas, nome de usuário e análises. */
 export const pasta = (id: string) => { const d = new URL(`../../.bots-cache/${id}/`, import.meta.url); mkdirSync(d, { recursive: true }); return d; };
-
-export interface PartidaCrua { url: string; pgn: string; end_time: number; time_class: string; rules: string; time_control: string; white: { username: string; rating: number; result: string }; black: { username: string; rating: number; result: string } }
-export interface Posicao {
-  /** índice da partida, por data; as de índice 4, 9, 14... ficam só para a prova */
-  g: number; i: number; fen: string; anteriores: string[]; lance: string;
-  /** último lance de quem ele enfrenta e o anterior dele mesmo */
-  veio: string | null; meu: string | null;
-  /** ms no relógio antes de pensar e quanto gastou */
-  resta: number; gastou: number; base: number;
-}
-export interface Avaliada extends Posicao { lances: string[]; cp: number[]; maia: number[][] }
-export const deProva = (g: number) => g % 5 === 4;
-/** Ratings da Maia (escala do Lichess) calculados para escolher o que melhor explica a pessoa. */
-export const ELOS = [600, 800, 960, 1120];
-export const NOS = 40_000;
-
-const ms = (s: string) => s.split(":").reduce((a, x) => a * 60 + Number(x), 0) * 1000;
-export function posicoes(partidas: PartidaCrua[], usuario: string): Posicao[] {
-  const r: Posicao[] = [];
-  [...partidas].sort((a, b) => a.end_time - b.end_time).forEach((x, g) => {
-    const cor = x.white.username.toLowerCase() === usuario.toLowerCase() ? "w" : "b", c = new Chess(); c.loadPgn(x.pgn);
-    const h = c.history({ verbose: true }), rel = c.getComments().map((m) => /\[%clk ([\d:.]+)\]/.exec(m.comment ?? "")?.[1]).map((t) => (t ? ms(t) : NaN));
-    const [b, inc = 0] = x.time_control.split("+").map((v) => Number(v) * 1000), fens = [h[0]?.before, ...h.map((m) => m.after)];
-    h.forEach((m, i) => {
-      if (m.color !== cor) return;
-      const resta = i >= 2 ? rel[i - 2] : b;
-      r.push({ g, i, fen: m.before, anteriores: fens.slice(Math.max(0, i - 7), i), lance: m.lan, veio: h[i - 1]?.lan ?? null, meu: h[i - 2]?.lan ?? null, resta, gastou: Math.max(0, resta + inc - rel[i]), base: b });
-    });
-  });
-  return r;
-}
 export const lerJson = <T,>(id: string, n: string): T => JSON.parse(readFileSync(new URL(n, pasta(id)), "utf8"));
+export const tem = (id: string, n: string) => existsSync(new URL(n, pasta(id)));
+export const gravar = (id: string, n: string, v: unknown) => writeFileSync(new URL(n, pasta(id)), JSON.stringify(v));
+export const linhas = (id: string, n: string): any[] => { const r: any[] = []; for (let k = 0; k < 16; k++) { const f = new URL(`${n}-${k}.jsonl`, pasta(id)); if (existsSync(f)) for (const l of readFileSync(f, "utf8").split("\n")) if (l) r.push(JSON.parse(l)); } return r; };
+
+export const partidas = (id: string) => lerJson<PartidaCrua[]>(id, "partidas.json").sort((a, b) => a.end_time - b.end_time);
+/** Partidas que só servem para a prova. A escolha é feita ao baixar, antes de qualquer análise, e não muda mais. */
+export const reserva = (id: string) => new Set(lerJson<string[]>(id, "reserva.json"));
+
+/** Lances já analisados, com o endereço e a data da partida. A análise antiga guardava quatro níveis da Maia; vale o de 960. */
+export function dados(id: string): Dado[] {
+  const quando = new Map(partidas(id).map((x) => [x.url, x.end_time])), r = new Map<string, Dado>();
+  for (const p of linhas(id, "avaliadas")) { const jogo = p.chave.split("#")[0]; if (quando.has(jogo)) r.set(p.chave, { ...p, jogo, quando: quando.get(jogo)!, maia: Array.isArray(p.maia[0]) ? p.maia[2] : p.maia }); }
+  return [...r.values()].sort((a, b) => a.quando - b.quando || a.i - b.i);
+}
+export const desistencias = (id: string): Desistencia[] => { const urls = new Set(partidas(id).map((x) => x.url)); return linhas(id, "finais").filter((x) => urls.has(x.jogo)); };

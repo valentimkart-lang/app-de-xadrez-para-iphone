@@ -1,0 +1,13 @@
+[
+  {
+    "id": "2026-12-29",
+    "nome": "Versão de 29/12",
+    "nota": "Lances de 194 partidas; tempo e desistências de 202"
+  },
+  {
+    "id": "2026-12-28",
+    "nome": "Versão de 28/12",
+    "nota": "Aprendeu com 194 partidas",
+    "arquivo": "bots/valentim-2026-12-28.json"
+  }
+]

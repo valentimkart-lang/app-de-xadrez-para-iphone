@@ -142,7 +142,13 @@ export function Jogo() {
         const f = falador.current, rel = p.estado.relogio;
         if (f && rel && semTempo(p.estado, tempoDe(rel, p.vez, Date.now()))) falar("tempo");
         if (f?.pode("boa", Math.floor(n / 2)) && !(rel && semTempo(p.estado, tempoDe(rel, p.vez, Date.now()))) && await foiMuitoBom(p.estado, bot.current!.perfil.modelo?.elo ?? 900, motores, c.signal)) falar("boa");
-        const ctx = contexto(c.signal), u = await bot.current!.escolherLance(ctx);
+        const ctx = contexto(c.signal);
+        if (await bot.current!.desiste?.(ctx)) {
+          await new Promise((ok) => setTimeout(ok, Math.max(0, pensar - (performance.now() - t0))));
+          if (c.signal.aborted || p.estado.lances.length !== n || p.acabou) return;
+          p.desistir(p.vez); mudou(); encerrou(); return;
+        }
+        const u = await bot.current!.escolherLance(ctx);
         await new Promise((ok) => setTimeout(ok, Math.max(0, (bot.current!.tempoDoLance?.(ctx, u) ?? pensar) - (performance.now() - t0))));
         if (c.signal.aborted || p.estado.lances.length !== n) return;
         if (!jogar(u) || p.acabou) return;

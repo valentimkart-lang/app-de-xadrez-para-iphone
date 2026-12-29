@@ -36,6 +36,7 @@ export function NovoBot() {
         <button role="radio" aria-checked={!importado} class={`linha${importado ? "" : " ligado"}`} onClick={() => configurar({ bot: "generico" })}><img class="retrato w" src={urlPeca("n", "w")} alt="" /><span><strong>Bot</strong><small>Você escolhe o nível, de {RATING_MIN} a {RATING_MAX}</small></span></button>
         {bots.map((b) => <button key={b.id} role="radio" aria-checked={b === importado} class={`linha${b === importado ? " ligado" : ""}`} onClick={() => configurar({ bot: b.id })}>
           {b.foto ? <img class="retrato foto" src={`./${b.foto}`} alt="" /> : <img class="retrato w" src={urlPeca("k", "w")} alt="" />}<span><strong>{b.nome} <em>{b.rating}</em></strong><small>{b.descricao ?? "Bot importado"}</small></span></button>)}
+        {importado?.versoes && <button class="botao secundario ver-perfil" onClick={() => ir({ nome: "perfil-bot", id: importado.id })}>Ver o perfil de {importado.nome}</button>}
       </div>
       {!importado && <section class="nivel"><output>{c.nivelBot}</output><span>{nivel(c.nivelBot)}</span>
         <div class="ajuste"><button aria-label="Mais fácil" onClick={() => configurar({ nivelBot: Math.max(RATING_MIN, c.nivelBot - 50) })}>−</button>

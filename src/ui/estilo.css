@@ -195,3 +195,12 @@ dl { display: flex; gap: 18px; margin: 0; text-align: right; } dt { font-size: 1
 .comentario.errou strong { color: var(--ruim); } .comentario.jogavel strong { color: #ffd34d; } .comentario.resolvido strong { color: var(--bom); }
 .resultado { display: grid; justify-items: center; gap: 8px; padding: 36px 4px; } .resultado svg { color: var(--bom); } .resultado output { font-size: 60px; font-weight: 800; line-height: 1; color: var(--texto); } .resultado strong { font: 700 22px/1.25 var(--f); color: var(--texto); } .resultado p { margin: 0; } .resultado .botao svg { color: inherit; }
 @media (max-height: 700px) { .comentario p { font-size: 15px; line-height: 1.35; margin-bottom: 2px; } .troca strong { font-size: 18px; } .faixa-linha small { font-size: 12px; } .faixa-linha { padding-bottom: 4px; } .aula .topo { height: 42px; } .comentario { padding: 2px 16px; } .aula .acoes { min-height: 56px; padding-bottom: 4px; } .aula .acoes button { min-height: 48px; } }
+
+/* Perfil de um bot do app */
+.ver-perfil { margin: 0 0 8px; min-height: 46px; }
+.capa-bot { display: flex; align-items: center; gap: 16px; margin: 8px 0 4px; } .capa-bot img { width: 112px; height: 112px; flex: none; border-radius: 18px; } .capa-bot strong { font: 700 24px/1.15 var(--f); } .capa-bot em { font: 650 17px var(--f); color: var(--fraco); } .capa-bot p { margin: 4px 0 6px; line-height: 1.35; } .capa-bot small { color: var(--fraco); }
+.nota-bot { line-height: 1.45; margin: 0 0 10px; } .nota-bot.bom { color: var(--bom); font-weight: 600; } .nota-bot[role=status] { font-weight: 600; } .nota-bot.ruim { color: var(--ruim); font-weight: 600; }
+.andamento { display: block; width: 100%; margin: 4px 0 12px; height: 10px; accent-color: var(--coral); }
+.cartao-texto { background: var(--papel); border-radius: 14px; padding: 14px; margin-top: 16px; } .cartao-texto p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--fraco); } .cartao-texto a.botao { text-decoration: none; box-sizing: border-box; }
+.novas small { line-height: 1.35; }
+.resumo.comparar th { width: 20%; font-size: 14px; } .resumo.comparar th:first-child { width: 40%; } .resumo.comparar td { font-size: 15px; }

@@ -4,12 +4,13 @@ import { ler, listar, guardar } from "../dados/banco.ts";
 import { novoPerfil, type PerfilJogador } from "../puzzles/puzzles.ts";
 import { silenciar } from "../som/som.ts";
 import type { PerfilBot } from "../bots/tipos.ts";
+import type { EmUso } from "../bots/pessoal/noAparelho.ts";
 import { BOTS_DO_APP } from "../bots/doApp.ts";
 import { Partida } from "../nucleo/partida.ts";
 import { corValida, legivelSobre, luminancia } from "./cores.ts";
 
 export type Tela =
-  | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
+  | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "perfil-bot"; id: string } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
   | { nome: "aberturas"; lado?: Cor } | { nome: "abertura" | "aula" | "memoria" | "tatica"; id: string }
   | { nome: "partidas" } | { nome: "ajustes" } | { nome: "aparencia"; volta: "ajustes" | "jogo" } | { nome: "revisao"; partida: EstadoPartida; volta: "inicio" | "partidas" };
 export const tela = signal<Tela>({ nome: "inicio" });
@@ -67,14 +68,19 @@ export function salvarPartida(e: EstadoPartida | null) {
 export const perfis = signal<PerfilJogador[]>([]);
 export const perfilAtual = signal<PerfilJogador | null>(null);
 export const botsImportados = signal<PerfilBot[]>([]);
+/** Versão escolhida neste aparelho para um bot do app. Sem registro, vale a que veio no app. */
+export const versoesEmUso = signal<Record<string, EmUso>>({});
 /** Todos menos o genérico, na ordem da tela de escolha. */
-export const botsProntos = () => [...BOTS_DO_APP, ...botsImportados.value];
+export const botsProntos = () => [...BOTS_DO_APP.map((b) => { const v = versoesEmUso.value[b.id]; return v ? { ...b, ...v.jogador } : b; }), ...botsImportados.value];
 export async function carregarPerfis() {
   perfis.value = (await listar<PerfilJogador>("perfis")).sort((a, b) => a.criadoEm - b.criadoEm);
   if (!perfis.value.length) { const p = novoPerfil("Jogador 1"); await guardar("perfis", p); perfis.value = [p]; }
   perfilAtual.value = perfis.value.find((p) => p.id === config.value.perfil) ?? perfis.value[0];
   configurar({ perfil: perfilAtual.value.id });
-  botsImportados.value = await listar<PerfilBot>("bots");
+  // Nomes com ":" são versões e aprendizado dos bots do app, não bots.
+  const guardados = await listar<PerfilBot>("bots");
+  botsImportados.value = guardados.filter((b) => !b.id.includes(":"));
+  versoesEmUso.value = Object.fromEntries((guardados as unknown as EmUso[]).filter((b) => b.id.startsWith("uso:")).map((b) => [b.id.slice(4), b]));
 }
 export async function salvarPerfil(p: PerfilJogador) {
   perfis.value = perfis.value.some((x) => x.id === p.id) ? perfis.value.map((x) => (x.id === p.id ? p : x)) : [...perfis.value, p];

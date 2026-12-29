@@ -2,6 +2,7 @@ import type { Cor, EstadoPartida } from "../nucleo/tipos.ts";
 import type { MotorUci } from "../motores/uci.ts";
 import type { Maia } from "../motores/maia.ts";
 import type { Falas } from "./falas.ts";
+import type { Memoria } from "./pessoal/aprender.ts";
 import type { ModeloTempo } from "./pessoal/tempo.ts";
 
 /** Lances já jogados por alguém em cada posição: chave da posição -> lance uci -> vezes. */
@@ -16,6 +17,8 @@ export interface Estilo {
   partidas?: number;
 }
 
+export interface VersaoBot { id: string; nome: string; nota: string; /** caminho dentro do app; sem ele, é a que já vem no perfil */ arquivo?: string }
+
 /** Um bot é só dado: dá para salvar, exportar e importar sem tocar no resto do app. */
 export interface PerfilBot {
   id: string;
@@ -27,6 +30,10 @@ export interface PerfilBot {
   repertorio?: Repertorio;
   estilo?: Estilo;
   origem?: string;
+  /** versões guardadas dentro do app, da mais nova para a mais antiga; a primeira é a que vem ligada */
+  versoes?: VersaoBot[];
+  /** arquivo com o aprendizado completo, usado para somar partidas novas */
+  aprendizado?: string;
   /** texto e imagem da tela de escolha; a foto é um caminho dentro do app */
   descricao?: string;
   foto?: string;
@@ -34,7 +41,17 @@ export interface PerfilBot {
   /** treinado com as partidas da pessoa (tipo "pessoal") */
   modelo?: { elo: number; k: number; nos: number;
     /** abaixo de 1 concentra o sorteio; regulada pela força em partidas inteiras (scripts/pessoal/estilo.ts) */
-    temperatura?: number; pesos: Record<string, number>; tempo: ModeloTempo; feitoCom?: { partidas: number; de: string; ate: string } };
+    temperatura?: number;
+    /** devolve ao sorteio os erros que a pessoa comete, por fase (ver tracos.ts) */
+    inclina?: Record<string, number>;
+    /** lances que ela joga mais (acima de 0) ou menos do que gente do mesmo nível, em qualquer posição */
+    habitos?: Record<string, number>;
+    pesos: Record<string, number>; tempo: ModeloTempo;
+    /** chance de desistir em cada lance, pela avaliação: até tantos centipeões, tanto por cento (de 0 a 1) */
+    desiste?: [ate: number, chance: number][];
+    feitoCom?: { partidas: number; de: string; ate: string };
+    /** o que é preciso guardar para somar partidas novas sem ter as antigas (ver aprender.ts) */
+    memoria?: Memoria };
 }
 
 export interface Contexto {
@@ -52,6 +69,8 @@ export interface Bot {
   preparar(): Promise<void>;
   escolherLance(c: Contexto): Promise<string>;
   aceitaEmpate(c: Contexto): Promise<boolean>;
+  /** larga a partida nesta posição? sem isto, joga até o fim */
+  desiste?(c: Contexto): Promise<boolean>;
   /** quanto a pessoa pensaria neste lance, em ms; sem isto, o app usa o tempo padrão */
   tempoDoLance?(c: Contexto, lance: string): number;
 }

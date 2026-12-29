@@ -49,10 +49,17 @@ export function tracos(e: Entrada): Tracos[] {
   });
 }
 
-/** Chance de cada lance com os pesos treinados. */
-export function chances(t: Tracos[], pesos: Record<string, number>, temperatura = 1): number[] {
-  const s = t.map((x) => Object.entries(x).reduce((a, [k, v]) => a + v * (pesos[k] ?? 0), 0)), m = Math.max(...s), z = s.map((x) => Math.exp((x - m) / temperatura)), soma = z.reduce((a, b) => a + b, 0);
+/**
+ * Chance de cada lance com os pesos treinados. A temperatura abaixo de 1 concentra o sorteio nos lances mais
+ * prováveis, e isso sozinho tira erros que a pessoa comete; `inclina` devolve esses erros, fase por fase.
+ */
+export function chances(t: Tracos[], pesos: Record<string, number>, temperatura = 1, inclina: Record<string, number> = {}, habito?: number[]): number[] {
+  const s = t.map((x, i) => (habito?.[i] ?? 0) + Object.entries(x).reduce((a, [k, v]) => a + v * (pesos[k] ?? 0) + v * temperatura * (inclina[k] ?? 0), 0)), m = Math.max(...s), z = s.map((x) => Math.exp((x - m) / temperatura)), soma = z.reduce((a, b) => a + b, 0);
   return z.map((x) => x / soma);
+}
+/** Nome de cada lance para a tabela de hábitos: cor, peça, de onde e para onde ("bbc8g4"). */
+export function nomesDeHabito(fen: string, lances: string[]): string[] {
+  const c = new Chess(fen), cor = c.turn(); return lances.map((u) => cor + c.get(u.slice(0, 2) as Square)!.type + u.slice(0, 4));
 }
 /** Junta o que a pessoa já jogou nesta posição com o previsto: quanto mais vezes jogou, mais o histórico manda. */
 export function comHistorico(p: number[], lances: string[], jogados: Record<string, number> | undefined, k: number): number[] {
