@@ -2,6 +2,8 @@
   "id": "valentim",
   "nome": "Valentim",
   "rating": 700,
+  "categoria": "amigos",
+  "status": "publicado",
   "descricao": "Sou a escolha certa pra quem quer tomar couro.",
   "foto": "bots/valentim.jpg",
   "falas": {

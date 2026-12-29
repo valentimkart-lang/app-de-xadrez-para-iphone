@@ -27,6 +27,12 @@ export interface PerfilBot {
   nome: string;
   /** escala do chess.com */
   rating: number;
+  /** seção da tela de bots (ver categorias.json) */
+  categoria?: string;
+  /** "em treino" só aparece na versão de teste; sem o campo, vale publicado */
+  status?: "em treino" | "publicado";
+  /** quem joga escolhe o rating, entre estes dois */
+  niveis?: [min: number, max: number];
   repertorio?: Repertorio;
   estilo?: Estilo;
   origem?: string;

@@ -1,0 +1,10 @@
+{
+  "id": "generico",
+  "tipo": "generico",
+  "nome": "Bot",
+  "rating": 700,
+  "categoria": "padrao",
+  "status": "publicado",
+  "niveis": [250, 2600],
+  "descricao": "Você escolhe o nível, de 250 a 2600"
+}

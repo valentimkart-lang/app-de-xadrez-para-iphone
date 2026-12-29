@@ -43,6 +43,8 @@ export interface EstadoPartida {
   mesa?: boolean;
   /** cor do humano no jogo contra bot */
   humano?: Cor;
+  /** perfil de quem jogou contra o bot */
+  perfil?: string;
   /** último instante em que o app esteve vivo; usado para pausar após fechar */
   salvoEm?: number;
 }

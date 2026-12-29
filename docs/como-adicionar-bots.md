@@ -1,6 +1,17 @@
 # Como adicionar um bot
 
-Um bot é um `PerfilBot` (`src/bots/tipos.ts`): nome, rating, repertório de aberturas e estilo. O app lista todo perfil guardado em `bots` no banco local, na tela "Contra o bot". Com nenhum guardado, só aparece o genérico.
+Um bot é um `PerfilBot` (`src/bots/tipos.ts`): nome, rating, repertório de aberturas e estilo. O app lista os bots que vêm com ele e todo perfil guardado em `bots` no banco local, na tela "Contra o bot".
+
+## Categoria e status
+
+A tela não conhece nenhum bot pelo nome. Ela lê dois campos do perfil:
+
+- `categoria`: a seção em que o bot aparece. As seções, com título, descrição e ordem, ficam em `src/bots/categorias.json`. Para criar uma, acrescente uma entrada. Para mover um bot, troque o campo.
+- `status`: `"publicado"` ou `"em treino"`. Bot em treino só aparece na versão de teste do app, com etiqueta.
+
+Seção sem bot visível some da tela. Bot sem categoria, como o importado de uma cópia, vai para "Importados". Dentro da seção, a ordem é o rating.
+
+## Importar de PGN ou do chess.com
 
 ```ts
 import { importarChessCom, importarPgn } from "./src/bots/importar.ts";
@@ -19,7 +30,7 @@ Para outro jeito de jogar, implemente `Bot` e registre uma fábrica em `src/bots
 
 O Valentim é o primeiro. São três arquivos em `src/bots/perfis/`:
 
-- `valentim.json`: nome, rating, descrição, foto e falas. Escrito à mão.
+- `valentim.json`: nome, rating, categoria, status, descrição, foto e falas. Escrito à mão.
 - `valentim.modelo.json`: aberturas, pesos e tempos. Gerado pelo treino, sem nome de usuário e sem as partidas.
 
 - `valentim.versoes.json`: versões guardadas. As antigas ficam em `public/bots/` e podem ser ligadas de novo no perfil do bot.

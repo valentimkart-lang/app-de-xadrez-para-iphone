@@ -49,7 +49,7 @@ const partes = {
   },
   async bot(s) {
     const { nav, p, erros } = await b.abrir(s.url, { config: { cor: "w", nivelBot: 700, ritmo: { base: 180000, incremento: 2000 }, pecas: "cristal" } });
-    await p.locator(".cartao.bot").tap(); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await b.tocar(p, "a2a3"); await b.esperarFen(p, " w ", 40000); await p.waitForTimeout(400);
+    await b.abrirBot(p); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await b.tocar(p, "a2a3"); await b.esperarFen(p, " w ", 40000); await p.waitForTimeout(400);
     const antes = await b.fen(p); const meu = await medir(p, "e2e4"); confere(meu.passos >= 6, `contra o bot, o seu lance desliza (${meu.passos} posições em ${meu.ms} ms)`);
     await b.esperarFen(p, " w ", 20000); await p.waitForTimeout(400); await p.evaluate(() => { window.__m = new Map(); window.__fim = false; const f = () => { document.querySelectorAll('.peca[data-cor="b"]').forEach((e) => { const r = e.getBoundingClientRect(), k = e.src + e.dataset.peca; if (!window.__m.has(e)) window.__m.set(e, new Set()); window.__m.get(e).add(`${r.left.toFixed(1)},${r.top.toFixed(1)}`); }); if (!window.__fim) requestAnimationFrame(f); }; f(); });
     await b.tocar(p, "h2h3"); await b.esperarFen(p, " w ", 20000); await p.waitForTimeout(400); const n = await p.evaluate(() => { window.__fim = true; return Math.max(...[...window.__m.values()].map((x) => x.size)); }); confere(antes && n >= 6, `o lance do bot desliza (${n} posições)`);

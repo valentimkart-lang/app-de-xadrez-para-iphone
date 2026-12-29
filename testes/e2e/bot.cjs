@@ -3,7 +3,7 @@ const b = require("./base.cjs"); const { confere } = b; const NIVEL = +(process.
 (async () => {
   const { stockfishNode } = await import("../../scripts/motores-node.ts"), sf = stockfishNode();
   const s = await b.servir(), { nav, p, erros } = await b.abrir(s.url, { config: { nivelBot: NIVEL, cor: COR, ritmo: { base: 180000, incremento: 2000 } } });
-  await p.locator(".cartao.bot").tap(); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".tabuleiro");
+  await b.abrirBot(p); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".tabuleiro");
   let n = 0, tempos = [], fez = false;
   const acabou = () => p.locator(".folha h2").count();
   while (!(await acabou()) && n < 70) {

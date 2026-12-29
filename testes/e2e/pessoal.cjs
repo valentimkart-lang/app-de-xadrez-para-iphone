@@ -4,10 +4,9 @@ const perfil = require("../../src/bots/perfis/valentim.json"), todas = Object.va
 (async () => {
   const { stockfishNode } = await import("../../scripts/motores-node.ts"), sf = stockfishNode(), s = await b.servir(), { nav, ctx, p, erros } = await b.abrir(s.url, { config: { cor: COR, ritmo: RITMO } });
   await p.locator(".offline button").tap(); await p.waitForSelector(".offline.ok", { timeout: 30000 }); s.derrubar(); await p.reload(); await p.waitForSelector(".tela");
-  await p.locator(".cartao.bot").tap(); const cartas = p.locator(".bots .linha"); confere((await cartas.nth(0).innerText()).startsWith("Bot") && (await cartas.nth(1).innerText()).includes("Valentim"), "Valentim vem depois do genérico");
-  const t = await cartas.nth(1).innerText(); confere(t.includes("700") && t.includes(perfil.descricao), "nome, rating e descrição");
-  const img = cartas.nth(1).locator("img"); confere(await img.evaluate((i) => i.complete && i.naturalWidth === 384 && Math.abs(i.clientWidth - i.clientHeight) < 1), "foto inteira e sem distorção, com o servidor derrubado");
-  await cartas.nth(1).tap(); await p.waitForTimeout(150); if (F) await p.screenshot({ path: `${F}/lista.png` });
+  await p.locator(".cartao.bot").tap(); const amigos = p.locator(".secao-bots", { hasText: "Amigos" }).locator(".cartao-bot"), carta = amigos.filter({ hasText: "Valentim" }); confere((await carta.innerText()).includes("700"), "Valentim está em Amigos, com nome e rating");
+  const img = carta.locator("img"); confere(await img.evaluate((i) => i.complete && i.naturalWidth === 384 && Math.abs(i.clientWidth - i.clientHeight) < 1), "foto inteira e sem distorção, com o servidor derrubado");
+  await carta.tap(); await p.waitForSelector(".capa-bot"); confere((await p.locator(".capa-bot").innerText()).includes(perfil.descricao), "descrição ao tocar"); await p.waitForTimeout(150); if (F) await p.screenshot({ path: `${F}/lista.png` });
   await p.evaluate(() => { window.__falas = []; new MutationObserver(() => { const f = document.querySelector(".fala")?.textContent, n = document.querySelectorAll(".lances button").length; if (f && window.__falas.at(-1)?.[0] !== f) window.__falas.push([f, Math.floor(n / 2)]); }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
   await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".fala", { timeout: 3000 }); confere(await p.locator(".jogador .avatar.foto").count() === 1, "foto ao lado do tabuleiro"); if (F) await p.screenshot({ path: `${F}/inicio-${COR}.png` });
   const acabou = () => p.locator(".folha h2").count(), fim = Date.now() + Number(process.env.LIMITE ?? 60) * 1000; let n = 0, viu = false, foto = false; const tempos = [];

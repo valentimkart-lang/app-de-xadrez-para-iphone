@@ -1,0 +1,5 @@
+[
+  { "id": "padrao", "titulo": "Padrão", "descricao": "Um bot para qualquer nível." },
+  { "id": "amigos", "titulo": "Amigos", "descricao": "Jogam como pessoas de verdade, com as aberturas e os erros delas." },
+  { "id": "importados", "titulo": "Importados", "descricao": "Bots que vieram de uma cópia guardada." }
+]

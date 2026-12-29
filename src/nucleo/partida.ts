@@ -8,14 +8,14 @@ export const FEN_INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -
 export const deUci = (u: string) => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
 
 export function novaPartida(o: {
-  modo: "bot" | "local"; w: Jogador; b: Jogador; ritmo: Ritmo; humano?: Cor; mesa?: boolean; agora?: number;
+  modo: "bot" | "local"; w: Jogador; b: Jogador; ritmo: Ritmo; humano?: Cor; mesa?: boolean; perfil?: string; agora?: number;
 }): EstadoPartida {
   const agora = o.agora ?? Date.now();
   return {
     id: `${agora.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     modo: o.modo, criadaEm: agora, jogadores: { w: o.w, b: o.b }, ritmo: o.ritmo,
     fenInicial: FEN_INICIAL, lances: [], relogio: criarRelogio(o.ritmo), resultado: null,
-    humano: o.humano, mesa: o.mesa, salvoEm: agora,
+    humano: o.humano, mesa: o.mesa, perfil: o.perfil, salvoEm: agora,
   };
 }
 

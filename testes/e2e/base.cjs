@@ -1,7 +1,7 @@
 // Apoio dos testes em WebKit: servidor igual ao GitHub Pages (subpasta, sem COOP/COEP) e gestos no tabuleiro.
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { webkit, devices } = require("playwright");
-const DIST = path.resolve(__dirname, "../../dist"), TIPOS = { html: "text/html", js: "text/javascript", css: "text/css", wasm: "application/wasm", json: "application/json", png: "image/png", mp3: "audio/mpeg", woff2: "font/woff2", webmanifest: "application/manifest+json", txt: "text/plain; charset=utf-8" };
+const DIST = path.resolve(process.env.DIST ?? path.join(__dirname, "../../dist")), TIPOS = { html: "text/html", js: "text/javascript", css: "text/css", wasm: "application/wasm", json: "application/json", png: "image/png", mp3: "audio/mpeg", woff2: "font/woff2", webmanifest: "application/manifest+json", txt: "text/plain; charset=utf-8" };
 
 exports.servir = (raiz = DIST) => new Promise((ok) => {
   const s = http.createServer((q, r) => {
@@ -55,4 +55,6 @@ exports.pecasNoLugar = async (p) => {
   }
   if (n !== c.board().flat().filter(Boolean).length) throw new Error("FALHOU: número de peças"); console.log(`  ok  ${n} peças desenhadas no lugar`);
 };
+/** Da tela inicial até a página de um bot; "Bot" é o genérico. */
+exports.abrirBot = async (p, nome = "Bot") => { await p.locator(".cartao.bot").tap(); await p.locator(".cartao-bot").filter({ has: p.locator("strong", { hasText: new RegExp(`^${nome}$`) }) }).tap(); await p.waitForSelector(".capa-bot"); };
 exports.confere = (cond, nome) => { if (!cond) throw new Error(`FALHOU: ${nome}`); console.log(`  ok  ${nome}`); };

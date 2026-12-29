@@ -56,7 +56,7 @@ export function PerfilDoBot({ id }: { id: string }) {
   };
   const ocupado = passo.nome === "analisando" || passo.nome === "provando", f = b.modelo!.feitoCom;
   const rival = (xs: PartidaCrua[], url: string) => { const x = xs.find((y) => y.url === url)!; return corDe(x, nome) === "w" ? x.black.username : x.white.username; };
-  return <main class="tela perfil-bot"><Topo titulo={b.nome} voltar={() => ir({ nome: "novo-bot" })} />
+  return <main class="tela perfil-bot"><Topo titulo={b.nome} voltar={() => ir({ nome: "bot", id })} />
     <div class="rola">
       <div class="capa-bot">{b.foto && <img src={`./${b.foto}`} alt={b.nome} />}<div><strong>{b.nome} <em>{b.rating}</em></strong><p>{b.descricao}</p>{f && <small>Lances aprendidos em {f.partidas} partidas rapid</small>}</div></div>
 

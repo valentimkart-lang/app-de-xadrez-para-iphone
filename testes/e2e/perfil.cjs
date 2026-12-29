@@ -2,7 +2,7 @@
 const fs = require("node:fs"), path = require("node:path"), b = require("./base.cjs"), { confere } = b, F = process.env.FOTOS, EU = "pessoa-teste";
 const APRENDIZADO = "bots/valentim-aprendizado.json", { visto } = JSON.parse(fs.readFileSync(path.join(__dirname, "../../public", APRENDIZADO), "utf8")), VERSOES = require("../../src/bots/perfis/valentim.versoes.json");
 (async () => {
-  const { partida } = await import("../apoio/partidas.mjs"), s = await b.servir(), { nav, ctx, p, erros } = await b.abrir(s.url, { config: { bot: "valentim" } });
+  const { partida } = await import("../apoio/partidas.mjs"), s = await b.servir(), { nav, ctx, p, erros } = await b.abrir(s.url);
   const ancora = partida(20, visto, EU), novas = [0, 1, 2, 3].map((i) => partida(i, visto + 5000 + i * 900, EU)), blitz = partida(9, visto + 9000, EU, "180+2"); let modo = "ok", pedidos = 0;
   // O Playwright não alcança pedidos de página com service worker, então a API é trocada dentro da página.
   await p.exposeFunction("__api", (u) => { pedidos++; if (modo === "recusa") return { status: 403, corpo: {} }; return { status: 200, corpo: u.endsWith("/archives") ? { archives: [`https://api.chess.com/pub/player/${EU}/games/${new Date(visto * 1000).toISOString().slice(0, 7).replace("-", "/")}`] } : { games: modo === "outro" ? novas : [ancora, ...novas, blitz] } }; });
@@ -10,10 +10,10 @@ const APRENDIZADO = "bots/valentim-aprendizado.json", { visto } = JSON.parse(fs.
   await p.addInitScript(trocar); await p.evaluate(trocar);
   const foto = async (n) => { if (F) { await p.waitForTimeout(150); await p.screenshot({ path: `${F}/perfil-${n}.png` }); } };
   const guardados = () => p.evaluate(() => new Promise((ok) => { const r = indexedDB.open("roque", 1); r.onsuccess = () => { const q = r.result.transaction("bots").objectStore("bots").getAll(); q.onsuccess = () => ok(q.result.map((x) => ({ id: x.id, visto: x.visto, contador: x.contador, prova: x.prova?.length, feitas: x.feitas && Object.keys(x.feitas).length, versao: x.versao }))); }; }));
-  const abrir = async () => { await p.locator(".cartao.bot").tap(); await p.getByRole("button", { name: "Ver o perfil de Valentim" }).tap(); await p.waitForSelector(".capa-bot"); };
+  const abrir = async () => { await b.abrirBot(p, "Valentim"); await p.getByRole("button", { name: "Versões e atualização" }).tap(); await p.waitForSelector(".perfil-bot"); };
   const botao = p.getByRole("button", { name: "Atualizar com partidas novas" });
 
-  await p.locator(".cartao.bot").tap(); await foto("lista"); await p.getByRole("button", { name: "Ver o perfil de Valentim" }).tap(); await p.waitForSelector(".capa-bot"); await foto("inicio");
+  await abrir(); await foto("inicio");
   confere(await botao.isDisabled(), "sem usuário o botão espera"); await p.getByLabel("Usuário no chess.com").fill(EU);
   modo = "recusa"; await botao.tap(); await p.waitForSelector("[role=alert]"); confere((await p.locator("[role=alert]").innerText()).includes("403") && await p.getByRole("button", { name: "Escolher arquivo" }).isVisible(), "recusa do chess.com oferece o arquivo"); await foto("recusa");
   modo = "outro"; await botao.tap(); await p.waitForFunction(() => document.querySelector("[role=alert]")?.textContent.includes("Confira se o usuário")); confere(true, "partidas de outra pessoa são recusadas");
@@ -36,6 +36,6 @@ const APRENDIZADO = "bots/valentim-aprendizado.json", { visto } = JSON.parse(fs.
   const op = p.getByRole("radiogroup", { name: "Versão do bot" }).getByRole("radio"); confere(await op.count() === VERSOES.length && await op.first().getAttribute("aria-checked") === "true", "a versão nova vem ligada");
   await op.nth(1).scrollIntoViewIfNeeded(); await op.nth(1).tap(); await p.waitForFunction(() => document.querySelectorAll("[aria-label='Versão do bot'] [role=radio]")[1].getAttribute("aria-checked") === "true"); await foto("versoes");
   await p.reload(); await p.waitForSelector(".tela"); await abrir(); confere(await op.nth(1).getAttribute("aria-checked") === "true", "a versão anterior continua ligada depois de reabrir");
-  await p.getByRole("button", { name: "Voltar" }).first().tap(); confere(await p.locator(".bots .linha").count() === 2, "versões guardadas não aparecem como bots"); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".tabuleiro");
+  await p.getByRole("button", { name: "Voltar" }).first().tap(); await p.getByRole("button", { name: "Voltar" }).first().tap(); await p.waitForSelector(".cartao-bot"); confere(await p.locator(".cartao-bot").count() === 2, "versões guardadas não aparecem como bots"); await p.locator(".cartao-bot").last().tap(); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".tabuleiro");
   const ruins = erros.filter((e) => !/403|Failed to load/i.test(e)); confere(!ruins.length, `sem erros no console ${ruins}`); console.log(`  ${pedidos} pedidos à API simulada`); await nav.close(); process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

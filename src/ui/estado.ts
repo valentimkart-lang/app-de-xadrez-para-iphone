@@ -5,12 +5,13 @@ import { novoPerfil, type PerfilJogador } from "../puzzles/puzzles.ts";
 import { silenciar } from "../som/som.ts";
 import type { PerfilBot } from "../bots/tipos.ts";
 import type { EmUso } from "../bots/pessoal/noAparelho.ts";
-import { BOTS_DO_APP } from "../bots/doApp.ts";
+import { visivel } from "../bots/categorias.ts";
+import { BOTS_DO_APP, GENERICO } from "../bots/doApp.ts";
 import { Partida } from "../nucleo/partida.ts";
 import { corValida, legivelSobre, luminancia } from "./cores.ts";
 
 export type Tela =
-  | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "perfil-bot"; id: string } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
+  | { nome: "inicio" } | { nome: "novo-bot" } | { nome: "bot" | "perfil-bot"; id: string } | { nome: "novo-local" } | { nome: "jogo" } | { nome: "puzzles" }
   | { nome: "aberturas"; lado?: Cor } | { nome: "abertura" | "aula" | "memoria" | "tatica"; id: string }
   | { nome: "partidas" } | { nome: "ajustes" } | { nome: "aparencia"; volta: "ajustes" | "jogo" } | { nome: "revisao"; partida: EstadoPartida; volta: "inicio" | "partidas" };
 export const tela = signal<Tela>({ nome: "inicio" });
@@ -21,12 +22,12 @@ export const DURACAO: Record<Animacao, number> = { sem: 0, rapida: 130, normal: 
 export const CASAS = { casaEscura: "#5f8c94", casaClara: "#e9dcc0" };
 
 export interface Config {
-  som: boolean; marcarLegais: boolean; perfil: string | null; nivelBot: number; bot: string;
+  som: boolean; marcarLegais: boolean; perfil: string | null; nivelBot: number;
   ritmo: Ritmo; ritmoLocal: Ritmo; cor: Cor | "sorteio"; nomesLocal: [string, string]; mesa: boolean; pulouInstalar: boolean;
   pecas: string; casaEscura: string; casaClara: string; animacao: Animacao;
 }
 const PADRAO: Config = {
-  som: true, marcarLegais: true, perfil: null, nivelBot: 700, bot: "generico", ritmo: { base: 600_000, incremento: 0 },
+  som: true, marcarLegais: true, perfil: null, nivelBot: 700, ritmo: { base: 600_000, incremento: 0 },
   ritmoLocal: { base: 600_000, incremento: 0 }, cor: "sorteio", nomesLocal: ["", ""], mesa: false, pulouInstalar: false,
   pecas: "roque", ...CASAS, animacao: "normal",
 };
@@ -70,8 +71,9 @@ export const perfilAtual = signal<PerfilJogador | null>(null);
 export const botsImportados = signal<PerfilBot[]>([]);
 /** Versão escolhida neste aparelho para um bot do app. Sem registro, vale a que veio no app. */
 export const versoesEmUso = signal<Record<string, EmUso>>({});
-/** Todos menos o genérico, na ordem da tela de escolha. */
-export const botsProntos = () => [...BOTS_DO_APP.map((b) => { const v = versoesEmUso.value[b.id]; return v ? { ...b, ...v.jogador } : b; }), ...botsImportados.value];
+/** Todos menos o genérico. */
+export const botsProntos = () => [...BOTS_DO_APP.filter((b) => visivel(b)).map((b) => { const v = versoesEmUso.value[b.id]; return v ? { ...b, ...v.jogador } : b; }), ...botsImportados.value];
+export const todosOsBots = (): PerfilBot[] => [GENERICO, ...botsProntos()];
 export async function carregarPerfis() {
   perfis.value = (await listar<PerfilJogador>("perfis")).sort((a, b) => a.criadoEm - b.criadoEm);
   if (!perfis.value.length) { const p = novoPerfil("Jogador 1"); await guardar("perfis", p); perfis.value = [p]; }

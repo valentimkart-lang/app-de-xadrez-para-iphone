@@ -179,7 +179,7 @@ export function Jogo() {
   const desistir = (cor: Cor) => { p.desistir(cor); setModal(null); mudou(); encerrou(); };
   const outraPartida = () => {
     const j = p.estado.jogadores;
-    const nova = novaPartida({ modo: e.modo, w: j.b, b: j.w, ritmo: e.ritmo, humano: e.humano && outra(e.humano), mesa: e.mesa });
+    const nova = novaPartida({ modo: e.modo, w: j.b, b: j.w, ritmo: e.ritmo, humano: e.humano && outra(e.humano), mesa: e.mesa, perfil: e.perfil });
     p.estado = { ...p.estado, relogio: null };
     ref.current = new Partida(nova); salvarPartida(nova); falador.current = novoFalador(nova); setFalaFinal(null); setFala(null); setTimeout(() => falarAgora.current("inicio"), 0); setModal(null); setVendo(null); setPrelance(null); setBaixo(nova.humano ?? "w"); empateEm.current = -99; tocar("inicio");
     setTentativa((n) => n + 1);

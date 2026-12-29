@@ -9,7 +9,8 @@ import { Aparencia } from "./telas/Aparencia.tsx";
 import { Inicio } from "./telas/Inicio.tsx";
 import { Jogo } from "./telas/Jogo.tsx";
 import { Partidas } from "./telas/Partidas.tsx";
-import { NovoBot, NovoLocal } from "./telas/Preparar.tsx";
+import { EscolhaDoBot, NovoBot } from "./telas/Bots.tsx";
+import { NovoLocal } from "./telas/Preparar.tsx";
 import { PerfilDoBot } from "./telas/PerfilDoBot.tsx";
 import { Puzzles } from "./telas/Puzzles.tsx";
 import { Revisao } from "./telas/Revisao.tsx";
@@ -22,7 +23,7 @@ export function App() {
   useEffect(() => { if (instalado() && offline.value.fase === "verificando" && offline.value.total) baixarPesados(); }, [offline.value.fase, offline.value.total]);
   if (!perfilAtual.value) return null;
   return <>
-    {t.nome === "inicio" && <Inicio />}{t.nome === "novo-bot" && <NovoBot />}{t.nome === "perfil-bot" && <PerfilDoBot key={t.id} id={t.id} />}{t.nome === "novo-local" && <NovoLocal />}
+    {t.nome === "inicio" && <Inicio />}{t.nome === "novo-bot" && <NovoBot />}{t.nome === "bot" && <EscolhaDoBot key={t.id} id={t.id} />}{t.nome === "perfil-bot" && <PerfilDoBot key={t.id} id={t.id} />}{t.nome === "novo-local" && <NovoLocal />}
     {t.nome === "jogo" && <Jogo />}
     {t.nome === "puzzles" && <Puzzles key={perfilAtual.value.id} />}{t.nome === "partidas" && <Partidas />}{t.nome === "ajustes" && <Ajustes />}{t.nome === "aparencia" && <Aparencia volta={t.volta} />}
     {t.nome === "aberturas" && <Aberturas lado={t.lado} />}{t.nome === "abertura" && <DetalheAbertura key={t.id} id={t.id} />}{t.nome === "aula" && <Aula key={t.id} id={t.id} />}
