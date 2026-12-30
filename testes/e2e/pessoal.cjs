@@ -19,7 +19,10 @@ const perfil = require(`../../src/bots/perfis/${process.env.BOT ?? "valentim"}.j
     if (F && !foto && n > 2 && await p.locator(".fala").count()) { foto = true; await p.screenshot({ path: `${F}/fala-${COR}.png` }); }
     const a = await sf.analisar({ fen: await b.fen(p), nos: 30000 }); await b.tocar(p, a.linhas[0].pv[0].slice(0, 4) + (a.linhas[0].pv[0][4] ?? "")); n++; await p.waitForTimeout(80);
   }
-  const natural = !!(await acabou()); if (!natural) { await p.getByRole("button", { name: "Opções" }).tap(); await p.getByRole("button", { name: "Desistir" }).tap(); await p.getByRole("button", { name: "Desistir" }).tap(); }
+  const natural = !!(await acabou()); if (!natural) {
+    // A partida pode acabar sozinha enquanto o teste abre o menu; aí a tela de fim já serve.
+    try { await p.getByRole("button", { name: "Opções" }).tap({ timeout: 5000 }); for (let i = 0; i < 2; i++) await p.getByRole("button", { name: "Desistir" }).tap({ timeout: 5000 }); } catch (e) { console.log(`  não deu para desistir; na tela: ${(await p.locator(".folha").allInnerTexts()).join().replace(/\n+/g, " ")}`); if (!(await p.locator(".motivo").count())) throw e; }
+  }
   await p.waitForSelector(".despedida"); await p.waitForTimeout(250); if (F) await p.screenshot({ path: `${F}/fim-${COR}.png` });
   tempos.sort((x, y) => x - y); const falas = await p.evaluate(() => JSON.parse(localStorage.getItem("teste.falas"))); console.log(`  ${n} lances, ${natural ? "terminou no tabuleiro" : "encerrada por desistência"}: ${(await p.locator(".folha").innerText()).split("\n").slice(0, 2).join(", ")}; tempo do bot: mediana ${tempos[tempos.length >> 1]} ms, maior ${tempos.at(-1)} ms`); console.log("  falas:", JSON.stringify(falas));
   confere(!/tempo/i.test(await p.locator(".motivo").innerText()), "não perdeu no tempo"); const titulo = await p.locator(".folha h2").innerText(), q = /venceu/.test(titulo) ? "derrota" : /perdeu/.test(titulo) ? "vitoria" : "empate", ultima = await p.locator(".despedida q").innerText(); confere(perfil.falas[q].includes(ultima), `fala de ${q} no fim: "${ultima}"`); confere(falas.every(([f]) => todas.includes(f)), "só diz as falas combinadas"); confere(falas.every(([, l], i) => !i || l - falas[i - 1][1] >= 8), "no máximo uma fala a cada 8 lances");
