@@ -1,12 +1,13 @@
 // Versão de teste (dist-teste, com os bots de .em-treino/): etiqueta, partida inteira, reabrir, sem internet, revisão, botão de atualizar e separação da versão oficial.
 // Uso: node teste.cjs (COR=w|b, BOT=<id>, LIMITE=segundos, OFICIAL=<pasta com a versão que está no ar>). Os nomes vêm da pasta fora do git.
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), RAIZ = path.join(__dirname, "../.."), b = require("./base.cjs"), { confere } = b, COR = process.env.COR ?? "w", F = process.env.FOTOS;
-const ids = fs.readdirSync(path.join(RAIZ, ".em-treino")).filter((f) => /^[\w-]+\.json$/.test(f)).map((f) => f.slice(0, -5)), id = process.env.BOT ?? ids[0], bot = JSON.parse(fs.readFileSync(path.join(RAIZ, `.em-treino/${id}.json`), "utf8"));
+const ids = (fs.existsSync(path.join(RAIZ, ".em-treino")) ? fs.readdirSync(path.join(RAIZ, ".em-treino")) : []).filter((f) => /^[\w-]+\.json$/.test(f)).map((f) => f.slice(0, -5)), id = process.env.BOT ?? ids[0]; if (!id) { console.log("nenhum bot em treino: nada para testar"); process.exit(0); }
+const bot = JSON.parse(fs.readFileSync(path.join(RAIZ, `.em-treino/${id}.json`), "utf8"));
 (async () => {
   // Igual ao site: a oficial na raiz e a de teste em teste/, na mesma origem.
   const site = fs.mkdtempSync(path.join(os.tmpdir(), "roque-")); fs.cpSync(process.env.OFICIAL ?? path.join(RAIZ, "dist"), site, { recursive: true }); fs.cpSync(path.join(RAIZ, "dist-teste"), path.join(site, "teste"), { recursive: true });
   const { stockfishNode } = await import("../../scripts/motores-node.ts"), sf = stockfishNode(), s = await b.servir(site), { nav, ctx, p: oficial, erros } = await b.abrir(s.url, { config: { cor: COR, ritmo: { base: 180000, incremento: 2000 } } });
-  await oficial.locator(".cartao.bot").tap(); await oficial.waitForSelector(".cartao-bot"); confere(!(await oficial.locator(".secao-bots").allInnerTexts()).join().includes(bot.nome) && !(await oficial.locator(".em-treino").count()), "a versão oficial não mostra o bot em treino");
+  await oficial.locator(".cartao.bot").tap(); await oficial.waitForSelector(".cartao-bot"); confere(!(await oficial.locator(".secao-bots").allInnerTexts()).join().includes(bot.nome) && !(await oficial.locator(".etiqueta", { hasText: "Em treino" }).count()), "a versão oficial não mostra o bot em treino");
   await oficial.evaluate(() => navigator.serviceWorker.ready);
   const p = await ctx.newPage(); p.on("pageerror", (e) => erros.push(`pageerror: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error") erros.push(`console: ${m.text()}`); });
   await p.addInitScript((c) => { if (!localStorage.getItem("roque-teste.config")) localStorage.setItem("roque-teste.config", JSON.stringify(c)); }, { pulouInstalar: true, cor: COR, ritmo: { base: 180000, incremento: 2000 } });

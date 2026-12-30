@@ -14,7 +14,7 @@ export function pluginTeste(): Plugin | null {
     load(id) {
       if (!id.endsWith("/src/bots/emTreino.ts")) return;
       const ler = (f: string) => (existsSync(join(PASTA, f)) ? JSON.parse(readFileSync(join(PASTA, f), "utf8")) : null);
-      const bots = readdirSync(PASTA).filter((f) => /^[\w-]+\.json$/.test(f)).map((f) => f.slice(0, -5)).flatMap((n) => { const m = ler(`${n}.modelo.json`); return m ? [{ ...ler(`${n}.json`), ...m, status: "em treino", tipo: "pessoal", origem: "app", versoes: ler(`${n}.versoes.json`) ?? undefined, aprendizado: `bots/${n}-aprendizado.json` }] : []; });
+      const bots = (existsSync(PASTA) ? readdirSync(PASTA) : []).filter((f) => /^[\w-]+\.json$/.test(f)).map((f) => f.slice(0, -5)).flatMap((n) => { const m = ler(`${n}.modelo.json`); return m ? [{ ...ler(`${n}.json`), ...m, status: "em treino", tipo: "pessoal", origem: "app", versoes: ler(`${n}.versoes.json`) ?? undefined, aprendizado: `bots/${n}-aprendizado.json` }] : []; });
       return `export const EM_TREINO = ${JSON.stringify(bots)};`;
     },
     async closeBundle() {

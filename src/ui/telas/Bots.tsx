@@ -13,7 +13,7 @@ import { urlPeca } from "../pecas.ts";
 import { useComecar } from "./Preparar.tsx";
 
 const Rosto = ({ b }: { b: PerfilBot }) => b.foto ? <img class="rosto" src={`./${b.foto}`} alt="" draggable={false} /> : <img class="rosto peca-bot" src={urlPeca(b.tipo === "generico" && b.niveis ? "n" : "k", "w")} alt="" draggable={false} />;
-const Etiqueta = ({ b }: { b: PerfilBot }) => b.status === "em treino" ? <span class="em-treino">Em treino</span> : null;
+const Etiqueta = ({ b }: { b: PerfilBot }) => { const t = b.etiqueta ?? (b.status === "em treino" ? "Em treino" : null); return t ? <span class="etiqueta">{t}</span> : null; };
 const ratingDe = (b: PerfilBot) => b.niveis ? `${b.niveis[0]} a ${b.niveis[1]}` : String(b.rating);
 const nivel = (r: number) => r < 500 ? "Aprendendo as regras" : r < 800 ? "Iniciante" : r < 1200 ? "Casual" : r < 1600 ? "Jogador de clube" : r < 2000 ? "Clube forte" : r < 2300 ? "Especialista" : "Mestre";
 const eu = (): Quem => ({ id: perfilAtual.value!.id, nome: perfilAtual.value!.nome, unico: perfis.value.length === 1 });
@@ -47,12 +47,14 @@ export function NovoBot() {
 /** O que ainda falta escolher para um bot em treino sem descrição. */
 const falta = (b: PerfilBot) => { const v = ["descrição", ...(b.falas ? [] : ["falas"]), ...(b.foto ? [] : ["foto"])], t = v.length > 1 ? `${v.slice(0, -1).join(", ")} e ${v.at(-1)}` : v[0]; return `${t[0].toUpperCase()}${t.slice(1)} ainda a definir.`; };
 
+const texto = (b: PerfilBot) => b.descricao ?? (b.status === "em treino" ? falta(b) : b.origem === "app" ? null : "Bot importado");
+
 export function EscolhaDoBot({ id }: { id: string }) {
   const c = config.value, ps = usePartidas(), { comecar, folha } = useComecar(), b = todosOsBots().find((x) => x.id === id)!, r = ps && placar(ps, id, eu()), jogou = r && r.vitorias + r.empates + r.derrotas;
   const [min, max] = b.niveis ?? [0, 0], mudar = (n: number) => configurar({ nivelBot: Math.min(max, Math.max(min, n)) });
   return <main class="tela"><Topo titulo={b.nome} voltar={() => ir({ nome: "novo-bot" })} />
     <div class="rola">
-      <div class="capa-bot"><Rosto b={b} /><div><strong>{b.nome} {!b.niveis && <em>{b.rating}</em>}</strong><p>{b.descricao ?? (b.status === "em treino" ? falta(b) : "Bot importado")}</p><Etiqueta b={b} /></div></div>
+      <div class="capa-bot"><Rosto b={b} /><div><strong>{b.nome} {!b.niveis && <em>{b.rating}</em>}</strong>{texto(b) && <p>{texto(b)}</p>}<Etiqueta b={b} /></div></div>
       {b.niveis && <section class="nivel"><output>{c.nivelBot}</output><span>{nivel(c.nivelBot)}</span>
         <div class="ajuste"><button aria-label="Mais fácil" onClick={() => mudar(c.nivelBot - 50)}>−</button>
           <input type="range" aria-label="Rating do bot" min={min} max={max} step={50} value={c.nivelBot} onInput={(e) => mudar(Number(e.currentTarget.value))} />

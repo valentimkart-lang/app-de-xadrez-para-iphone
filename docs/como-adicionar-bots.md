@@ -28,19 +28,27 @@ Para outro jeito de jogar, implemente `Bot` e registre uma fábrica em `src/bots
 
 ## Bot que joga como uma pessoa (tipo `pessoal`)
 
-O Valentim é o primeiro. São três arquivos em `src/bots/perfis/`:
+São o Valentim e o Corradini. Cada um tem três arquivos em `src/bots/perfis/`:
 
-- `valentim.json`: nome, rating, categoria, status, descrição, foto e falas. Escrito à mão.
-- `valentim.modelo.json`: aberturas, pesos e tempos. Gerado pelo treino, sem nome de usuário e sem as partidas.
+- `<id>.json`: nome, rating, categoria, status, etiqueta, descrição, foto e falas. Escrito à mão.
+- `<id>.modelo.json`: aberturas, pesos e tempos. Gerado pelo treino, sem nome de usuário e sem as partidas.
+- `<id>.versoes.json`: versões guardadas. As antigas ficam em `public/bots/` e podem ser ligadas de novo no perfil do bot.
 
-- `valentim.versoes.json`: versões guardadas. As antigas ficam em `public/bots/` e podem ser ligadas de novo no perfil do bot.
+`public/bots/<id>-aprendizado.json` guarda o resumo do treino (sem partidas nem nomes), para o app somar partidas novas.
 
-`public/bots/valentim-aprendizado.json` guarda o resumo do treino (sem partidas nem nomes), para o app somar partidas novas.
+### Trocar foto, descrição ou etiqueta
+
+```sh
+node scripts/trocar-foto.ts corradini caminho/da/foto.jpg
+bash scripts/publicar.sh
+```
+
+O script só reduz o arquivo para caber em 384 pontos, sem cortar nem mudar cores, e atualiza o perfil. Para a descrição, acrescente `"descricao": "texto"` em `<id>.json`; sem o campo, o espaço não aparece. A etiqueta, como "Em teste", é o campo `etiqueta`: apague a linha para tirar.
 
 ### Refazer com partidas novas
 
 ```sh
-bash scripts/pessoal/atualizar.sh valentim <usuario-do-chess.com>
+bash scripts/pessoal/atualizar.sh <id> <usuario-do-chess.com>
 bash scripts/publicar.sh
 ```
 
@@ -83,4 +91,4 @@ O uso de cada script está na primeira linha do arquivo.
 
 ### Publicar um bot aprovado
 
-Mova `<id>.json`, `<id>.modelo.json` e `<id>.versoes.json` para `src/bots/perfis/`, o aprendizado e a foto para `public/bots/`, troque o status para `"publicado"` e acrescente o bot em `src/bots/doApp.ts`. As falas saem no máximo uma vez a cada 8 lances e uma vez por momento em cada partida (`src/bots/falas.ts`).
+Mova `<id>.json`, `<id>.modelo.json` e `<id>.versoes.json` para `src/bots/perfis/`, o aprendizado e a foto para `public/bots/`, troque o status para `"publicado"` e acrescente o bot em `src/bots/doApp.ts`. Depois rode `pessoal.cjs`, com `COR=w` e `COR=b`, e `falas.cjs`, os dois com `BOT=<id>`. As falas saem no máximo uma vez a cada 8 lances e uma vez por momento em cada partida (`src/bots/falas.ts`).

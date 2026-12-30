@@ -79,7 +79,7 @@ describe("o bot no app", () => {
     for (const v of b.versoes!.slice(1)) { const j = JSON.parse(readFileSync(`public/${v.arquivo}`, "utf8")) as Jogador; expect(Object.keys(j.modelo.pesos).length).toBeGreaterThan(20); expect(() => new BotPessoal({ ...b, ...j }, {} as any)).not.toThrow(); }
     expect(b.versoes![0].arquivo).toBeUndefined(); expect(b.versoes!.length).toBeGreaterThan(1);
   });
-  it("nada do que é publicado identifica a conta", () => { for (const f of ["public/bots/valentim-aprendizado.json", "src/bots/perfis/valentim.modelo.json"]) expect(readFileSync(f, "utf8")).not.toMatch(/chess\.com|game\/live|username/); });
+  it("nada do que é publicado identifica a conta", () => { for (const { id } of BOTS_DO_APP) for (const f of [`public/bots/${id}-aprendizado.json`, `src/bots/perfis/${id}.modelo.json`]) expect(readFileSync(f, "utf8")).not.toMatch(/chess\.com|game\/live|username/); });
   it("só desiste perdendo feio e depois do lance 6", async () => {
     expect(chanceDeDesistir(b.modelo!.desiste, -400)).toBe(0); expect(chanceDeDesistir(b.modelo!.desiste, -1300)).toBeGreaterThan(0.1);
     const jogo = (cp: number, sorte: number) => new BotPessoal(b, { aleatorio: () => sorte, maia: () => ({ prever: async (p: any) => ({ lances: new Chess(p.fen).moves({ verbose: true }).map((m) => [m.lan, 0.05]) }) }), stockfish: () => ({ analisar: async (p: any) => ({ linhas: new Chess(p.fen).moves({ verbose: true }).map((m) => ({ pv: [m.lan], cp })) }) }) } as any);

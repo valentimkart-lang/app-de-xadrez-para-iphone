@@ -1,0 +1,21 @@
+{
+  "id": "corradini",
+  "nome": "Corradini",
+  "rating": 880,
+  "categoria": "amigos",
+  "status": "publicado",
+  "etiqueta": "Em teste",
+  "foto": "bots/corradini.png",
+  "ritmos": ["rapid", "300"],
+  "falas": {
+    "inicio": ["vamo bora", "vem na mao", "so pega leve pfvr"],
+    "captura": ["vacilo irmao", "mosco perdeu"],
+    "perda": ["sorte pra krl", "sou um burro"],
+    "xeque": ["corre vagabundo", "abre o olho"],
+    "boa": ["uso inteligência q nem tem", "sorte ou habilidade?"],
+    "tempo": ["modo bullet ativado", "vamos pro end game"],
+    "vitoria": ["achei facil", "como sai do tutorial?"],
+    "derrota": ["merecido", "tenta de novo pra vc ver oq acontece"],
+    "empate": ["trocação justa", "parabens pelo EMPATE"]
+  }
+}

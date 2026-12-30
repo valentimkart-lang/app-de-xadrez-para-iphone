@@ -11,7 +11,7 @@ const ana = { id: "a", nome: "Ana", unico: false };
 
 describe("seções", () => {
   it("o app publicado mostra Padrão com o genérico e Amigos com os bots de pessoas", () => {
-    const s = secoes([GENERICO, ...BOTS_DO_APP], false); expect(s[0].id).toBe("padrao"); expect(s[0].bots.map((x) => x.id)).toEqual(["generico"]); expect(s[1].id).toBe("amigos"); expect(s[1].bots.map((x) => x.id)).toContain("valentim");
+    const s = secoes([GENERICO, ...BOTS_DO_APP], false); expect(s[0].id).toBe("padrao"); expect(s[0].bots.map((x) => x.id)).toEqual(["generico"]); expect(s[1].id).toBe("amigos"); expect(s[1].bots.map((x) => x.id)).toEqual(["valentim", "corradini"]);
     for (const x of BOTS_DO_APP) { expect(CATEGORIAS.map((c) => c.id)).toContain(x.categoria); expect(["em treino", "publicado"]).toContain(x.status); }
   });
   it("ordena por rating e esconde seção vazia", () => { const s = secoes([b("forte", 1500), b("fraco", 400), b("medio", 900)], false); expect(s.map((x) => x.id)).toEqual(["amigos"]); expect(s[0].bots.map((x) => x.id)).toEqual(["fraco", "medio", "forte"]); });

@@ -31,6 +31,8 @@ export interface PerfilBot {
   categoria?: string;
   /** "em treino" só aparece na versão de teste; sem o campo, vale publicado */
   status?: "em treino" | "publicado";
+  /** aviso curto ao lado do nome, como "Em teste"; apague o campo para tirar */
+  etiqueta?: string;
   /** quem joga escolhe o rating, entre estes dois */
   niveis?: [min: number, max: number];
   /** ritmos com que ele aprende (ver partidas.ts); sem o campo, só rapid */
@@ -42,7 +44,7 @@ export interface PerfilBot {
   versoes?: VersaoBot[];
   /** arquivo com o aprendizado completo, usado para somar partidas novas */
   aprendizado?: string;
-  /** texto e imagem da tela de escolha; a foto é um caminho dentro do app */
+  /** texto e imagem da tela de escolha; sem descrição, o espaço some. A foto é um caminho dentro do app (scripts/trocar-foto.ts) */
   descricao?: string;
   foto?: string;
   falas?: Falas;
