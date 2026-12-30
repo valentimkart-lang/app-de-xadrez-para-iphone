@@ -5,7 +5,8 @@
   "categoria": "amigos",
   "status": "publicado",
   "etiqueta": "Em teste",
-  "foto": "bots/corradini.png",
+  "descricao": "Não fique chateado depois que eu obliterar você",
+  "foto": "bots/corradini.jpg",
   "ritmos": ["rapid", "300"],
   "falas": {
     "inicio": ["vamo bora", "vem na mao", "so pega leve pfvr"],
