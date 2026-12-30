@@ -44,12 +44,15 @@ export function NovoBot() {
     </div>}{folha}</main>;
 }
 
+/** O que ainda falta escolher para um bot em treino sem descrição. */
+const falta = (b: PerfilBot) => { const v = ["descrição", ...(b.falas ? [] : ["falas"]), ...(b.foto ? [] : ["foto"])], t = v.length > 1 ? `${v.slice(0, -1).join(", ")} e ${v.at(-1)}` : v[0]; return `${t[0].toUpperCase()}${t.slice(1)} ainda a definir.`; };
+
 export function EscolhaDoBot({ id }: { id: string }) {
   const c = config.value, ps = usePartidas(), { comecar, folha } = useComecar(), b = todosOsBots().find((x) => x.id === id)!, r = ps && placar(ps, id, eu()), jogou = r && r.vitorias + r.empates + r.derrotas;
   const [min, max] = b.niveis ?? [0, 0], mudar = (n: number) => configurar({ nivelBot: Math.min(max, Math.max(min, n)) });
   return <main class="tela"><Topo titulo={b.nome} voltar={() => ir({ nome: "novo-bot" })} />
     <div class="rola">
-      <div class="capa-bot"><Rosto b={b} /><div><strong>{b.nome} {!b.niveis && <em>{b.rating}</em>}</strong><p>{b.descricao ?? (b.status === "em treino" ? "Descrição, falas e foto ainda a definir." : "Bot importado")}</p><Etiqueta b={b} /></div></div>
+      <div class="capa-bot"><Rosto b={b} /><div><strong>{b.nome} {!b.niveis && <em>{b.rating}</em>}</strong><p>{b.descricao ?? (b.status === "em treino" ? falta(b) : "Bot importado")}</p><Etiqueta b={b} /></div></div>
       {b.niveis && <section class="nivel"><output>{c.nivelBot}</output><span>{nivel(c.nivelBot)}</span>
         <div class="ajuste"><button aria-label="Mais fácil" onClick={() => mudar(c.nivelBot - 50)}>−</button>
           <input type="range" aria-label="Rating do bot" min={min} max={max} step={50} value={c.nivelBot} onInput={(e) => mudar(Number(e.currentTarget.value))} />

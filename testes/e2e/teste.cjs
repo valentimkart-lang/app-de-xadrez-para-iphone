@@ -10,11 +10,14 @@ const ids = fs.readdirSync(path.join(RAIZ, ".em-treino")).filter((f) => /^[\w-]+
   await oficial.evaluate(() => navigator.serviceWorker.ready);
   const p = await ctx.newPage(); p.on("pageerror", (e) => erros.push(`pageerror: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error") erros.push(`console: ${m.text()}`); });
   await p.addInitScript((c) => { if (!localStorage.getItem("roque-teste.config")) localStorage.setItem("roque-teste.config", JSON.stringify(c)); }, { pulouInstalar: true, cor: COR, ritmo: { base: 180000, incremento: 2000 } });
+  // Anota cada fala que aparece e em que lance, mesmo depois de reabrir o app.
+  await p.addInitScript(() => new MutationObserver(() => { const f = document.querySelector(".fala")?.textContent, v = JSON.parse(localStorage.getItem("teste.falas") ?? "[]"); if (f && v.at(-1)?.[0] !== f) { v.push([f, Math.floor(document.querySelectorAll(".lances button").length / 2)]); localStorage.setItem("teste.falas", JSON.stringify(v)); } }).observe(document, { childList: true, subtree: true, characterData: true }));
   await p.goto(`${s.url}teste/?baixar=1`); await p.waitForSelector(".tela"); confere((await p.title()) === "Roque teste", "o link de teste abre a versão de teste mesmo com a oficial instalada");
   if (await p.locator(".offline button").count()) await p.locator(".offline button").tap(); await p.waitForSelector(".offline.ok", { timeout: 40000 }); s.derrubar(); await p.goto(`${s.url}teste/`); await p.waitForSelector(".tela"); confere((await p.title()) === "Roque teste", "abre sem internet");
   await p.locator(".cartao.bot").tap(); const carta = p.locator(".secao-bots", { hasText: "Amigos" }).locator(".cartao-bot", { hasText: bot.nome }), t = await carta.innerText(); confere(t.includes(String(bot.rating)) && /em treino/i.test(t), "aparece em Amigos com rating e etiqueta"); if (F) { await p.waitForTimeout(250); await p.screenshot({ path: `${F}/teste-lista.png` }); }
   await carta.tap(); await p.waitForSelector(".capa-bot"); if (F) { await p.waitForTimeout(250); await p.screenshot({ path: `${F}/teste-perfil.png` }); }
   await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".tabuleiro");
+  if (bot.falas) { await p.waitForSelector(".fala", { timeout: 3000 }); confere(bot.falas.inicio.includes(await p.locator(".fala").innerText()), "começa com uma fala dele"); if (F) await p.screenshot({ path: `${F}/teste-fala-${COR}.png` }); }
   const acabou = () => p.locator(".folha h2").count(), fim = Date.now() + Number(process.env.LIMITE ?? 70) * 1000, tempos = []; let n = 0, reabriu = false;
   while (!(await acabou()) && Date.now() < fim) {
     const t0 = Date.now(); while (!(await b.fen(p)).includes(` ${COR} `) && !(await acabou())) { if (Date.now() - t0 > 60000) throw new Error("bot travou: " + await b.fen(p)); await p.waitForTimeout(30); }
@@ -24,8 +27,17 @@ const ids = fs.readdirSync(path.join(RAIZ, ".em-treino")).filter((f) => /^[\w-]+
   }
   const natural = !!(await acabou()); if (!natural) { await p.getByRole("button", { name: "Opções" }).tap(); await p.getByRole("button", { name: "Desistir" }).tap(); await p.getByRole("button", { name: "Desistir" }).tap(); }
   await p.waitForSelector(".folha h2"); tempos.sort((x, y) => x - y); console.log(`  ${COR}: ${n} lances, ${natural ? "terminou no tabuleiro" : "encerrada por mim no limite"}: ${(await p.locator(".folha").innerText()).split("\n").slice(0, 2).join(", ")}; tempo do bot: mediana ${tempos[tempos.length >> 1]} ms, maior ${tempos.at(-1)} ms`); confere(!/tempo/i.test(await p.locator(".motivo").innerText()), "não perdeu no tempo");
+  if (bot.falas) {
+    const falas = await p.evaluate(() => JSON.parse(localStorage.getItem("teste.falas"))), titulo = await p.locator(".folha h2").innerText(), q = /venceu/.test(titulo) ? "derrota" : /perdeu/.test(titulo) ? "vitoria" : "empate", ultima = await p.locator(".despedida q").innerText(), todas = Object.values(bot.falas).flat(); console.log("  falas:", JSON.stringify(falas), "fim:", ultima);
+    confere(bot.falas[q].includes(ultima), `fala de ${q} no fim`); confere(falas.every(([f]) => todas.includes(f)), "só diz as falas dele, letra por letra"); confere(falas.every(([, l], i) => !i || l - falas[i - 1][1] >= 8), "no máximo uma fala a cada 8 lances"); if (F) { await p.waitForTimeout(250); await p.screenshot({ path: `${F}/teste-fim-${COR}.png` }); }
+  }
   await p.getByRole("button", { name: "Revisar partida" }).tap(); await p.waitForSelector(".resumo", { timeout: 90000 }); confere((await p.locator(".resumo").innerText()).includes(bot.nome), "revisão da partida, sem internet");
   await p.goto(`${s.url}teste/`); await p.waitForSelector(".tela"); await b.abrirBot(p, bot.nome); await p.waitForSelector(".placar"); confere((await p.locator(".placar b").allInnerTexts()).map(Number).reduce((x, y) => x + y) === 1, "a partida entrou no histórico contra ele");
+  if (bot.falas) {
+    const antes = await p.evaluate(() => JSON.parse(localStorage.getItem("teste.falas"))[0][0]); await p.getByRole("button", { name: "Jogar", exact: true }).tap(); await p.waitForSelector(".fala", { timeout: 3000 }); confere(await p.locator(".fala").innerText() !== antes, "a partida seguinte começa com outra fala");
+    if (COR === "b") await b.esperarFen(p, " b ", 40000); // sair com o motor carregando deixa erro de download no console
+    await p.goto(`${s.url}teste/`); await p.waitForSelector(".tela"); await b.abrirBot(p, bot.nome);
+  }
   await p.getByRole("button", { name: /Versões e atualização/ }).tap(); await p.getByRole("button", { name: "Atualizar com partidas novas" }).waitFor(); confere(true, "tem o botão Atualizar com partidas novas"); if (F) { await p.waitForTimeout(250); await p.screenshot({ path: `${F}/teste-versoes.png` }); }
   // Atualização com partidas inventadas e a API simulada: rapid e os tempos exatos do perfil entram, o resto não.
   const { partida } = await import("../apoio/partidas.mjs"), EU = "pessoa-teste", { visto } = JSON.parse(fs.readFileSync(path.join(RAIZ, `.em-treino/public/bots/${id}-aprendizado.json`), "utf8")), jogos = [partida(20, visto, EU), partida(0, visto + 5000, EU), partida(1, visto + 6000, EU, "300"), partida(2, visto + 7000, EU, "180+2")];
